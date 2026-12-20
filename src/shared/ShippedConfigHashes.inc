@@ -30,6 +30,7 @@
 { "imports/file-manage.nss", 0xfff3d1a45019ed98ull },
 { "imports/goto.nss", 0x0e8df71717799e3aull },
 { "imports/goto.nss", 0x6af9523cec6ee98dull },
+{ "imports/goto.nss", 0x6b0addbdaa7f50b4ull },
 { "imports/goto.nss", 0x82c720a333ba91f8ull },
 { "imports/goto.nss", 0x9de3de10be571f87ull },
 { "imports/goto.nss", 0xd8e5dcf5cbdfa612ull },
