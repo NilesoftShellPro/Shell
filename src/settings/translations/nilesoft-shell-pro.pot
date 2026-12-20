@@ -790,7 +790,7 @@ msgstr ""
 msgid "Pinned"
 msgstr ""
 
-#: ui/pages/backups.slint:98 src/ContextMenusController.cpp:380
+#: ui/pages/backups.slint:98 src/ContextMenusController.cpp:381
 msgid "{n} file"
 msgid_plural "{n} files"
 msgstr[0] ""
@@ -2938,7 +2938,7 @@ msgstr ""
 msgid "Translation files"
 msgstr ""
 
-#: src/AppController.cpp:300 src/ContextMenusController.cpp:557 src/MenuMapController.cpp:1733 src/OpenWithController.cpp:993
+#: src/AppController.cpp:300 src/ContextMenusController.cpp:558 src/MenuMapController.cpp:1733 src/OpenWithController.cpp:993
 msgid "All files"
 msgstr ""
 
@@ -3206,7 +3206,7 @@ msgstr ""
 msgid "Shortcut"
 msgstr ""
 
-#: src/AppearanceController.cpp:83 src/ContextMenusController.cpp:338 src/ContextMenusController.cpp:363 src/EditorController.cpp:360
+#: src/AppearanceController.cpp:83 src/ContextMenusController.cpp:339 src/ContextMenusController.cpp:364 src/EditorController.cpp:360
 msgid "Read-only"
 msgstr ""
 
@@ -3271,7 +3271,7 @@ msgstr ""
 msgid "The active config is the shared one in the install folder, which this app never writes to. Create a personal config to get snapshots."
 msgstr ""
 
-#: src/BackupsController.cpp:132 src/ContextMenusController.cpp:88 src/ContextMenusController.cpp:175 src/EditorController.cpp:258 src/MenuBuilderController.cpp:223 src/OpenWithController.cpp:340 src/SnippetsController.cpp:184 src/SnippetsController.cpp:698
+#: src/BackupsController.cpp:132 src/ContextMenusController.cpp:89 src/ContextMenusController.cpp:176 src/EditorController.cpp:258 src/MenuBuilderController.cpp:223 src/OpenWithController.cpp:340 src/SnippetsController.cpp:184 src/SnippetsController.cpp:698
 msgid "The config file doesn't exist: {}"
 msgstr ""
 
@@ -4106,160 +4106,160 @@ msgstr[0] ""
 msgid "Your copy is saved in Backups."
 msgstr ""
 
-#: src/ContextMenusController.cpp:208
+#: src/ContextMenusController.cpp:209
 msgid "The config couldn't be read."
 msgstr ""
 
-#: src/ContextMenusController.cpp:365
+#: src/ContextMenusController.cpp:366
 msgid "Complex: edit it in the Config Editor"
 msgstr ""
 
-#: src/ContextMenusController.cpp:367
+#: src/ContextMenusController.cpp:368
 msgid "{} (outside your config)"
 msgstr ""
 
-#: src/ContextMenusController.cpp:377
+#: src/ContextMenusController.cpp:378
 msgid "No modify or remove rules in your config."
 msgstr ""
 
-#: src/ContextMenusController.cpp:378
+#: src/ContextMenusController.cpp:379
 msgid "{n} rule in {0}. Turning one off comments it out; turning it back on restores it."
 msgid_plural "{n} rules in {0}. Turning one off comments it out; turning it back on restores it."
 msgstr[0] ""
 
-#: src/ContextMenusController.cpp:393
+#: src/ContextMenusController.cpp:394
 msgid "Couldn't change {}"
 msgstr ""
 
-#: src/ContextMenusController.cpp:393 src/ContextMenusController.cpp:690
+#: src/ContextMenusController.cpp:394 src/ContextMenusController.cpp:691
 msgid "Edit the import line in the Config Editor instead."
 msgstr ""
 
-#: src/ContextMenusController.cpp:406
+#: src/ContextMenusController.cpp:407
 msgid "Couldn't change this rule"
 msgstr ""
 
-#: src/ContextMenusController.cpp:406
+#: src/ContextMenusController.cpp:407
 msgid "Edit it in the Config Editor instead."
 msgstr ""
 
-#: src/ContextMenusController.cpp:428 src/EditorController.cpp:762 src/MenuBuilderController.cpp:513 src/OpenWithController.cpp:1031 src/SnippetsController.cpp:892
+#: src/ContextMenusController.cpp:429 src/EditorController.cpp:762 src/MenuBuilderController.cpp:513 src/OpenWithController.cpp:1031 src/SnippetsController.cpp:892
 msgid "Can't check the config"
 msgstr ""
 
-#: src/ContextMenusController.cpp:428 src/MenuBuilderController.cpp:513 src/OpenWithController.cpp:1031 src/SnippetsController.cpp:892
+#: src/ContextMenusController.cpp:429 src/MenuBuilderController.cpp:513 src/OpenWithController.cpp:1031 src/SnippetsController.cpp:892
 msgid "shell.exe was not found, so nothing was saved."
 msgstr ""
 
-#: src/ContextMenusController.cpp:473 src/ContextMenusController.cpp:482 src/MenuBuilderController.cpp:518 src/MenuMapController.cpp:1986 src/MenuMapController.cpp:2004 src/OpenWithController.cpp:1036 src/SnippetsController.cpp:896
+#: src/ContextMenusController.cpp:474 src/ContextMenusController.cpp:483 src/MenuBuilderController.cpp:518 src/MenuMapController.cpp:1986 src/MenuMapController.cpp:2004 src/OpenWithController.cpp:1036 src/SnippetsController.cpp:896
 msgid "Not saved"
 msgstr ""
 
-#: src/ContextMenusController.cpp:473 src/ContextMenusController.cpp:482
+#: src/ContextMenusController.cpp:474 src/ContextMenusController.cpp:483
 msgid "{} is read-only here."
 msgstr ""
 
-#: src/ContextMenusController.cpp:512
+#: src/ContextMenusController.cpp:513
 msgid "Saved, but a file couldn't be deleted"
 msgstr ""
 
-#: src/ContextMenusController.cpp:514 src/MenuMapController.cpp:2034 src/MenuMapController.cpp:2141
+#: src/ContextMenusController.cpp:515 src/MenuMapController.cpp:2034 src/MenuMapController.cpp:2141
 msgid "Saved"
 msgstr ""
 
-#: src/ContextMenusController.cpp:514 src/EditorController.cpp:808 src/MenuBuilderController.cpp:561 src/MenuMapController.cpp:2034 src/MenuMapController.cpp:2141 src/OpenWithController.cpp:1146
+#: src/ContextMenusController.cpp:515 src/EditorController.cpp:808 src/MenuBuilderController.cpp:561 src/MenuMapController.cpp:2034 src/MenuMapController.cpp:2141 src/OpenWithController.cpp:1146
 msgid "No changes were needed."
 msgstr ""
 
-#: src/ContextMenusController.cpp:515 src/EditorController.cpp:809 src/MenuMapController.cpp:2035 src/MenuMapController.cpp:2142
+#: src/ContextMenusController.cpp:516 src/EditorController.cpp:809 src/MenuMapController.cpp:2035 src/MenuMapController.cpp:2142
 msgid "Snapshot {} was taken first."
 msgstr ""
 
-#: src/ContextMenusController.cpp:529 src/MenuMapController.cpp:2047 src/SnippetsController.cpp:985
+#: src/ContextMenusController.cpp:530 src/MenuMapController.cpp:2047 src/SnippetsController.cpp:985
 msgid "Not saved: the config would fail to load"
 msgstr ""
 
-#: src/ContextMenusController.cpp:532 src/EditorController.cpp:831 src/MenuBuilderController.cpp:576 src/MenuMapController.cpp:2050 src/OpenWithController.cpp:1161 src/SnippetsController.cpp:988
+#: src/ContextMenusController.cpp:533 src/EditorController.cpp:831 src/MenuBuilderController.cpp:576 src/MenuMapController.cpp:2050 src/OpenWithController.cpp:1161 src/SnippetsController.cpp:988
 msgid "Couldn't save"
 msgstr ""
 
-#: src/ContextMenusController.cpp:597
+#: src/ContextMenusController.cpp:598
 msgid "Choose a .nss file to add"
 msgstr ""
 
-#: src/ContextMenusController.cpp:597
+#: src/ContextMenusController.cpp:598
 msgid "Shell config files"
 msgstr ""
 
-#: src/ContextMenusController.cpp:603
+#: src/ContextMenusController.cpp:604
 msgid "That's your shell.nss"
 msgstr ""
 
-#: src/ContextMenusController.cpp:603
+#: src/ContextMenusController.cpp:604
 msgid "Pick another .nss file to add to it."
 msgstr ""
 
-#: src/ContextMenusController.cpp:609
+#: src/ContextMenusController.cpp:610
 msgid "Couldn't read the file"
 msgstr ""
 
-#: src/ContextMenusController.cpp:645
+#: src/ContextMenusController.cpp:646
 msgid "Already in your config"
 msgstr ""
 
-#: src/ContextMenusController.cpp:645
+#: src/ContextMenusController.cpp:646
 msgid "shell.nss already imports {}."
 msgstr ""
 
-#: src/ContextMenusController.cpp:648
+#: src/ContextMenusController.cpp:649
 msgid "{} added"
 msgstr ""
 
-#: src/ContextMenusController.cpp:648
+#: src/ContextMenusController.cpp:649
 msgid "Save to check it and use it. Nothing is written until then."
 msgstr ""
 
-#: src/ContextMenusController.cpp:690
+#: src/ContextMenusController.cpp:691
 msgid "Couldn't remove {}"
 msgstr ""
 
-#: src/ContextMenusController.cpp:780
+#: src/ContextMenusController.cpp:781
 msgid "Written by hand"
 msgstr ""
 
-#: src/ContextMenusController.cpp:790
+#: src/ContextMenusController.cpp:791
 msgid "Choose a program for it"
 msgstr ""
 
-#: src/ContextMenusController.cpp:792 src/OpenWithController.cpp:605
+#: src/ContextMenusController.cpp:793 src/OpenWithController.cpp:605
 msgid "Not found: {}"
 msgstr ""
 
-#: src/ContextMenusController.cpp:827 src/MenuMapController.cpp:2153 src/MenuModel.cpp:535 src/OpenWithModel.cpp:1434
+#: src/ContextMenusController.cpp:828 src/MenuMapController.cpp:2153 src/MenuModel.cpp:535 src/OpenWithModel.cpp:1434
 msgid "Line {}: {}"
 msgstr ""
 
-#: src/ContextMenusController.cpp:834
+#: src/ContextMenusController.cpp:835
 msgid "The Taskbar module is off, so the taskbar's menu doesn't show these apps. Turn it on under Modules."
 msgstr ""
 
-#: src/ContextMenusController.cpp:836
+#: src/ContextMenusController.cpp:837
 msgid "Your imports\\taskbar.nss doesn't read this list: it was changed by hand, or it comes from an older version. Take the new taskbar.nss on the Home page (your copy goes into a backup), or open it in the Config Editor."
 msgstr ""
 
-#: src/ContextMenusController.cpp:955
+#: src/ContextMenusController.cpp:956
 msgid "Choose a program or shortcut"
 msgstr ""
 
-#: src/ContextMenusController.cpp:955
+#: src/ContextMenusController.cpp:956
 msgid "Programs and shortcuts"
 msgstr ""
 
-#: src/ContextMenusController.cpp:1020 src/MenuMapController.cpp:968 src/Snippets.cpp:671
+#: src/ContextMenusController.cpp:1021 src/MenuMapController.cpp:968 src/Snippets.cpp:671
 msgid "Windows"
 msgstr ""
 
-#: src/ContextMenusController.cpp:1020
+#: src/ContextMenusController.cpp:1021
 msgid "Installed apps"
 msgstr ""
 

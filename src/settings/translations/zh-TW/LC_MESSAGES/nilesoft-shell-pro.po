@@ -789,7 +789,7 @@ msgstr "目前"
 msgid "Pinned"
 msgstr "已釘選"
 
-#: ui/pages/backups.slint:98 src/ContextMenusController.cpp:380
+#: ui/pages/backups.slint:98 src/ContextMenusController.cpp:381
 msgid "{n} file"
 msgid_plural "{n} files"
 msgstr[0] "{n} 個檔案"
@@ -2937,7 +2937,7 @@ msgstr "測試翻譯檔案"
 msgid "Translation files"
 msgstr "翻譯檔案"
 
-#: src/AppController.cpp:300 src/ContextMenusController.cpp:557 src/MenuMapController.cpp:1733 src/OpenWithController.cpp:993
+#: src/AppController.cpp:300 src/ContextMenusController.cpp:558 src/MenuMapController.cpp:1733 src/OpenWithController.cpp:993
 msgid "All files"
 msgstr "所有檔案"
 
@@ -3205,7 +3205,7 @@ msgstr "文字文件"
 msgid "Shortcut"
 msgstr "捷徑"
 
-#: src/AppearanceController.cpp:83 src/ContextMenusController.cpp:338 src/ContextMenusController.cpp:363 src/EditorController.cpp:360
+#: src/AppearanceController.cpp:83 src/ContextMenusController.cpp:339 src/ContextMenusController.cpp:364 src/EditorController.cpp:360
 msgid "Read-only"
 msgstr "唯讀"
 
@@ -3270,7 +3270,7 @@ msgstr "將從磁碟刪除 {} 的快照（「{}」）。此動作無法復原。
 msgid "The active config is the shared one in the install folder, which this app never writes to. Create a personal config to get snapshots."
 msgstr "目前使用的是安裝資料夾中的共用設定檔，本應用程式從不寫入它。請建立個人設定檔以取得快照。"
 
-#: src/BackupsController.cpp:132 src/ContextMenusController.cpp:88 src/ContextMenusController.cpp:175 src/EditorController.cpp:258 src/MenuBuilderController.cpp:223 src/OpenWithController.cpp:340 src/SnippetsController.cpp:184 src/SnippetsController.cpp:698
+#: src/BackupsController.cpp:132 src/ContextMenusController.cpp:89 src/ContextMenusController.cpp:176 src/EditorController.cpp:258 src/MenuBuilderController.cpp:223 src/OpenWithController.cpp:340 src/SnippetsController.cpp:184 src/SnippetsController.cpp:698
 msgid "The config file doesn't exist: {}"
 msgstr "設定檔不存在：{}"
 
@@ -4105,160 +4105,160 @@ msgstr[0] "已保留 {n} 項你的選單地圖變更。你的副本已儲存在�
 msgid "Your copy is saved in Backups."
 msgstr "你的副本已儲存在「備份」中。"
 
-#: src/ContextMenusController.cpp:208
+#: src/ContextMenusController.cpp:209
 msgid "The config couldn't be read."
 msgstr "無法讀取設定檔。"
 
-#: src/ContextMenusController.cpp:365
+#: src/ContextMenusController.cpp:366
 msgid "Complex: edit it in the Config Editor"
 msgstr "較複雜：請在設定檔編輯器中編輯"
 
-#: src/ContextMenusController.cpp:367
+#: src/ContextMenusController.cpp:368
 msgid "{} (outside your config)"
 msgstr "{}（不在你的設定檔中）"
 
-#: src/ContextMenusController.cpp:377
+#: src/ContextMenusController.cpp:378
 msgid "No modify or remove rules in your config."
 msgstr "你的設定檔中沒有 modify 或 remove 規則。"
 
-#: src/ContextMenusController.cpp:378
+#: src/ContextMenusController.cpp:379
 msgid "{n} rule in {0}. Turning one off comments it out; turning it back on restores it."
 msgid_plural "{n} rules in {0}. Turning one off comments it out; turning it back on restores it."
 msgstr[0] "{0} 中有 {n} 項規則。關閉某項規則會將其標為註解；重新開啟即可還原。"
 
-#: src/ContextMenusController.cpp:393
+#: src/ContextMenusController.cpp:394
 msgid "Couldn't change {}"
 msgstr "無法變更 {}"
 
-#: src/ContextMenusController.cpp:393 src/ContextMenusController.cpp:690
+#: src/ContextMenusController.cpp:394 src/ContextMenusController.cpp:691
 msgid "Edit the import line in the Config Editor instead."
 msgstr "請改在設定檔編輯器中編輯該 import 行。"
 
-#: src/ContextMenusController.cpp:406
+#: src/ContextMenusController.cpp:407
 msgid "Couldn't change this rule"
 msgstr "無法變更此規則"
 
-#: src/ContextMenusController.cpp:406
+#: src/ContextMenusController.cpp:407
 msgid "Edit it in the Config Editor instead."
 msgstr "請改在設定檔編輯器中編輯。"
 
-#: src/ContextMenusController.cpp:428 src/EditorController.cpp:762 src/MenuBuilderController.cpp:513 src/OpenWithController.cpp:1031 src/SnippetsController.cpp:892
+#: src/ContextMenusController.cpp:429 src/EditorController.cpp:762 src/MenuBuilderController.cpp:513 src/OpenWithController.cpp:1031 src/SnippetsController.cpp:892
 msgid "Can't check the config"
 msgstr "無法檢查設定檔"
 
-#: src/ContextMenusController.cpp:428 src/MenuBuilderController.cpp:513 src/OpenWithController.cpp:1031 src/SnippetsController.cpp:892
+#: src/ContextMenusController.cpp:429 src/MenuBuilderController.cpp:513 src/OpenWithController.cpp:1031 src/SnippetsController.cpp:892
 msgid "shell.exe was not found, so nothing was saved."
 msgstr "找不到 shell.exe，因此未儲存任何內容。"
 
-#: src/ContextMenusController.cpp:473 src/ContextMenusController.cpp:482 src/MenuBuilderController.cpp:518 src/MenuMapController.cpp:1986 src/MenuMapController.cpp:2004 src/OpenWithController.cpp:1036 src/SnippetsController.cpp:896
+#: src/ContextMenusController.cpp:474 src/ContextMenusController.cpp:483 src/MenuBuilderController.cpp:518 src/MenuMapController.cpp:1986 src/MenuMapController.cpp:2004 src/OpenWithController.cpp:1036 src/SnippetsController.cpp:896
 msgid "Not saved"
 msgstr "未儲存"
 
-#: src/ContextMenusController.cpp:473 src/ContextMenusController.cpp:482
+#: src/ContextMenusController.cpp:474 src/ContextMenusController.cpp:483
 msgid "{} is read-only here."
 msgstr "{} 在此為唯讀。"
 
-#: src/ContextMenusController.cpp:512
+#: src/ContextMenusController.cpp:513
 msgid "Saved, but a file couldn't be deleted"
 msgstr "已儲存，但有一個檔案無法刪除"
 
-#: src/ContextMenusController.cpp:514 src/MenuMapController.cpp:2034 src/MenuMapController.cpp:2141
+#: src/ContextMenusController.cpp:515 src/MenuMapController.cpp:2034 src/MenuMapController.cpp:2141
 msgid "Saved"
 msgstr "已儲存"
 
-#: src/ContextMenusController.cpp:514 src/EditorController.cpp:808 src/MenuBuilderController.cpp:561 src/MenuMapController.cpp:2034 src/MenuMapController.cpp:2141 src/OpenWithController.cpp:1146
+#: src/ContextMenusController.cpp:515 src/EditorController.cpp:808 src/MenuBuilderController.cpp:561 src/MenuMapController.cpp:2034 src/MenuMapController.cpp:2141 src/OpenWithController.cpp:1146
 msgid "No changes were needed."
 msgstr "不需要變更。"
 
-#: src/ContextMenusController.cpp:515 src/EditorController.cpp:809 src/MenuMapController.cpp:2035 src/MenuMapController.cpp:2142
+#: src/ContextMenusController.cpp:516 src/EditorController.cpp:809 src/MenuMapController.cpp:2035 src/MenuMapController.cpp:2142
 msgid "Snapshot {} was taken first."
 msgstr "已先建立快照 {}。"
 
-#: src/ContextMenusController.cpp:529 src/MenuMapController.cpp:2047 src/SnippetsController.cpp:985
+#: src/ContextMenusController.cpp:530 src/MenuMapController.cpp:2047 src/SnippetsController.cpp:985
 msgid "Not saved: the config would fail to load"
 msgstr "未儲存：設定檔將無法載入"
 
-#: src/ContextMenusController.cpp:532 src/EditorController.cpp:831 src/MenuBuilderController.cpp:576 src/MenuMapController.cpp:2050 src/OpenWithController.cpp:1161 src/SnippetsController.cpp:988
+#: src/ContextMenusController.cpp:533 src/EditorController.cpp:831 src/MenuBuilderController.cpp:576 src/MenuMapController.cpp:2050 src/OpenWithController.cpp:1161 src/SnippetsController.cpp:988
 msgid "Couldn't save"
 msgstr "無法儲存"
 
-#: src/ContextMenusController.cpp:597
+#: src/ContextMenusController.cpp:598
 msgid "Choose a .nss file to add"
 msgstr "選擇要新增的 .nss 檔案"
 
-#: src/ContextMenusController.cpp:597
+#: src/ContextMenusController.cpp:598
 msgid "Shell config files"
 msgstr "Shell 設定檔"
 
-#: src/ContextMenusController.cpp:603
+#: src/ContextMenusController.cpp:604
 msgid "That's your shell.nss"
 msgstr "這是你的 shell.nss"
 
-#: src/ContextMenusController.cpp:603
+#: src/ContextMenusController.cpp:604
 msgid "Pick another .nss file to add to it."
 msgstr "請選擇另一個 .nss 檔案新增到其中。"
 
-#: src/ContextMenusController.cpp:609
+#: src/ContextMenusController.cpp:610
 msgid "Couldn't read the file"
 msgstr "無法讀取該檔案"
 
-#: src/ContextMenusController.cpp:645
+#: src/ContextMenusController.cpp:646
 msgid "Already in your config"
 msgstr "已在你的設定中"
 
-#: src/ContextMenusController.cpp:645
+#: src/ContextMenusController.cpp:646
 msgid "shell.nss already imports {}."
 msgstr "shell.nss 已匯入 {}。"
 
-#: src/ContextMenusController.cpp:648
+#: src/ContextMenusController.cpp:649
 msgid "{} added"
 msgstr "已新增 {}"
 
-#: src/ContextMenusController.cpp:648
+#: src/ContextMenusController.cpp:649
 msgid "Save to check it and use it. Nothing is written until then."
 msgstr "儲存後會檢查並使用它。在此之前不會寫入任何內容。"
 
-#: src/ContextMenusController.cpp:690
+#: src/ContextMenusController.cpp:691
 msgid "Couldn't remove {}"
 msgstr "無法移除 {}"
 
-#: src/ContextMenusController.cpp:780
+#: src/ContextMenusController.cpp:781
 msgid "Written by hand"
 msgstr "手動撰寫"
 
-#: src/ContextMenusController.cpp:790
+#: src/ContextMenusController.cpp:791
 msgid "Choose a program for it"
 msgstr "請為它選擇一個程式"
 
-#: src/ContextMenusController.cpp:792 src/OpenWithController.cpp:605
+#: src/ContextMenusController.cpp:793 src/OpenWithController.cpp:605
 msgid "Not found: {}"
 msgstr "找不到：{}"
 
-#: src/ContextMenusController.cpp:827 src/MenuMapController.cpp:2153 src/MenuModel.cpp:535 src/OpenWithModel.cpp:1434
+#: src/ContextMenusController.cpp:828 src/MenuMapController.cpp:2153 src/MenuModel.cpp:535 src/OpenWithModel.cpp:1434
 msgid "Line {}: {}"
 msgstr "第 {} 行：{}"
 
-#: src/ContextMenusController.cpp:834
+#: src/ContextMenusController.cpp:835
 msgid "The Taskbar module is off, so the taskbar's menu doesn't show these apps. Turn it on under Modules."
 msgstr "「工作列」模組已關閉，因此工作列選單不會顯示這些應用程式。請在「模組」中開啟它。"
 
-#: src/ContextMenusController.cpp:836
+#: src/ContextMenusController.cpp:837
 msgid "Your imports\\taskbar.nss doesn't read this list: it was changed by hand, or it comes from an older version. Take the new taskbar.nss on the Home page (your copy goes into a backup), or open it in the Config Editor."
 msgstr "你的 imports\\taskbar.nss 不會讀取此清單：它被手動修改過，或是來自舊版本。請在首頁採用新的 taskbar.nss（你的副本會放入備份），或在設定檔編輯器中開啟它。"
 
-#: src/ContextMenusController.cpp:955
+#: src/ContextMenusController.cpp:956
 msgid "Choose a program or shortcut"
 msgstr "選擇程式或捷徑"
 
-#: src/ContextMenusController.cpp:955
+#: src/ContextMenusController.cpp:956
 msgid "Programs and shortcuts"
 msgstr "程式和捷徑"
 
-#: src/ContextMenusController.cpp:1020 src/MenuMapController.cpp:968 src/Snippets.cpp:671
+#: src/ContextMenusController.cpp:1021 src/MenuMapController.cpp:968 src/Snippets.cpp:671
 msgid "Windows"
 msgstr "Windows"
 
-#: src/ContextMenusController.cpp:1020
+#: src/ContextMenusController.cpp:1021
 msgid "Installed apps"
 msgstr "已安裝的應用程式"
 
@@ -6181,113 +6181,35 @@ msgstr "設定為桌面背景"
 msgid "Restore previous versions"
 msgstr "還原舊版"
 
-#~ msgid "on the edit"
-#~ msgstr "在編輯方塊中"
-
-#~ msgid "SHA256SUMS.txt is not served from this project's releases."
-#~ msgstr "SHA256SUMS.txt 並非來自此專案的發行版本。"
-
-#~ msgid "Add a separator before"
-#~ msgstr "在前方新增分隔線"
-
-#~ msgid "Rename to {}"
-#~ msgstr "重新命名為 {}"
-
-#~ msgid "When the app starts, at most once a day."
-#~ msgstr "在應用程式啟動時檢查，每天最多一次。"
-
-#~ msgid "Updates download and are verified in the background; you pick when to restart. MSI installs still need one administrator prompt."
-#~ msgstr "更新會在背景下載並驗證；由你決定何時重新啟動。MSI 安裝仍需確認一次系統管理員提示。"
-
-#~ msgid "Change command"
-#~ msgstr "變更命令"
-
-#~ msgid "Move to the bottom"
-#~ msgstr "移至底端"
-
-#~ msgid "{} statement(s) in the file aren't menus or items and will be dropped on save. First: {}"
-#~ msgstr "檔案中有 {} 個陳述式不是選單或選單項目，儲存時將會捨棄。第一個：{}"
-
-#~ msgid "Couldn't turn on {}"
-#~ msgstr "無法開啟「{}」"
-
-#~ msgid "Move to {}, at the bottom"
-#~ msgstr "移至 {} 底端"
-
-#~ msgid "No preview: the snippet couldn't be downloaded. {}"
-#~ msgstr "無法預覽：未能下載此擴充功能。{}"
-
-#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
-#~ msgstr "「自動」會依照 Windows 顯示語言（目前為 {}）。變更後會立即套用。"
-
-#~ msgid "Imported from {}."
-#~ msgstr "從 {} 匯入。"
-
-#~ msgid "The snippets by RubicBG come from his collection on GitHub. One is downloaded only when you turn it on, and only if it matches the version this app was checked with."
-#~ msgstr "標示「作者：RubicBG」的擴充功能來自他在 GitHub 上的合集。只有在你開啟開關時才會下載，而且只有與本應用程式檢查過的版本完全一致時才會使用。"
-
-#~ msgid "The downloaded file isn't the version this app checked, so it wasn't used."
-#~ msgstr "下載的檔案不是本應用程式檢查過的版本，因此未使用。"
-
-#~ msgid "Move to the top"
-#~ msgstr "移至頂端"
-
-#~ msgid "Each module is an import line in shell.nss. Turning one off comments the line out."
-#~ msgstr "每個模組對應 shell.nss 中的一行 import。關閉模組會將該行變成註解。"
+#~ msgid "multiple selection"
+#~ msgstr "多重選取"
 
 #~ msgid "Add separators"
 #~ msgstr "新增分隔線"
 
-#~ msgid "No visible change"
-#~ msgstr "沒有可見的變更"
-
-#~ msgid "Couldn't download the snippet: {}"
-#~ msgstr "無法下載擴充功能：{}"
-
-#~ msgid "Program (.exe)"
-#~ msgstr "程式 (.exe)"
-
-#~ msgid "Disable"
-#~ msgstr "停用"
-
-#~ msgid "{} can't be downloaded from this address."
-#~ msgstr "無法從此位址下載 {}。"
-
-#~ msgid "Turn the bundled menus on or off, and the rules that hide, move or rename Windows' own items."
-#~ msgstr "開啟或關閉內建選單，以及隱藏、移動或重新命名 Windows 內建選單項目的規則。"
-
-#~ msgid "The file has a syntax problem at line {}: {}"
-#~ msgstr "檔案第 {} 行有語法問題：{}"
-
-#~ msgid "To move one of your items, use Edit code or the Menu Builder."
-#~ msgstr "要移動你自己的選單項目，請使用「編輯程式碼」或「自訂選單」。"
-
 #~ msgid "{} line(s) of the file weren't written by this page and will be replaced on save. First: {}"
 #~ msgstr "檔案中有 {} 行不是由此頁面寫入的，儲存時將會取代。第一行：{}"
 
-#~ msgid "Show a shortcut"
-#~ msgstr "顯示快速鍵"
+#~ msgid "Each module is an import line in shell.nss. Turning one off comments the line out."
+#~ msgstr "每個模組對應 shell.nss 中的一行 import。關閉模組會將該行變成註解。"
+
+#~ msgid "When the app starts, at most once a day."
+#~ msgstr "在應用程式啟動時檢查，每天最多一次。"
+
+#~ msgid "Add a separator after"
+#~ msgstr "在後方新增分隔線"
 
 #~ msgid "(set when the menu opens)"
 #~ msgstr "（開啟選單時決定）"
 
-#~ msgid "Move to {}, at the top"
-#~ msgstr "移至 {} 頂端"
+#~ msgid "Turn the bundled menus on or off, and the rules that hide, move or rename Windows' own items."
+#~ msgstr "開啟或關閉內建選單，以及隱藏、移動或重新命名 Windows 內建選單項目的規則。"
 
-#~ msgid "Move to the middle"
-#~ msgstr "移至中間"
+#~ msgid "The file doesn't start with the generated header."
+#~ msgstr "檔案開頭不是自動產生的標頭。"
 
-#~ msgid "Move to {}, position {}"
-#~ msgstr "移至 {} 的第 {} 個位置"
-
-#~ msgid "Move to {}"
-#~ msgstr "移至 {}"
-
-#~ msgid "multiple selection"
-#~ msgstr "多重選取"
-
-#~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
-#~ msgstr "此擴充功能不會新增自己的選單項目：它會變更或隱藏其他項目，或在其他地方運作。以下是它的程式碼。"
+#~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
+#~ msgstr "{} 隨 Shell 一起提供。在這裡變更後，更新會保留你的副本，並提供與新版本比較的選項。"
 
 #~ msgid "Shown for a {} file."
 #~ msgstr "顯示的是 {} 檔案的選單。"
@@ -6295,11 +6217,44 @@ msgstr "還原舊版"
 #~ msgid "Managed by the app"
 #~ msgstr "由本應用程式管理"
 
-#~ msgid "Downloading the snippet…"
-#~ msgstr "正在下載擴充功能…"
+#~ msgid "Move to {}, at the middle"
+#~ msgstr "移至 {} 中間"
+
+#~ msgid "Move to the bottom"
+#~ msgstr "移至底端"
+
+#~ msgid "Items matching an expression"
+#~ msgstr "符合運算式的項目"
+
+#~ msgid "Add a separator {}"
+#~ msgstr "新增分隔線（{}）"
+
+#~ msgid "Move to the top"
+#~ msgstr "移至頂端"
 
 #~ msgid "No preview ({}). This is the snippet's code."
 #~ msgstr "無法預覽（{}）。以下是此擴充功能的程式碼。"
+
+#~ msgid "Move to the middle"
+#~ msgstr "移至中間"
+
+#~ msgid "Couldn't download the snippet. Check your internet connection and try again."
+#~ msgstr "無法下載擴充功能。請檢查網路連線，然後再試一次。"
+
+#~ msgid "Downloading the code…"
+#~ msgstr "正在下載程式碼…"
+
+#~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
+#~ msgstr "你的修改已保留。你可以將檔案與新版本比較，或改用新版本。改用前會先把你的副本儲存到「備份」中。"
+
+#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
+#~ msgstr "「自動」會依照 Windows 顯示語言（目前為 {}）。變更後會立即套用。"
+
+#~ msgid "Downloading the snippet…"
+#~ msgstr "正在下載擴充功能…"
+
+#~ msgid "Move to {}, at the bottom"
+#~ msgstr "移至 {} 底端"
 
 #~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
 #~ msgstr "擴充功能新增的選單項目以藍色標示；灰色的項目是選單中原本就有的。"
@@ -6307,56 +6262,101 @@ msgstr "還原舊版"
 #~ msgid "The Windows items you hid, renamed or moved on the Menu map page."
 #~ msgstr "你在「選單地圖」頁面隱藏、重新命名或移動的 Windows 選單項目。"
 
-#~ msgid "RubicBG's snippet collection"
-#~ msgstr "RubicBG 的擴充功能合集"
-
-#~ msgid "no selection"
-#~ msgstr "未選取"
-
-#~ msgid "Items matching an expression"
-#~ msgstr "符合運算式的項目"
-
-#~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
-#~ msgstr "{} 隨 Shell 一起提供。在這裡變更後，更新會保留你的副本，並提供與新版本比較的選項。"
-
 #~ msgid "on the start"
 #~ msgstr "在「開始」功能表中"
 
-#~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
-#~ msgstr "你的修改已保留。你可以將檔案與新版本比較，或改用新版本。改用前會先把你的副本儲存到「備份」中。"
+#~ msgid "Rename to {}"
+#~ msgstr "重新命名為 {}"
 
-#~ msgid "Downloading the code…"
-#~ msgstr "正在下載程式碼…"
+#~ msgid "{} statement(s) in the file aren't menus or items and will be dropped on save. First: {}"
+#~ msgstr "檔案中有 {} 個陳述式不是選單或選單項目，儲存時將會捨棄。第一個：{}"
+
+#~ msgid "Disable"
+#~ msgstr "停用"
+
+#~ msgid "Updates download and are verified in the background; you pick when to restart. MSI installs still need one administrator prompt."
+#~ msgstr "更新會在背景下載並驗證；由你決定何時重新啟動。MSI 安裝仍需確認一次系統管理員提示。"
+
+#~ msgid "The file has a syntax problem at line {}: {}"
+#~ msgstr "檔案第 {} 行有語法問題：{}"
 
 #~ msgid "Couldn't download SHA256SUMS.txt: {}"
 #~ msgstr "無法下載 SHA256SUMS.txt：{}"
 
+#~ msgid "Change command"
+#~ msgstr "變更命令"
+
+#~ msgid "Add a separator before"
+#~ msgstr "在前方新增分隔線"
+
+#~ msgid "Change state"
+#~ msgstr "變更狀態"
+
+#~ msgid "Imported from {}."
+#~ msgstr "從 {} 匯入。"
+
+#~ msgid "Couldn't download the snippet: {}"
+#~ msgstr "無法下載擴充功能：{}"
+
+#~ msgid "The downloaded file isn't the version this app checked, so it wasn't used."
+#~ msgstr "下載的檔案不是本應用程式檢查過的版本，因此未使用。"
+
+#~ msgid "Show a shortcut"
+#~ msgstr "顯示快速鍵"
+
+#~ msgid "{} can't be downloaded from this address."
+#~ msgstr "無法從此位址下載 {}。"
+
+#~ msgid "SHA256SUMS.txt is not served from this project's releases."
+#~ msgstr "SHA256SUMS.txt 並非來自此專案的發行版本。"
+
+#~ msgid "RubicBG's snippet collection"
+#~ msgstr "RubicBG 的擴充功能合集"
+
+#~ msgid "No preview: the snippet couldn't be downloaded. {}"
+#~ msgstr "無法預覽：未能下載此擴充功能。{}"
+
 #~ msgid "Move to position {}"
 #~ msgstr "移至第 {} 個位置"
 
-#~ msgid "The file doesn't start with the generated header."
-#~ msgstr "檔案開頭不是自動產生的標頭。"
+#~ msgid "Move to {}"
+#~ msgstr "移至 {}"
 
-#~ msgid "Add a separator {}"
-#~ msgstr "新增分隔線（{}）"
+#~ msgid "To move one of your items, use Edit code or the Menu Builder."
+#~ msgstr "要移動你自己的選單項目，請使用「編輯程式碼」或「自訂選單」。"
 
-#~ msgid "Move to {}, at the middle"
-#~ msgstr "移至 {} 中間"
+#~ msgid "Program (.exe)"
+#~ msgstr "程式 (.exe)"
 
-#~ msgid "Add a separator after"
-#~ msgstr "在後方新增分隔線"
+#~ msgid "Move to {}, at the top"
+#~ msgstr "移至 {} 頂端"
 
 #~ msgid "Change visibility"
 #~ msgstr "變更可見度"
 
-#~ msgid "Add a tip"
-#~ msgstr "新增提示"
+#~ msgid "Move to {}, position {}"
+#~ msgstr "移至 {} 的第 {} 個位置"
+
+#~ msgid "The snippets by RubicBG come from his collection on GitHub. One is downloaded only when you turn it on, and only if it matches the version this app was checked with."
+#~ msgstr "標示「作者：RubicBG」的擴充功能來自他在 GitHub 上的合集。只有在你開啟開關時才會下載，而且只有與本應用程式檢查過的版本完全一致時才會使用。"
+
+#~ msgid "No visible change"
+#~ msgstr "沒有可見的變更"
+
+#~ msgid "no selection"
+#~ msgstr "未選取"
 
 #~ msgid "{} isn't downloaded yet."
 #~ msgstr "{} 尚未下載。"
 
-#~ msgid "Couldn't download the snippet. Check your internet connection and try again."
-#~ msgstr "無法下載擴充功能。請檢查網路連線，然後再試一次。"
+#~ msgid "on the edit"
+#~ msgstr "在編輯方塊中"
 
-#~ msgid "Change state"
-#~ msgstr "變更狀態"
+#~ msgid "Add a tip"
+#~ msgstr "新增提示"
+
+#~ msgid "Couldn't turn on {}"
+#~ msgstr "無法開啟「{}」"
+
+#~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
+#~ msgstr "此擴充功能不會新增自己的選單項目：它會變更或隱藏其他項目，或在其他地方運作。以下是它的程式碼。"
