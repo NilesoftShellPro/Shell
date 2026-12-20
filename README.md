@@ -11,7 +11,7 @@
 <p align="center">
   <a href="https://github.com/NilesoftShellPro/Shell/actions/workflows/build.yml"><img src="https://github.com/NilesoftShellPro/Shell/actions/workflows/build.yml/badge.svg?branch=dev" alt="Build"></a>
   <a href="https://github.com/NilesoftShellPro/Shell/actions/workflows/docs.yml"><img src="https://github.com/NilesoftShellPro/Shell/actions/workflows/docs.yml/badge.svg" alt="Docs"></a>
-  <a href="https://github.com/NilesoftShellPro/Shell/releases"><img src="https://img.shields.io/github/downloads/NilesoftShellPro/Shell/total?label=downloads" alt="Total downloads"></a>
+  <a href="https://github.com/NilesoftShellPro/Shell/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fnilesoftshellpro.github.io%2FShell%2Fdownloads.json" alt="Downloads"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
 </p>
 
