@@ -9,6 +9,10 @@ on:
       - "packages/assets/**"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+  release:
+    types: [published]
 
 permissions:
   contents: read
@@ -36,6 +40,26 @@ jobs:
         run: bun run build
         env:
           BASE: /Shell/
+
+      - name: Download count
+        run: |
+          set -o pipefail
+          total=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/releases" --jq '[.[].assets[] | select(.name | test("\\.(msi|zip)$")) | .download_count] | add // 0' | awk '{s+=$1} END {print s+0}') || total=""
+          if [ -n "$total" ]; then
+            label=$(awk -v n="$total" 'BEGIN {
+              if (n >= 1000000) { v = n / 1000000; s = "M" }
+              else if (n >= 1000) { v = n / 1000; s = "k" }
+              else { printf "%d", n; exit }
+              t = sprintf("%.1f", v); sub(/\.0$/, "", t); printf "%s%s", t, s
+            }')
+            echo "Installer downloads (msi, zip): $total -> badge \"$label\""
+            mkdir -p dist
+            jq -n --arg m "$label" '{schemaVersion: 1, label: "downloads", message: $m, color: "blue", cacheSeconds: 3600}' > dist/downloads.json
+          else
+            echo "Download count unavailable; leaving dist/downloads.json out"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Check links
         run: bun run check.ts
