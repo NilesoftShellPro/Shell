@@ -11,6 +11,7 @@
 <p align="center">
   <a href="https://github.com/NilesoftShellPro/Shell/actions/workflows/build.yml"><img src="https://github.com/NilesoftShellPro/Shell/actions/workflows/build.yml/badge.svg?branch=dev" alt="Build"></a>
   <a href="https://github.com/NilesoftShellPro/Shell/actions/workflows/docs.yml"><img src="https://github.com/NilesoftShellPro/Shell/actions/workflows/docs.yml/badge.svg" alt="Docs"></a>
+  <a href="https://github.com/NilesoftShellPro/Shell/releases"><img src="https://img.shields.io/github/downloads/NilesoftShellPro/Shell/total?label=downloads" alt="Total downloads"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
 </p>
 
@@ -116,6 +117,19 @@ The complete list of credits and acknowledgments can be found on the [About This
 - **The Nilesoft Shell Pro app.** A desktop app for checking the installation, editing the configuration, seeing
   and rearranging the real menu on the Menu map, adding snippets and restoring backups. It is in English, Arabic,
   Spanish and Chinese (Simplified and Traditional). See [The app](#the-app).
+
+## Languages
+
+**The app** is available in English, Arabic, Chinese (Simplified and Traditional), French, Russian and Spanish.
+French and Russian arrive with 2.3.4. Pick a language in *Preferences*, or leave it on *Auto* to follow Windows.
+
+**The right-click menu** is available in 18 languages: English, Arabic, Chinese (Simplified and Traditional), Dutch,
+French, German, Italian, Japanese, Korean, Norwegian, Portuguese (Brazil), Romanian, Russian, Slovenian, Spanish,
+Turkish and Ukrainian. It follows the app's language.
+
+Want to add or improve a language? The app uses a `.po` file in `src/settings/translations`, and the menu uses a
+`.nss` file in `src/bin/imports/lang`. The [localization guide](src/bin/imports/lang/Localization_guide.md)
+explains the menu files. Pull requests are welcome.
 
 ## Screenshots
 
@@ -312,6 +326,9 @@ bun run serve   # http://127.0.0.1:4000/Shell/
 - [Deliond](https://github.com/Deliond) translated the app into Spanish on his own;
   [zhonglixun](https://github.com/zhonglixun) reviewed the Chinese translation and reported many issues;
   kaser4 reviewed and corrected the Arabic translation;
+  [yogigroumpf-code](https://github.com/yogigroumpf-code) translated the app into French and reviewed it;
+  [THreeSH98](https://github.com/THreeSH98) translated the app into Russian and brought every menu language in line
+  with Windows' own wording;
   advanced03, TheDoctor121 and FroztySeven sent bug reports that led to fixes.
 - The default menus come from
   [Abdullah-Masood-05/nilesoft-shell-config](https://github.com/Abdullah-Masood-05/nilesoft-shell-config) (MIT).
