@@ -45,6 +45,16 @@
 
 Nilesoft Shell Pro is not on winget, Scoop, Chocolatey or any other package manager yet. The packages there install the original Nilesoft Shell.
 
+## What's new in 2.3.4
+
+- **French and Russian** for the app, and French for the right-click menu. Thanks to yogigroumpf-code and THreeSH98.
+- **Menu translations updated** for all 18 languages to match the wording Windows itself uses (THreeSH98).
+- **Fix:** on the Menu map, placing an item in one menu no longer moves it in other menus.
+- **Fix:** `io.delete` removes a folder completely, even when something inside is read-only.
+- **Fix:** the Diagnostics list on Home shows new messages again after *Clear log*.
+- **Clearer arguments:** the argument fields explain that a plain `@` is written `@@`, and warn about email addresses.
+- **Fix:** Go to > All Control Panel Items opens the Control Panel, not God Mode.
+
 ## What's new in 2.3.3
 
 - **Clear log** on the app's Home page, next to *Open shell.log*.
@@ -121,7 +131,7 @@ The complete list of credits and acknowledgments can be found on the [About This
 ## Languages
 
 **The app** is available in English, Arabic, Chinese (Simplified and Traditional), French, Russian and Spanish.
-French and Russian arrive with 2.3.4. Pick a language in *Preferences*, or leave it on *Auto* to follow Windows.
+Pick a language in *Preferences*, or leave it on *Auto* to follow Windows.
 
 **The right-click menu** is available in 18 languages: English, Arabic, Chinese (Simplified and Traditional), Dutch,
 French, German, Italian, Japanese, Korean, Norwegian, Portuguese (Brazil), Romanian, Russian, Slovenian, Spanish,
