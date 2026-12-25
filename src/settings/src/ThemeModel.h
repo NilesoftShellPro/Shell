@@ -145,6 +145,17 @@ struct EffectChoice
 };
 EffectChoice effectChoice(int choice, const nss::Literal *effect, const nss::Literal *opacity);
 
+// What else to write when a colour is picked for `key`, so that it shows: a
+// background that is fully transparent gets opacity 100 and a gradient over it is
+// turned off; a border that isn't drawn is turned on, with a size. `values` are
+// the literals in effect with the new colour already in place. The user's
+// expressions belong in it too (not literals): those keys are left alone.
+// Returns key -> literal; empty for any other key, or a transparent colour.
+inline constexpr const char *kColorPickKeys[] = { "theme.background.opacity", "theme.background.gradient.enabled",
+                                                  "theme.border.enabled", "theme.border.opacity", "theme.border.size" };
+std::vector<std::pair<std::string, std::string>> colorPickExtras(const std::string &key, const Values &values,
+                                                                const SystemInfo &sys);
+
 // The gradient's colour at `t` (0..1) between its stops; transparent without one.
 uint32_t gradientAt(const Resolved &r, double t);
 

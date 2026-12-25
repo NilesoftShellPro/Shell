@@ -402,3 +402,51 @@ TEST_CASE("theme model: the preview's acrylic layers")
     CHECK(light.tint == 0x00FFFFFFu);
     CHECK(acrylicLayer(light) == 0x1AFFFFFFu);
 }
+
+TEST_CASE("theme model: what a picked colour needs to show")
+{
+    using Extras = std::vector<std::pair<std::string, std::string>>;
+    const auto s = sys(false, true);
+    const std::string bg = "theme.background.color", border = "theme.border.color";
+
+    // A clear background (opacity 0, auto or unset over an effect) is made solid; a number stays.
+    for (const char *opacity : { "0", "auto" }) {
+        auto v = make({ { "theme.background.color", "#123456" }, { "theme.background.opacity", opacity } });
+        CHECK(colorPickExtras(bg, v, s) == Extras{ { "theme.background.opacity", "100" } });
+    }
+    CHECK(colorPickExtras(bg, make({ { "theme.background.color", "#123456" } }), s) ==
+          Extras{ { "theme.background.opacity", "100" } });
+    CHECK(colorPickExtras(bg, make({ { "theme.background.color", "#123456" }, { "theme.background.opacity", "40" } }), s)
+              .empty());
+    // Solid already (Windows transparency off), a clear colour, or another key: nothing.
+    CHECK(colorPickExtras(bg, make({ { "theme.background.color", "#123456" } }), sys(false)).empty());
+    CHECK(colorPickExtras(bg, make({ { "theme.background.color", "#12345600" } }), s).empty());
+    CHECK(colorPickExtras("theme.item.text.normal", make({ { "theme.item.text.normal", "#123456" } }), s).empty());
+
+    // The user's expressions are left alone.
+    auto v = make({ { "theme.background.color", "#123456" },
+                    { "theme.background.opacity", "sys.dark ? 0 : 50" },
+                    { "theme.background.gradient.enabled", "sys.dark" } });
+    CHECK(colorPickExtras(bg, v, s).empty());
+
+    // A border that is off, has no size or is fully clear.
+    v = make({ { "theme.border.color", "#123456" }, { "theme.border.enabled", "false" }, { "theme.border.size", "0" } });
+    CHECK(colorPickExtras(border, v, s) ==
+          Extras{ { "theme.border.enabled", "true" }, { "theme.border.size", "1" } });
+    v = make({ { "theme.border.color", "#123456" }, { "theme.border.size", "3" }, { "theme.border.opacity", "0" } });
+    CHECK(colorPickExtras(border, v, s) == Extras{ { "theme.border.opacity", "100" } });
+    v = make({ { "theme.border.color", "#123456" }, { "theme.border.size", "3" } });
+    CHECK(colorPickExtras(border, v, s).empty());
+
+    // Picking a background colour, then an effect: the effect shows again.
+    v = make({ { "theme.background.color", "#123456" }, { "theme.background.opacity", "0" } });
+    for (const auto &[key, literal] : colorPickExtras(bg, v, s))
+        v[key] = Literal::parse(literal);
+    CHECK(alpha(resolve(v, s).background) == 0xFF);
+    const auto pick = effectChoice(4, nullptr, &v.at("theme.background.opacity"));
+    CHECK(pick.clearOpacity);
+    v["theme.background.effect"] = Literal::parse(pick.effect);
+    v.erase("theme.background.opacity");
+    CHECK(resolve(v, s).effect == 3);
+    CHECK(alpha(resolve(v, s).background) == 0);
+}

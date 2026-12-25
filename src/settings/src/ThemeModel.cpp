@@ -353,6 +353,12 @@ void applyStates(const Values &values, const std::string &key, States &s, const 
         s.selDis = *c;
 }
 
+bool gradientEnabled(const Values &values)
+{
+    const Literal *v = get(values, "theme.background.gradient.enabled");
+    return v && (v->kind == LiteralKind::Number ? v->number != 0 : v->boolValue());
+}
+
 } // namespace
 
 int radiusPx(int step)
@@ -560,8 +566,7 @@ Resolved resolve(const Values &values, const SystemInfo &sys)
     // theme.background.gradient (ContextMenu.cpp, "theme.gradient"): enabled, then
     // linear = [x1, y1, x2, y2] in percent of the menu or radial = [...], then the
     // stops, each [offset, colour, opacity].
-    const Literal *gradientOn = get(values, "theme.background.gradient.enabled");
-    if (gradientOn && (gradientOn->kind == LiteralKind::Number ? gradientOn->number != 0 : gradientOn->boolValue())) {
+    if (gradientEnabled(values)) {
         bool shape = false;
         auto nums = [](const Literal &v, std::vector<double> &out) {
             for (const auto &item : v.items)
@@ -757,6 +762,36 @@ EffectChoice effectChoice(int choice, const Literal *effect, const Literal *opac
     }
     // Every effect but none needs a background that isn't solid.
     out.clearOpacity = choice != 1 && opacity && opacity->kind == LiteralKind::Number && opacity->number >= 100;
+    return out;
+}
+
+std::vector<std::pair<std::string, std::string>> colorPickExtras(const std::string &key, const Values &values,
+                                                                const SystemInfo &sys)
+{
+    std::vector<std::pair<std::string, std::string>> out;
+    const auto own = color(values, key.c_str(), sys);
+    if (!own || alphaOf(*own) == 0)
+        return out;
+    Values next = values;
+    auto add = [&](const char *k, const char *literal) {
+        if (auto it = values.find(k); it != values.end() && !it->second.isLiteral())
+            return;
+        next[k] = Literal::parse(literal);
+        out.emplace_back(k, literal);
+    };
+    if (key == "theme.background.color") {
+        if (alphaOf(resolve(values, sys).background) == 0)
+            add("theme.background.opacity", "100");
+        if (gradientEnabled(values))
+            add("theme.background.gradient.enabled", "false");
+    } else if (key == "theme.border.color" && resolve(values, sys).borderSize == 0) {
+        if (auto e = boolean(values, "theme.border.enabled"); e && !*e)
+            add("theme.border.enabled", "true");
+        if (number(values, "theme.border.opacity") == 0.0)
+            add("theme.border.opacity", "100");
+        if (resolve(next, sys).borderSize == 0) // no size either: the theme's, or a 0
+            add("theme.border.size", "1");
+    }
     return out;
 }
 

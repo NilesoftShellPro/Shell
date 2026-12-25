@@ -577,6 +577,7 @@ export component ColorPicker inherits VerticalLayout {
             function pick() {
                 root.sat = clamp(self.mouse-x / self.width, 0, 1);
                 root.val = 1 - clamp(self.mouse-y / self.height, 0, 1);
+                if (root.alpha == 0) { root.alpha = 1; } // not an invisible colour
                 root.emit();
             }
             pointer-event(e) => {
@@ -606,6 +607,10 @@ export component ColorPicker inherits VerticalLayout {
             mouse-cursor: pointer;
             function pick() {
                 root.hue = clamp(self.mouse-x / self.width, 0, 1) * 359.9;
+                // White, grey and black have no hue to show: give them one.
+                if (root.sat < 0.01) { root.sat = 1; }
+                if (root.val < 0.01) { root.val = 1; }
+                if (root.alpha == 0) { root.alpha = 1; }
                 root.emit();
             }
             pointer-event(e) => {

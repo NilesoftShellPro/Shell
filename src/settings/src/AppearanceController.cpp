@@ -307,7 +307,10 @@ void AppearanceController::bindCallbacks()
             reset(i);
             return;
         }
-        apply(i, v);
+        if (def.kind == Kind::Color)
+            applyColor(i, v);
+        else
+            apply(i, v);
     });
     st.on_set_number([this](int i, float value) {
         if (i < 0 || i >= int(fieldDefs().size()))
@@ -325,7 +328,7 @@ void AppearanceController::bindCallbacks()
         if (i < 0 || i >= int(fieldDefs().size()))
             return;
         uint32_t rgba = (uint32_t(c.red()) << 24) | (uint32_t(c.green()) << 16) | (uint32_t(c.blue()) << 8) | c.alpha();
-        apply(i, Literal::makeColor(rgba).text);
+        applyColor(i, Literal::makeColor(rgba).text);
     });
     st.on_set_index([this](int i, int choice) {
         if (i < 0 || i >= int(fieldDefs().size()))
@@ -428,6 +431,35 @@ void AppearanceController::apply(int index, const std::string &literal)
     }
     if (errors_.erase(index))
         rebuild(); // save_.set already rebuilt; refresh the cleared error
+}
+
+void AppearanceController::applyColor(int index, const std::string &literal)
+{
+    const std::string key = fieldDefs()[size_t(index)].key;
+    auto values = currentValues();
+    values[key] = Literal::parse(literal);
+    // The user's expressions too, so that they are left alone.
+    for (const char *k : theme::kColorPickKeys)
+        if (auto text = save_.current(k); text && !values.count(k))
+            values[k] = Literal::parse(*text);
+    const auto extras = theme::colorPickExtras(key, values, system_);
+    // Nothing else to write, or a colour the schema rejects (apply() shows why).
+    if (extras.empty() || !PendingChanges().set(key, literal).empty()) {
+        apply(index, literal);
+        return;
+    }
+    errors_.erase(index);
+    // One edit: the colour and what makes it show.
+    save_.edit([&](PendingChanges &pending) {
+        auto stage = [&](const std::string &k, const std::string &v) {
+            const auto o = save_.origins(k);
+            const auto *saved = o.app ? o.app : o.file;
+            pending.stage(k, v, kPage, saved ? std::optional<std::string>(saved->value) : std::nullopt);
+        };
+        stage(key, literal);
+        for (const auto &[k, v] : extras)
+            stage(k, v);
+    });
 }
 
 void AppearanceController::selectEffect(int index, int choice)

@@ -7,6 +7,7 @@
 #include "doctest.h"
 
 #include "PendingChanges.h"
+#include "ThemeModel.h"
 #include "ThemePresets.h"
 
 #include "nss/ConfigGraph.h"
@@ -327,6 +328,49 @@ TEST_CASE("presets: each preset saved over a seeded config passes shell.exe -con
         for (const auto &[key, value] : overridesIn(root))
             if (presets::isThemeKey(key))
                 CHECK_MESSAGE(preset.values.count(key) == 1, key);
+    }
+}
+
+TEST_CASE("presets: after any preset, every palette colour can still be changed")
+{
+    constexpr uint32_t kPicked = 0xFF12AB34; // #12AB34, in no preset
+    const struct
+    {
+        const char *key;
+        bool (*shows)(const theme::Resolved &);
+    } palette[] = {
+        { "theme.background.color", [](const theme::Resolved &r) { return r.background == kPicked && !r.gradient; } },
+        { "theme.item.text.normal", [](const theme::Resolved &r) { return r.text.nor == kPicked; } },
+        { "theme.item.back.select", [](const theme::Resolved &r) { return r.back.sel == kPicked; } },
+        { "theme.item.text.select", [](const theme::Resolved &r) { return r.text.sel == kPicked; } },
+        { "theme.item.text.normal.disabled", [](const theme::Resolved &r) { return r.text.norDis == kPicked; } },
+        { "theme.border.color", [](const theme::Resolved &r) { return r.borderColor == kPicked && r.borderSize > 0; } },
+    };
+
+    std::vector<presets::Preset> list = presets::all();
+    list.insert(list.begin(), presets::Preset{}); // and no preset at all
+    for (const auto &preset : list) {
+        PendingChanges pending;
+        REQUIRE(presets::stage(pending, preset, {}, [](const std::string &) { return std::nullopt; }).empty());
+        theme::Values values;
+        for (const auto &[key, change] : pending.items())
+            values[key] = nss::Literal::parse(*change.literal);
+        for (int mode = 0; mode < 4; ++mode) {
+            theme::SystemInfo sys;
+            sys.appsDark = (mode & 1) != 0;
+            sys.transparency = (mode & 2) != 0;
+            for (const auto &entry : palette) {
+                INFO("preset ", preset.id, ", ", std::string(entry.key), ", dark ", sys.appsDark, ", transparency ", sys.transparency);
+                auto picked = values;
+                picked[entry.key] = nss::Literal::parse("#12AB34");
+                for (const auto &[key, literal] : theme::colorPickExtras(entry.key, picked, sys)) {
+                    CHECK(pending.set(key, literal).empty()); // a value the schema takes
+                    picked[key] = nss::Literal::parse(literal);
+                    pending.forget(key);
+                }
+                CHECK(entry.shows(theme::resolve(picked, sys)));
+            }
+        }
     }
 }
 
