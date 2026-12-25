@@ -366,8 +366,10 @@ export component PresetConfirm inherits ConfirmDialog {
     kind: "warning";
     confirm-label: @tr("Apply");
     confirmed => {
+        // Read first: index follows PresetsState.confirm, which is cleared next.
+        let picked = root.index;
         PresetsState.confirm = -1;
-        PresetsState.apply(root.index);
+        PresetsState.apply(picked);
     }
     cancelled => { PresetsState.confirm = -1; }
 }
