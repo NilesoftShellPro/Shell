@@ -45,6 +45,12 @@
 
 Nilesoft Shell Pro is not on winget, Scoop, Chocolatey or any other package manager yet. The packages there install the original Nilesoft Shell.
 
+## What's new in 2.3.5
+
+- **Fix:** picking a theme on the Appearance page works again when you have already changed theme settings. *Apply* in the message that asks first did nothing.
+- **Fix:** changing a colour after picking a theme now shows in the menu, also with see-through, gradient and borderless themes.
+- **Fix:** the rainbow bar in the colour picker also works on white, grey and black.
+
 ## What's new in 2.3.4
 
 - **French and Russian** for the app, and French for the right-click menu. Thanks to yogigroumpf-code and THreeSH98.
