@@ -290,23 +290,23 @@ msgstr "{} 像素"
 msgid "Auto (≈{}{})"
 msgstr "自动 (≈{}{})"
 
-#: ui/components/theme-controls.slint:678 ui/components/theme-controls.slint:678
+#: ui/components/theme-controls.slint:683 ui/components/theme-controls.slint:683
 msgid "Pick a colour"
 msgstr "选择颜色"
 
-#: ui/components/theme-controls.slint:727
+#: ui/components/theme-controls.slint:732
 msgid "Segoe UI (menu default)"
 msgstr "Segoe UI（菜单默认）"
 
-#: ui/components/theme-controls.slint:740
+#: ui/components/theme-controls.slint:745
 msgid "Font family"
 msgstr "字体"
 
-#: ui/components/theme-controls.slint:787
+#: ui/components/theme-controls.slint:792
 msgid "Search installed fonts"
 msgstr "搜索已安装的字体"
 
-#: ui/components/theme-controls.slint:840
+#: ui/components/theme-controls.slint:845
 msgid "Set by an expression"
 msgstr "由表达式设置"
 
@@ -3217,39 +3217,39 @@ msgstr "固定到“开始”屏幕"
 msgid "Choose another app"
 msgstr "选择其他应用"
 
-#: src/AppearanceController.cpp:643
+#: src/AppearanceController.cpp:675
 msgid "Windows Transparency effects is off, so Shell draws this menu solid. Turn it on in Personalization > Colors, or choose Auto, which Shell applies even with it off."
 msgstr "Windows 的“透明效果”已关闭，因此 Shell 会将此菜单绘制为不透明。请在“个性化 > 颜色”中开启，或选择“自动”（即使透明效果已关闭，“自动”也会生效）。"
 
-#: src/AppearanceController.cpp:645
+#: src/AppearanceController.cpp:677
 msgid "Auto is acrylic on Windows 11, even with Windows Transparency effects off."
 msgstr "在 Windows 11 上，“自动”为亚克力效果，即使 Windows 的“透明效果”已关闭也是如此。"
 
-#: src/AppearanceController.cpp:646
+#: src/AppearanceController.cpp:678
 msgid "Auto is blur on Windows 10, even with Windows Transparency effects off."
 msgstr "在 Windows 10 上，“自动”为模糊效果，即使 Windows 的“透明效果”已关闭也是如此。"
 
-#: src/AppearanceController.cpp:648
+#: src/AppearanceController.cpp:680
 msgid "Not set: acrylic while Windows Transparency effects is on, none while it is off."
 msgstr "未设置：Windows 的“透明效果”开启时为亚克力效果，关闭时无效果。"
 
-#: src/AppearanceController.cpp:650
+#: src/AppearanceController.cpp:682
 msgid "The blurred desktop with the tint over it, as Auto gives on Windows 11. For a stronger look, raise the tint's alpha."
 msgstr "模糊的桌面上叠加一层色调，与 Windows 11 上“自动”的效果相同。如需更明显的效果，请提高色调的 Alpha 值。"
 
-#: src/AppearanceController.cpp:652
+#: src/AppearanceController.cpp:684
 msgid "Alpha sets the strength: 40 light, FF hides the blur."
 msgstr "Alpha 决定强度：40 较淡，FF 会完全遮住模糊效果。"
 
-#: src/AppearanceController.cpp:654
+#: src/AppearanceController.cpp:686
 msgid "From effect = [n, tint, opacity]; a change here goes to background.tintcolor, which wins."
 msgstr "来自 effect = [n, tint, opacity]；在此处的更改会写入 background.tintcolor，并优先生效。"
 
-#: src/AppearanceController.cpp:657
+#: src/AppearanceController.cpp:689
 msgid "No effect: the menu is solid, so opacity doesn't apply."
 msgstr "无效果：菜单不透明，因此不透明度不起作用。"
 
-#: src/AppearanceController.cpp:658
+#: src/AppearanceController.cpp:690
 msgid "The background colour over the effect: 0 % shows only the effect and its tint, 100 % is solid and turns the effect off."
 msgstr "覆盖在效果上的背景颜色：0 % 只显示效果及其色调，100 % 为不透明并关闭效果。"
 
@@ -6181,11 +6181,95 @@ msgstr "设置为桌面背景"
 msgid "Restore previous versions"
 msgstr "还原以前的版本"
 
-#~ msgid "multiple selection"
-#~ msgstr "多选"
+#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
+#~ msgstr "“自动”跟随 Windows 显示语言（当前为 {}）。更改后立即生效。"
 
-#~ msgid "Add separators"
-#~ msgstr "添加分隔线"
+#~ msgid "Move to the bottom"
+#~ msgstr "移到底部"
+
+#~ msgid "Imported from {}."
+#~ msgstr "从 {} 导入。"
+
+#~ msgid "Program (.exe)"
+#~ msgstr "程序 (.exe)"
+
+#~ msgid "no selection"
+#~ msgstr "未选择"
+
+#~ msgid "Add a separator after"
+#~ msgstr "在后面添加分隔线"
+
+#~ msgid "Move to {}, position {}"
+#~ msgstr "移到 {} 的第 {} 个位置"
+
+#~ msgid "{} can't be downloaded from this address."
+#~ msgstr "无法从此地址下载 {}。"
+
+#~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
+#~ msgstr "{} 随 Shell 一起提供。在这里更改后，更新会保留你的副本，并提供与新版本比较的选项。"
+
+#~ msgid "Show a shortcut"
+#~ msgstr "显示快捷键"
+
+#~ msgid "To move one of your items, use Edit code or the Menu Builder."
+#~ msgstr "要移动你自己的菜单项，请使用“编辑代码”或“自定义菜单”。"
+
+#~ msgid "Move to {}, at the top"
+#~ msgstr "移到 {} 顶部"
+
+#~ msgid "Change command"
+#~ msgstr "更改命令"
+
+#~ msgid "RubicBG's snippet collection"
+#~ msgstr "RubicBG 的扩展功能合集"
+
+#~ msgid "When the app starts, at most once a day."
+#~ msgstr "在应用启动时检查，每天最多一次。"
+
+#~ msgid "Managed by the app"
+#~ msgstr "由本应用管理"
+
+#~ msgid "The file has a syntax problem at line {}: {}"
+#~ msgstr "文件第 {} 行存在语法问题：{}"
+
+#~ msgid "Couldn't turn on {}"
+#~ msgstr "无法开启“{}”"
+
+#~ msgid "Change state"
+#~ msgstr "更改状态"
+
+#~ msgid "Move to the middle"
+#~ msgstr "移到中间"
+
+#~ msgid "Move to {}, at the middle"
+#~ msgstr "移到 {} 中间"
+
+#~ msgid "Couldn't download the snippet: {}"
+#~ msgstr "无法下载扩展功能：{}"
+
+#~ msgid "Move to position {}"
+#~ msgstr "移到第 {} 个位置"
+
+#~ msgid "Change visibility"
+#~ msgstr "更改可见性"
+
+#~ msgid "Move to {}"
+#~ msgstr "移到 {}"
+
+#~ msgid "Updates download and are verified in the background; you pick when to restart. MSI installs still need one administrator prompt."
+#~ msgstr "更新会在后台下载并验证；由你决定何时重启。MSI 安装仍需确认一次管理员提示。"
+
+#~ msgid "The downloaded file isn't the version this app checked, so it wasn't used."
+#~ msgstr "下载的文件不是本应用检查过的版本，因此未使用。"
+
+#~ msgid "The file doesn't start with the generated header."
+#~ msgstr "文件开头不是自动生成的文件头。"
+
+#~ msgid "Turn the bundled menus on or off, and the rules that hide, move or rename Windows' own items."
+#~ msgstr "开启或关闭内置菜单，以及隐藏、移动或重命名 Windows 自带菜单项的规则。"
+
+#~ msgid "Downloading the code…"
+#~ msgstr "正在下载代码…"
 
 #~ msgid "{} line(s) of the file weren't written by this page and will be replaced on save. First: {}"
 #~ msgstr "文件中有 {} 行不是由此页面写入的，保存时将被替换。第一行：{}"
@@ -6193,170 +6277,86 @@ msgstr "还原以前的版本"
 #~ msgid "Each module is an import line in shell.nss. Turning one off comments the line out."
 #~ msgstr "每个模块对应 shell.nss 中的一行 import。关闭模块会将该行注释掉。"
 
-#~ msgid "When the app starts, at most once a day."
-#~ msgstr "在应用启动时检查，每天最多一次。"
-
-#~ msgid "Add a separator after"
-#~ msgstr "在后面添加分隔线"
-
-#~ msgid "(set when the menu opens)"
-#~ msgstr "（打开菜单时确定）"
-
-#~ msgid "Turn the bundled menus on or off, and the rules that hide, move or rename Windows' own items."
-#~ msgstr "开启或关闭内置菜单，以及隐藏、移动或重命名 Windows 自带菜单项的规则。"
-
-#~ msgid "The file doesn't start with the generated header."
-#~ msgstr "文件开头不是自动生成的文件头。"
-
-#~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
-#~ msgstr "{} 随 Shell 一起提供。在这里更改后，更新会保留你的副本，并提供与新版本比较的选项。"
-
-#~ msgid "Shown for a {} file."
-#~ msgstr "显示的是 {} 文件的菜单。"
-
-#~ msgid "Managed by the app"
-#~ msgstr "由本应用管理"
-
-#~ msgid "Move to {}, at the middle"
-#~ msgstr "移到 {} 中间"
-
-#~ msgid "Move to the bottom"
-#~ msgstr "移到底部"
-
-#~ msgid "Items matching an expression"
-#~ msgstr "与表达式匹配的项"
-
-#~ msgid "Add a separator {}"
-#~ msgstr "添加分隔线（{}）"
-
-#~ msgid "Move to the top"
-#~ msgstr "移到顶部"
-
-#~ msgid "No preview ({}). This is the snippet's code."
-#~ msgstr "无法预览（{}）。以下是此扩展功能的代码。"
-
-#~ msgid "Move to the middle"
-#~ msgstr "移到中间"
-
-#~ msgid "Couldn't download the snippet. Check your internet connection and try again."
-#~ msgstr "无法下载扩展功能。请检查网络连接，然后重试。"
-
-#~ msgid "Downloading the code…"
-#~ msgstr "正在下载代码…"
-
-#~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
-#~ msgstr "你的改动已保留。你可以将文件与新版本比较，或改用新版本。改用前会先把你的副本保存到“备份”中。"
-
-#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
-#~ msgstr "“自动”跟随 Windows 显示语言（当前为 {}）。更改后立即生效。"
-
-#~ msgid "Downloading the snippet…"
-#~ msgstr "正在下载扩展功能…"
-
 #~ msgid "Move to {}, at the bottom"
 #~ msgstr "移到 {} 底部"
-
-#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
-#~ msgstr "扩展功能添加的菜单项以蓝色标出；灰色的菜单项是菜单中原有的。"
-
-#~ msgid "The Windows items you hid, renamed or moved on the Menu map page."
-#~ msgstr "你在“菜单地图”页面隐藏、重命名或移动的 Windows 菜单项。"
-
-#~ msgid "on the start"
-#~ msgstr "在“开始”菜单中"
 
 #~ msgid "Rename to {}"
 #~ msgstr "重命名为 {}"
 
-#~ msgid "{} statement(s) in the file aren't menus or items and will be dropped on save. First: {}"
-#~ msgstr "文件中有 {} 条语句不是菜单或菜单项，保存时将被丢弃。第一条：{}"
+#~ msgid "Move to the top"
+#~ msgstr "移到顶部"
 
-#~ msgid "Disable"
-#~ msgstr "禁用"
-
-#~ msgid "Updates download and are verified in the background; you pick when to restart. MSI installs still need one administrator prompt."
-#~ msgstr "更新会在后台下载并验证；由你决定何时重启。MSI 安装仍需确认一次管理员提示。"
-
-#~ msgid "The file has a syntax problem at line {}: {}"
-#~ msgstr "文件第 {} 行存在语法问题：{}"
-
-#~ msgid "Couldn't download SHA256SUMS.txt: {}"
-#~ msgstr "无法下载 SHA256SUMS.txt：{}"
-
-#~ msgid "Change command"
-#~ msgstr "更改命令"
-
-#~ msgid "Add a separator before"
-#~ msgstr "在前面添加分隔线"
-
-#~ msgid "Change state"
-#~ msgstr "更改状态"
-
-#~ msgid "Imported from {}."
-#~ msgstr "从 {} 导入。"
-
-#~ msgid "Couldn't download the snippet: {}"
-#~ msgstr "无法下载扩展功能：{}"
-
-#~ msgid "The downloaded file isn't the version this app checked, so it wasn't used."
-#~ msgstr "下载的文件不是本应用检查过的版本，因此未使用。"
-
-#~ msgid "Show a shortcut"
-#~ msgstr "显示快捷键"
-
-#~ msgid "{} can't be downloaded from this address."
-#~ msgstr "无法从此地址下载 {}。"
-
-#~ msgid "SHA256SUMS.txt is not served from this project's releases."
-#~ msgstr "SHA256SUMS.txt 并非来自本项目的发布版本。"
-
-#~ msgid "RubicBG's snippet collection"
-#~ msgstr "RubicBG 的扩展功能合集"
-
-#~ msgid "No preview: the snippet couldn't be downloaded. {}"
-#~ msgstr "无法预览：未能下载此扩展功能。{}"
-
-#~ msgid "Move to position {}"
-#~ msgstr "移到第 {} 个位置"
-
-#~ msgid "Move to {}"
-#~ msgstr "移到 {}"
-
-#~ msgid "To move one of your items, use Edit code or the Menu Builder."
-#~ msgstr "要移动你自己的菜单项，请使用“编辑代码”或“自定义菜单”。"
-
-#~ msgid "Program (.exe)"
-#~ msgstr "程序 (.exe)"
-
-#~ msgid "Move to {}, at the top"
-#~ msgstr "移到 {} 顶部"
-
-#~ msgid "Change visibility"
-#~ msgstr "更改可见性"
-
-#~ msgid "Move to {}, position {}"
-#~ msgstr "移到 {} 的第 {} 个位置"
-
-#~ msgid "The snippets by RubicBG come from his collection on GitHub. One is downloaded only when you turn it on, and only if it matches the version this app was checked with."
-#~ msgstr "标注“作者：RubicBG”的扩展功能来自他在 GitHub 上的合集。只有在你打开开关时才会下载，并且只有与本应用检查过的版本完全一致时才会使用。"
-
-#~ msgid "No visible change"
-#~ msgstr "无可见更改"
-
-#~ msgid "no selection"
-#~ msgstr "未选择"
-
-#~ msgid "{} isn't downloaded yet."
-#~ msgstr "{} 尚未下载。"
+#~ msgid "multiple selection"
+#~ msgstr "多选"
 
 #~ msgid "on the edit"
 #~ msgstr "在编辑框中"
 
+#~ msgid "Shown for a {} file."
+#~ msgstr "显示的是 {} 文件的菜单。"
+
+#~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
+#~ msgstr "你的改动已保留。你可以将文件与新版本比较，或改用新版本。改用前会先把你的副本保存到“备份”中。"
+
+#~ msgid "Add separators"
+#~ msgstr "添加分隔线"
+
+#~ msgid "Add a separator before"
+#~ msgstr "在前面添加分隔线"
+
+#~ msgid "Add a separator {}"
+#~ msgstr "添加分隔线（{}）"
+
+#~ msgid "{} statement(s) in the file aren't menus or items and will be dropped on save. First: {}"
+#~ msgstr "文件中有 {} 条语句不是菜单或菜单项，保存时将被丢弃。第一条：{}"
+
+#~ msgid "on the start"
+#~ msgstr "在“开始”菜单中"
+
+#~ msgid "SHA256SUMS.txt is not served from this project's releases."
+#~ msgstr "SHA256SUMS.txt 并非来自本项目的发布版本。"
+
 #~ msgid "Add a tip"
 #~ msgstr "添加提示"
 
-#~ msgid "Couldn't turn on {}"
-#~ msgstr "无法开启“{}”"
+#~ msgid "The Windows items you hid, renamed or moved on the Menu map page."
+#~ msgstr "你在“菜单地图”页面隐藏、重命名或移动的 Windows 菜单项。"
+
+#~ msgid "(set when the menu opens)"
+#~ msgstr "（打开菜单时确定）"
+
+#~ msgid "The snippets by RubicBG come from his collection on GitHub. One is downloaded only when you turn it on, and only if it matches the version this app was checked with."
+#~ msgstr "标注“作者：RubicBG”的扩展功能来自他在 GitHub 上的合集。只有在你打开开关时才会下载，并且只有与本应用检查过的版本完全一致时才会使用。"
+
+#~ msgid "Items matching an expression"
+#~ msgstr "与表达式匹配的项"
+
+#~ msgid "Couldn't download SHA256SUMS.txt: {}"
+#~ msgstr "无法下载 SHA256SUMS.txt：{}"
 
 #~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
 #~ msgstr "此扩展功能不会添加自己的菜单项：它会更改或隐藏其他菜单项，或在其他位置起作用。以下是它的代码。"
+
+#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
+#~ msgstr "扩展功能添加的菜单项以蓝色标出；灰色的菜单项是菜单中原有的。"
+
+#~ msgid "No visible change"
+#~ msgstr "无可见更改"
+
+#~ msgid "{} isn't downloaded yet."
+#~ msgstr "{} 尚未下载。"
+
+#~ msgid "Disable"
+#~ msgstr "禁用"
+
+#~ msgid "No preview ({}). This is the snippet's code."
+#~ msgstr "无法预览（{}）。以下是此扩展功能的代码。"
+
+#~ msgid "Downloading the snippet…"
+#~ msgstr "正在下载扩展功能…"
+
+#~ msgid "Couldn't download the snippet. Check your internet connection and try again."
+#~ msgstr "无法下载扩展功能。请检查网络连接，然后重试。"
+
+#~ msgid "No preview: the snippet couldn't be downloaded. {}"
+#~ msgstr "无法预览：未能下载此扩展功能。{}"

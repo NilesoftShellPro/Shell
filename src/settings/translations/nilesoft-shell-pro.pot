@@ -291,23 +291,23 @@ msgstr ""
 msgid "Auto (≈{}{})"
 msgstr ""
 
-#: ui/components/theme-controls.slint:678 ui/components/theme-controls.slint:678
+#: ui/components/theme-controls.slint:683 ui/components/theme-controls.slint:683
 msgid "Pick a colour"
 msgstr ""
 
-#: ui/components/theme-controls.slint:727
+#: ui/components/theme-controls.slint:732
 msgid "Segoe UI (menu default)"
 msgstr ""
 
-#: ui/components/theme-controls.slint:740
+#: ui/components/theme-controls.slint:745
 msgid "Font family"
 msgstr ""
 
-#: ui/components/theme-controls.slint:787
+#: ui/components/theme-controls.slint:792
 msgid "Search installed fonts"
 msgstr ""
 
-#: ui/components/theme-controls.slint:840
+#: ui/components/theme-controls.slint:845
 msgid "Set by an expression"
 msgstr ""
 
@@ -3218,39 +3218,39 @@ msgstr ""
 msgid "Choose another app"
 msgstr ""
 
-#: src/AppearanceController.cpp:643
+#: src/AppearanceController.cpp:675
 msgid "Windows Transparency effects is off, so Shell draws this menu solid. Turn it on in Personalization > Colors, or choose Auto, which Shell applies even with it off."
 msgstr ""
 
-#: src/AppearanceController.cpp:645
+#: src/AppearanceController.cpp:677
 msgid "Auto is acrylic on Windows 11, even with Windows Transparency effects off."
 msgstr ""
 
-#: src/AppearanceController.cpp:646
+#: src/AppearanceController.cpp:678
 msgid "Auto is blur on Windows 10, even with Windows Transparency effects off."
 msgstr ""
 
-#: src/AppearanceController.cpp:648
+#: src/AppearanceController.cpp:680
 msgid "Not set: acrylic while Windows Transparency effects is on, none while it is off."
 msgstr ""
 
-#: src/AppearanceController.cpp:650
+#: src/AppearanceController.cpp:682
 msgid "The blurred desktop with the tint over it, as Auto gives on Windows 11. For a stronger look, raise the tint's alpha."
 msgstr ""
 
-#: src/AppearanceController.cpp:652
+#: src/AppearanceController.cpp:684
 msgid "Alpha sets the strength: 40 light, FF hides the blur."
 msgstr ""
 
-#: src/AppearanceController.cpp:654
+#: src/AppearanceController.cpp:686
 msgid "From effect = [n, tint, opacity]; a change here goes to background.tintcolor, which wins."
 msgstr ""
 
-#: src/AppearanceController.cpp:657
+#: src/AppearanceController.cpp:689
 msgid "No effect: the menu is solid, so opacity doesn't apply."
 msgstr ""
 
-#: src/AppearanceController.cpp:658
+#: src/AppearanceController.cpp:690
 msgid "The background colour over the effect: 0 % shows only the effect and its tint, 100 % is solid and turns the effect off."
 msgstr ""
 

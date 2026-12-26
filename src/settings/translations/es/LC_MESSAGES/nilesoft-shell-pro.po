@@ -292,23 +292,23 @@ msgstr "{} píxeles"
 msgid "Auto (≈{}{})"
 msgstr "Auto (≈{}{})"
 
-#: ui/components/theme-controls.slint:678 ui/components/theme-controls.slint:678
+#: ui/components/theme-controls.slint:683 ui/components/theme-controls.slint:683
 msgid "Pick a colour"
 msgstr "Elegir un color"
 
-#: ui/components/theme-controls.slint:727
+#: ui/components/theme-controls.slint:732
 msgid "Segoe UI (menu default)"
 msgstr "Segoe UI (predeterminada del menú)"
 
-#: ui/components/theme-controls.slint:740
+#: ui/components/theme-controls.slint:745
 msgid "Font family"
 msgstr "Familia de fuentes"
 
-#: ui/components/theme-controls.slint:787
+#: ui/components/theme-controls.slint:792
 msgid "Search installed fonts"
 msgstr "Buscar fuentes instaladas"
 
-#: ui/components/theme-controls.slint:840
+#: ui/components/theme-controls.slint:845
 msgid "Set by an expression"
 msgstr "Establecido por una expresión"
 
@@ -3226,39 +3226,39 @@ msgstr "Anclar a Inicio"
 msgid "Choose another app"
 msgstr "Elegir otra aplicación"
 
-#: src/AppearanceController.cpp:643
+#: src/AppearanceController.cpp:675
 msgid "Windows Transparency effects is off, so Shell draws this menu solid. Turn it on in Personalization > Colors, or choose Auto, which Shell applies even with it off."
 msgstr "Los efectos de transparencia de Windows están desactivados, así que Shell dibuja este menú sólido. Actívalos en Personalización > Colores o elige Auto, que Shell aplica aunque estén desactivados."
 
-#: src/AppearanceController.cpp:645
+#: src/AppearanceController.cpp:677
 msgid "Auto is acrylic on Windows 11, even with Windows Transparency effects off."
 msgstr "Auto es acrílico en Windows 11, incluso con los efectos de transparencia de Windows desactivados."
 
-#: src/AppearanceController.cpp:646
+#: src/AppearanceController.cpp:678
 msgid "Auto is blur on Windows 10, even with Windows Transparency effects off."
 msgstr "Auto es blur en Windows 10, incluso con los efectos de transparencia de Windows desactivados."
 
-#: src/AppearanceController.cpp:648
+#: src/AppearanceController.cpp:680
 msgid "Not set: acrylic while Windows Transparency effects is on, none while it is off."
 msgstr "Sin definir: acrílico mientras los efectos de transparencia de Windows están activados, ninguno mientras están desactivados."
 
-#: src/AppearanceController.cpp:650
+#: src/AppearanceController.cpp:682
 msgid "The blurred desktop with the tint over it, as Auto gives on Windows 11. For a stronger look, raise the tint's alpha."
 msgstr "El escritorio con blur y el tinte encima, como lo da Auto en Windows 11. Para un aspecto más marcado, sube el alfa del tinte."
 
-#: src/AppearanceController.cpp:652
+#: src/AppearanceController.cpp:684
 msgid "Alpha sets the strength: 40 light, FF hides the blur."
 msgstr "El alfa define la intensidad: 40 suave, FF oculta el blur."
 
-#: src/AppearanceController.cpp:654
+#: src/AppearanceController.cpp:686
 msgid "From effect = [n, tint, opacity]; a change here goes to background.tintcolor, which wins."
 msgstr "Desde effect = [n, tint, opacity]; un cambio aquí va a background.tintcolor, que tiene prioridad."
 
-#: src/AppearanceController.cpp:657
+#: src/AppearanceController.cpp:689
 msgid "No effect: the menu is solid, so opacity doesn't apply."
 msgstr "Sin efecto: el menú es sólido, así que la opacidad no se aplica."
 
-#: src/AppearanceController.cpp:658
+#: src/AppearanceController.cpp:690
 msgid "The background colour over the effect: 0 % shows only the effect and its tint, 100 % is solid and turns the effect off."
 msgstr "El color de fondo sobre el efecto: 0 % muestra solo el efecto y su tinte; 100 % es sólido y desactiva el efecto."
 
@@ -6239,35 +6239,38 @@ msgstr "Establecer como fondo de escritorio"
 msgid "Restore previous versions"
 msgstr "Restaurar versiones anteriores"
 
-#~ msgid "When the app starts, at most once a day."
-#~ msgstr "Al iniciar la aplicación, como máximo una vez al día."
+#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
+#~ msgstr "Auto sigue el idioma de visualización de Windows, que ahora es {}. Un cambio se aplica de inmediato."
 
-#~ msgid "(set when the menu opens)"
-#~ msgstr "(se define al abrir el menú)"
+#~ msgid "Program (.exe)"
+#~ msgstr "Programa (.exe)"
 
 #~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
 #~ msgstr "{} vino con Shell. Una vez que lo cambies aquí, las actualizaciones conservan tu copia y ofrecen compararla con la nueva."
 
+#~ msgid "To move one of your items, use Edit code or the Menu Builder."
+#~ msgstr "Para mover uno de tus elementos, usa Editar código o el Creador de menús."
+
+#~ msgid "When the app starts, at most once a day."
+#~ msgstr "Al iniciar la aplicación, como máximo una vez al día."
+
+#~ msgid "Updates download and are verified in the background; you pick when to restart. MSI installs still need one administrator prompt."
+#~ msgstr "Las actualizaciones se descargan y verifican en segundo plano; tú eliges cuándo reiniciar. Las instalaciones MSI aún necesitan una solicitud de administrador."
+
 #~ msgid "Shown for a {} file."
 #~ msgstr "Se muestra para un archivo {}."
-
-#~ msgid "No preview ({}). This is the snippet's code."
-#~ msgstr "Sin vista previa ({}). Este es el código del snippet."
 
 #~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
 #~ msgstr "Tus cambios se conservan. Compara un archivo con la nueva versión o usa la nueva versión en su lugar. Tu copia se guarda primero en Copias de seguridad."
 
-#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
-#~ msgstr "Auto sigue el idioma de visualización de Windows, que ahora es {}. Un cambio se aplica de inmediato."
-
-#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
-#~ msgstr "Los elementos del snippet aparecen marcados en azul; los atenuados ya están en el menú."
+#~ msgid "SHA256SUMS.txt is not served from this project's releases."
+#~ msgstr "SHA256SUMS.txt no se sirve desde las versiones de este proyecto."
 
 #~ msgid "The Windows items you hid, renamed or moved on the Menu map page."
 #~ msgstr "Los elementos de Windows que ocultaste, renombraste o moviste en la página Mapa de menús."
 
-#~ msgid "Updates download and are verified in the background; you pick when to restart. MSI installs still need one administrator prompt."
-#~ msgstr "Las actualizaciones se descargan y verifican en segundo plano; tú eliges cuándo reiniciar. Las instalaciones MSI aún necesitan una solicitud de administrador."
+#~ msgid "(set when the menu opens)"
+#~ msgstr "(se define al abrir el menú)"
 
 #~ msgid "Couldn't download SHA256SUMS.txt: {}"
 #~ msgstr "No se pudo descargar SHA256SUMS.txt: {}"
@@ -6275,11 +6278,8 @@ msgstr "Restaurar versiones anteriores"
 #~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
 #~ msgstr "Este snippet no agrega elementos propios: cambia u oculta otros elementos, o funciona en otro lugar. Este es su código."
 
-#~ msgid "SHA256SUMS.txt is not served from this project's releases."
-#~ msgstr "SHA256SUMS.txt no se sirve desde las versiones de este proyecto."
+#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
+#~ msgstr "Los elementos del snippet aparecen marcados en azul; los atenuados ya están en el menú."
 
-#~ msgid "To move one of your items, use Edit code or the Menu Builder."
-#~ msgstr "Para mover uno de tus elementos, usa Editar código o el Creador de menús."
-
-#~ msgid "Program (.exe)"
-#~ msgstr "Programa (.exe)"
+#~ msgid "No preview ({}). This is the snippet's code."
+#~ msgstr "Sin vista previa ({}). Este es el código del snippet."

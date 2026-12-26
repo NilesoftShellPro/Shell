@@ -294,23 +294,23 @@ msgstr "{} пикс."
 msgid "Auto (≈{}{})"
 msgstr "Авто (≈{}{})"
 
-#: ui/components/theme-controls.slint:678 ui/components/theme-controls.slint:678
+#: ui/components/theme-controls.slint:683 ui/components/theme-controls.slint:683
 msgid "Pick a colour"
 msgstr "Выбрать цвет"
 
-#: ui/components/theme-controls.slint:727
+#: ui/components/theme-controls.slint:732
 msgid "Segoe UI (menu default)"
 msgstr "Segoe UI (по умолчанию для меню)"
 
-#: ui/components/theme-controls.slint:740
+#: ui/components/theme-controls.slint:745
 msgid "Font family"
 msgstr "Семейство шрифтов"
 
-#: ui/components/theme-controls.slint:787
+#: ui/components/theme-controls.slint:792
 msgid "Search installed fonts"
 msgstr "Поиск установленных шрифтов"
 
-#: ui/components/theme-controls.slint:840
+#: ui/components/theme-controls.slint:845
 msgid "Set by an expression"
 msgstr "Задано выражением"
 
@@ -3235,39 +3235,39 @@ msgstr "Закрепить на начальном экране"
 msgid "Choose another app"
 msgstr "Выбрать другое приложение"
 
-#: src/AppearanceController.cpp:643
+#: src/AppearanceController.cpp:675
 msgid "Windows Transparency effects is off, so Shell draws this menu solid. Turn it on in Personalization > Colors, or choose Auto, which Shell applies even with it off."
 msgstr "Эффекты прозрачности в Windows отключены, поэтому Shell рисует это меню непрозрачным. Включите их в разделе «Персонализация > Цвета» или выберите «Авто» — Shell применяет его даже при отключённой прозрачности."
 
-#: src/AppearanceController.cpp:645
+#: src/AppearanceController.cpp:677
 msgid "Auto is acrylic on Windows 11, even with Windows Transparency effects off."
 msgstr "«Авто» использует акрил в Windows 11, даже если эффекты прозрачности Windows отключены."
 
-#: src/AppearanceController.cpp:646
+#: src/AppearanceController.cpp:678
 msgid "Auto is blur on Windows 10, even with Windows Transparency effects off."
 msgstr "«Авто» использует размытие в Windows 10, даже если эффекты прозрачности Windows отключены."
 
-#: src/AppearanceController.cpp:648
+#: src/AppearanceController.cpp:680
 msgid "Not set: acrylic while Windows Transparency effects is on, none while it is off."
 msgstr "Не задано: акрил при включённых эффектах прозрачности Windows и без эффекта при отключённых."
 
-#: src/AppearanceController.cpp:650
+#: src/AppearanceController.cpp:682
 msgid "The blurred desktop with the tint over it, as Auto gives on Windows 11. For a stronger look, raise the tint's alpha."
 msgstr "Размытый рабочий стол с оттенком поверх него — как в режиме «Авто» на Windows 11. Чтобы усилить эффект, увеличьте альфа-канал оттенка."
 
-#: src/AppearanceController.cpp:652
+#: src/AppearanceController.cpp:684
 msgid "Alpha sets the strength: 40 light, FF hides the blur."
 msgstr "Альфа-канал задаёт интенсивность: 40 — лёгкий оттенок, FF полностью скрывает размытие."
 
-#: src/AppearanceController.cpp:654
+#: src/AppearanceController.cpp:686
 msgid "From effect = [n, tint, opacity]; a change here goes to background.tintcolor, which wins."
 msgstr "Из effect = [n, tint, opacity]; изменение здесь записывается в background.tintcolor, который имеет приоритет."
 
-#: src/AppearanceController.cpp:657
+#: src/AppearanceController.cpp:689
 msgid "No effect: the menu is solid, so opacity doesn't apply."
 msgstr "Без эффекта: меню непрозрачное, поэтому параметр непрозрачности не применяется."
 
-#: src/AppearanceController.cpp:658
+#: src/AppearanceController.cpp:690
 msgid "The background colour over the effect: 0 % shows only the effect and its tint, 100 % is solid and turns the effect off."
 msgstr "Цвет фона поверх эффекта: 0 % показывает только эффект и его оттенок, 100 % делает фон сплошным и отключает эффект."
 

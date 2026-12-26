@@ -301,23 +301,23 @@ msgstr "‏{} بكسل"
 msgid "Auto (≈{}{})"
 msgstr "تلقائي (≈{}{})"
 
-#: ui/components/theme-controls.slint:678 ui/components/theme-controls.slint:678
+#: ui/components/theme-controls.slint:683 ui/components/theme-controls.slint:683
 msgid "Pick a colour"
 msgstr "اختر لون"
 
-#: ui/components/theme-controls.slint:727
+#: ui/components/theme-controls.slint:732
 msgid "Segoe UI (menu default)"
 msgstr "‏Segoe UI (القائمة الافتراضية)"
 
-#: ui/components/theme-controls.slint:740
+#: ui/components/theme-controls.slint:745
 msgid "Font family"
 msgstr "عائلة الخطوط"
 
-#: ui/components/theme-controls.slint:787
+#: ui/components/theme-controls.slint:792
 msgid "Search installed fonts"
 msgstr "البحث في الخطوط المثبتة"
 
-#: ui/components/theme-controls.slint:840
+#: ui/components/theme-controls.slint:845
 msgid "Set by an expression"
 msgstr "معيّن بواسطة تعبير"
 
@@ -3263,39 +3263,39 @@ msgstr "تثبيت في \"ابدأ\""
 msgid "Choose another app"
 msgstr "اختيار تطبيق آخر"
 
-#: src/AppearanceController.cpp:643
+#: src/AppearanceController.cpp:675
 msgid "Windows Transparency effects is off, so Shell draws this menu solid. Turn it on in Personalization > Colors, or choose Auto, which Shell applies even with it off."
 msgstr "تأثيرات الشفافية في Windows متوقفة، لذا يرسم Shell هذه القائمة بلون مصمت. شغّلها من التخصيص > الألوان، أو اختر تلقائي، الذي يطبّقه Shell حتى وهي متوقفة."
 
-#: src/AppearanceController.cpp:645
+#: src/AppearanceController.cpp:677
 msgid "Auto is acrylic on Windows 11, even with Windows Transparency effects off."
 msgstr "الخيار تلقائي يعني أكريليك في Windows 11، حتى مع إيقاف تأثيرات الشفافية في Windows."
 
-#: src/AppearanceController.cpp:646
+#: src/AppearanceController.cpp:678
 msgid "Auto is blur on Windows 10, even with Windows Transparency effects off."
 msgstr "الخيار تلقائي يعني تمويه في Windows 10، حتى مع إيقاف تأثيرات الشفافية في Windows."
 
-#: src/AppearanceController.cpp:648
+#: src/AppearanceController.cpp:680
 msgid "Not set: acrylic while Windows Transparency effects is on, none while it is off."
 msgstr "غير معيّن: أكريليك عندما تكون تأثيرات الشفافية في Windows قيد التشغيل، وبلا عندما تكون متوقفة."
 
-#: src/AppearanceController.cpp:650
+#: src/AppearanceController.cpp:682
 msgid "The blurred desktop with the tint over it, as Auto gives on Windows 11. For a stronger look, raise the tint's alpha."
 msgstr "سطح المكتب المموّه مع الصبغة فوقه، كما يعطيه الخيار تلقائي في Windows 11. للحصول على مظهر أقوى، ارفع قيمة ألفا للصبغة."
 
-#: src/AppearanceController.cpp:652
+#: src/AppearanceController.cpp:684
 msgid "Alpha sets the strength: 40 light, FF hides the blur."
 msgstr "تحدد قيمة ألفا القوة: 40 خفيفة، وFF تخفي التمويه."
 
-#: src/AppearanceController.cpp:654
+#: src/AppearanceController.cpp:686
 msgid "From effect = [n, tint, opacity]; a change here goes to background.tintcolor, which wins."
 msgstr "من effect = [n, tint, opacity]؛ أي تغيير هنا يذهب إلى background.tintcolor، الذي تكون له الأولوية."
 
-#: src/AppearanceController.cpp:657
+#: src/AppearanceController.cpp:689
 msgid "No effect: the menu is solid, so opacity doesn't apply."
 msgstr "بلا تأثير: القائمة مصمتة، لذا لا تنطبق العتامة."
 
-#: src/AppearanceController.cpp:658
+#: src/AppearanceController.cpp:690
 msgid "The background colour over the effect: 0 % shows only the effect and its tint, 100 % is solid and turns the effect off."
 msgstr "لون الخلفية فوق التأثير: 0 % يُظهر التأثير وصبغته فقط، و100 % مصمت ويوقف التأثير."
 
@@ -6472,8 +6472,8 @@ msgstr "تعيين كخلفية لسطح المكتب"
 msgid "Restore previous versions"
 msgstr "استعادة الإصدارات السابقة"
 
-#~ msgid "(set when the menu opens)"
-#~ msgstr "(يُحدَّد عند فتح القائمة)"
+#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
+#~ msgstr "يتبع الخيار التلقائي لغة عرض Windows، وهي حاليًا {}. يُطبَّق التغيير فورًا."
 
 #~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
 #~ msgstr "‏{} مرفق مع Shell. بمجرد تغييره هنا، تحتفظ التحديثات بنسختك وتعرض مقارنتها بالنسخة الجديدة."
@@ -6481,20 +6481,20 @@ msgstr "استعادة الإصدارات السابقة"
 #~ msgid "Shown for a {} file."
 #~ msgstr "يظهر لملف {}."
 
-#~ msgid "No preview ({}). This is the snippet's code."
-#~ msgstr "لا توجد معاينة ({}). هذه هي التعليمات البرمجية للمقتطف."
-
 #~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
 #~ msgstr "تم الاحتفاظ بتغييراتك. قارن ملفًا بالإصدار الجديد، أو استخدم الإصدار الجديد بدلاً منه. يتم حفظ نسختك في النسخ الاحتياطية أولاً."
-
-#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
-#~ msgstr "يتبع الخيار التلقائي لغة عرض Windows، وهي حاليًا {}. يُطبَّق التغيير فورًا."
-
-#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
-#~ msgstr "عناصر المقتطف مميزة باللون الأزرق؛ أما العناصر الرمادية فموجودة بالفعل في القائمة."
 
 #~ msgid "The Windows items you hid, renamed or moved on the Menu map page."
 #~ msgstr "عناصر Windows التي أخفيتها أو أعدت تسميتها أو نقلتها في صفحة خريطة القوائم."
 
+#~ msgid "(set when the menu opens)"
+#~ msgstr "(يُحدَّد عند فتح القائمة)"
+
 #~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
 #~ msgstr "لا يضيف هذا المقتطف عناصر خاصة به: فهو يغيّر عناصر أخرى أو يخفيها، أو يعمل في مكان آخر. هذه هي تعليماته البرمجية."
+
+#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
+#~ msgstr "عناصر المقتطف مميزة باللون الأزرق؛ أما العناصر الرمادية فموجودة بالفعل في القائمة."
+
+#~ msgid "No preview ({}). This is the snippet's code."
+#~ msgstr "لا توجد معاينة ({}). هذه هي التعليمات البرمجية للمقتطف."

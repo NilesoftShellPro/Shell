@@ -292,23 +292,23 @@ msgstr "{} pixels"
 msgid "Auto (≈{}{})"
 msgstr "Auto (≈{}{})"
 
-#: ui/components/theme-controls.slint:678 ui/components/theme-controls.slint:678
+#: ui/components/theme-controls.slint:683 ui/components/theme-controls.slint:683
 msgid "Pick a colour"
 msgstr "Sélectionner une couleur"
 
-#: ui/components/theme-controls.slint:727
+#: ui/components/theme-controls.slint:732
 msgid "Segoe UI (menu default)"
 msgstr "Segoe UI (par défaut pour le menu)"
 
-#: ui/components/theme-controls.slint:740
+#: ui/components/theme-controls.slint:745
 msgid "Font family"
 msgstr "Famille de polices"
 
-#: ui/components/theme-controls.slint:787
+#: ui/components/theme-controls.slint:792
 msgid "Search installed fonts"
 msgstr "Rechercher les polices installées"
 
-#: ui/components/theme-controls.slint:840
+#: ui/components/theme-controls.slint:845
 msgid "Set by an expression"
 msgstr "Défini par une expression"
 
@@ -3226,39 +3226,39 @@ msgstr "Epingler au menu Démarrer"
 msgid "Choose another app"
 msgstr "Choisir une autre application"
 
-#: src/AppearanceController.cpp:643
+#: src/AppearanceController.cpp:675
 msgid "Windows Transparency effects is off, so Shell draws this menu solid. Turn it on in Personalization > Colors, or choose Auto, which Shell applies even with it off."
 msgstr "L'effet de transparence de Windows étant désactivé, Shell affiche ce menu en couleur. Activez-le dans Personnalisation > Couleurs, ou choisissez Auto, option que Shell applique même si l'effet est désactivé."
 
-#: src/AppearanceController.cpp:645
+#: src/AppearanceController.cpp:677
 msgid "Auto is acrylic on Windows 11, even with Windows Transparency effects off."
 msgstr "Auto est acrylique sous Windows 11, même avec les effets de transparence Windows désactivés."
 
-#: src/AppearanceController.cpp:646
+#: src/AppearanceController.cpp:678
 msgid "Auto is blur on Windows 10, even with Windows Transparency effects off."
 msgstr "Le mode automatique floute le rendu sous Windows 10, même lorsque les effets de transparence Windows sont désactivés."
 
-#: src/AppearanceController.cpp:648
+#: src/AppearanceController.cpp:680
 msgid "Not set: acrylic while Windows Transparency effects is on, none while it is off."
 msgstr "Non défini: acrylique lorsque les effets de transparence Windows sont activés, aucun lorsqu’ils sont désactivés."
 
-#: src/AppearanceController.cpp:650
+#: src/AppearanceController.cpp:682
 msgid "The blurred desktop with the tint over it, as Auto gives on Windows 11. For a stronger look, raise the tint's alpha."
 msgstr "Le bureau flou avec la teinte appliquée, comme le fait le mode automatique sous Windows 11. Pour un effet plus prononcé, augmentez la transparence de la teinte."
 
-#: src/AppearanceController.cpp:652
+#: src/AppearanceController.cpp:684
 msgid "Alpha sets the strength: 40 light, FF hides the blur."
 msgstr "Alpha détermine l'intensité: 40 pour la lumière, FF masque le flou."
 
-#: src/AppearanceController.cpp:654
+#: src/AppearanceController.cpp:686
 msgid "From effect = [n, tint, opacity]; a change here goes to background.tintcolor, which wins."
 msgstr "Pour l'effet = [n, tint, opacity]; un changement ici va à background.tintcolor, qui gagne."
 
-#: src/AppearanceController.cpp:657
+#: src/AppearanceController.cpp:689
 msgid "No effect: the menu is solid, so opacity doesn't apply."
 msgstr "Aucun effet: le menu est opaque, donc l’opacité ne s’applique pas."
 
-#: src/AppearanceController.cpp:658
+#: src/AppearanceController.cpp:690
 msgid "The background colour over the effect: 0 % shows only the effect and its tint, 100 % is solid and turns the effect off."
 msgstr "La couleur de fond de l'effet: 0 % affiche uniquement l'effet et sa teinte, 100 % est opaque et désactive l'effet."
 
