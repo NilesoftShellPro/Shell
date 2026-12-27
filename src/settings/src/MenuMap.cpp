@@ -588,6 +588,7 @@ std::optional<Tree> parseTree(std::string_view text, std::string *error)
             rule.title = getString(r, "title");
             rule.titleDynamic = getBool(r, "title_dynamic");
             rule.hasPos = getBool(r, "pos");
+            rule.hasSep = getBool(r, "sep");
             t.rules.push_back(std::move(rule));
         }
     t.systemError = getString(*tree, "system_error");
@@ -678,7 +679,7 @@ std::optional<std::string> ruleProp(const Node &n, std::string_view rule, std::s
     return lit.string;
 }
 
-static bool isOwnPosTail(const std::string &prefix, std::string_view line);
+static bool isOwnTail(const std::string &prefix, std::string_view line);
 
 std::string posRule(const Node &n, std::string_view value, std::string_view type)
 {
@@ -703,13 +704,14 @@ std::string contextType(std::string_view context)
     return {};
 }
 
-std::optional<std::string> ownPosLineType(const std::string &props, std::string_view line)
+// The type= of a line that only sets `prop` for the item (ownPosLineType(), ownSepLineType()).
+static std::optional<std::string> ownLineType(const std::string &props, std::string_view line, std::string_view prop)
 {
     if (props.empty())
         return std::nullopt;
-    // modify(<props> pos=...) or modify(<props> type="<type>" pos=...)
+    // modify(<props> <prop>=...) or modify(<props> type="<type>" <prop>=...)
     std::string type;
-    std::string prefix = "modify(" + props + " pos=";
+    std::string prefix = "modify(" + props + " " + std::string(prop) + "=";
     const std::string typed = "modify(" + props + " type=\"";
     if (line.substr(0, typed.size()) == typed) {
         const auto close = line.find('"', typed.size());
@@ -718,9 +720,65 @@ std::optional<std::string> ownPosLineType(const std::string &props, std::string_
         type = std::string(line.substr(typed.size(), close - typed.size()));
         if (type.empty() || type.find_first_of("\\'\r\n") != std::string::npos)
             return std::nullopt;
-        prefix = std::string(line.substr(0, close + 1)) + " pos=";
+        prefix = std::string(line.substr(0, close + 1)) + " " + std::string(prop) + "=";
     }
-    return isOwnPosTail(prefix, line) ? std::optional<std::string>(type) : std::nullopt;
+    return isOwnTail(prefix, line) ? std::optional<std::string>(type) : std::nullopt;
+}
+
+std::optional<std::string> ownPosLineType(const std::string &props, std::string_view line)
+{
+    return ownLineType(props, line, "pos");
+}
+
+std::optional<std::string> ownSepLineType(const std::string &props, std::string_view line)
+{
+    return ownLineType(props, line, "sep");
+}
+
+int separatorChoice(std::string_view value)
+{
+    auto v = nss::trim(value);
+    if (v.empty())
+        return SepBoth;
+    if (v.size() >= 2 && (v.front() == '"' || v.front() == '\'') && v.back() == v.front())
+        v = v.substr(1, v.size() - 2);
+    std::string s(v);
+    for (auto &ch : s)
+        ch = char(std::tolower(static_cast<unsigned char>(ch)));
+    for (std::string_view prefix : { "sep.", "separator." })
+        if (s.rfind(prefix, 0) == 0)
+            s.erase(0, prefix.size());
+    if (s == "none" || s == "0")
+        return SepNone;
+    if (s == "before" || s == "top" || s == "1")
+        return SepBefore;
+    if (s == "after" || s == "bottom" || s == "2")
+        return SepAfter;
+    if (s == "both" || s == "3")
+        return SepBoth;
+    return SepUnknown;
+}
+
+std::string separatorValue(int choice)
+{
+    switch (choice) {
+    case SepNone: return "none";
+    case SepBefore: return "\"top\"";
+    case SepAfter: return "\"bottom\"";
+    case SepBoth: return "\"both\"";
+    default: return {};
+    }
+}
+
+std::string separatorRule(const Node &n, int choice, std::string_view type)
+{
+    auto m = matchProps(n);
+    auto v = separatorValue(choice);
+    if (m.empty() || v.empty())
+        return {};
+    if (!type.empty())
+        m += " type=" + nss::quoteString(type);
+    return "modify(" + m + " sep=" + v + ")";
 }
 
 bool isOwnPosLine(const std::string &props, std::string_view line)
@@ -734,10 +792,10 @@ bool replacesPosLine(const std::string &props, std::string_view line, std::strin
     return own && *own == type;
 }
 
-// True for a line the app wrote to place this item: `prefix` (modify(<props> pos=) and the
-// value, and nothing else in the rule. A hand-written rule that also sets menu=, title= and so
+// True for a line the app wrote to place this item or give it a separator: `prefix`
+// (modify(<props> pos= or sep=) and the value, and nothing else in the rule. A hand-written rule that also sets menu=, title= and so
 // on is not ours.
-static bool isOwnPosTail(const std::string &prefix, std::string_view line)
+static bool isOwnTail(const std::string &prefix, std::string_view line)
 {
     if (line.size() <= prefix.size() + 1 || line.substr(0, prefix.size()) != prefix || line.back() != ')')
         return false;
@@ -1154,6 +1212,8 @@ std::vector<std::string_view> aliasesOf(std::string_view name)
         return { "pos", "position" };
     if (name == "image")
         return { "image", "icon" };
+    if (name == "sep")
+        return { "sep", "separator" };
     return { name };
 }
 
@@ -1198,6 +1258,12 @@ std::optional<std::string> shellItemProp(const nss::NssDocument &doc, size_t lin
     if (!p)
         return std::nullopt;
     return p->hasValue ? std::string(nss::trim(doc.slice(p->valueSpan))) : std::string();
+}
+
+std::optional<std::string> ruleSeparator(std::string_view rule)
+{
+    auto doc = nss::NssDocument::fromText(std::string(nss::trim(rule)));
+    return shellItemProp(doc, 1, 0, "sep");
 }
 
 std::optional<std::string> ruleImage(std::string_view rule)

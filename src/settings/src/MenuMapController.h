@@ -115,6 +115,16 @@ private:
     // A Windows or program item the map can't list, named by its title.
     void addUnlisted(const std::string &title);
     void place(int index);
+    // Separator: sep= on your item's line, or a modify(... sep=) rule for a Windows item.
+    // `choice` as menumap::Separators.
+    void setSeparator(int choice);
+    // A Windows item's separator as the rules made here give it, counting changes waiting
+    // to be saved. `locked`: a rule in another file that is read later decides it instead.
+    int windowsSeparator(const menumap::Node &n, bool *locked) const;
+    // The saved and waiting lines that give it a sep=, in the order they are read.
+    std::vector<std::string> separatorLines(const menumap::Node &n) const;
+    // A rule that gives it a sep= and is read before settings-app-map.nss (`later`: after it).
+    bool otherSeparatorRule(const menumap::Node &n, bool later) const;
     void resetPosition();
     void reorder(int key, bool up);
     // The items of the menu `e` is in, as planReorder() takes them.
@@ -187,6 +197,7 @@ private:
     menumap::Tree tree_;
     bool haveTree_ = false;
     std::vector<std::string> mapLines_;   // settings-app-map.nss as read with the tree, by line - 1
+    int mapImportLine_ = 0;               // the root's line that imports it, 0 without one
     std::vector<overrides::Override> overrides_; // its override(...) lines
     mutable std::map<std::string, OwnInfo> own_; // by shellKey()
     mutable std::map<std::string, std::optional<nss::NssDocument>> ownDocs_; // by pathKey(), for own_

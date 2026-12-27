@@ -380,6 +380,19 @@ component Wrapped inherits Text {
     font-size: Tokens.caption + 1px;
 }
 
+// The item's separator, applied when picked. It follows the item shown, and goes back to
+// what the item has when a save fails.
+component SeparatorChoice inherits ComboBox {
+    in property <MapDetail> d;
+    property <MapDetail> watched: root.d;
+    property <bool> busy: MenuMapState.busy;
+    changed watched => { self.current-index = root.d.separator; }
+    changed busy => { if (!self.busy) { self.current-index = root.d.separator; } }
+    init => { self.current-index = root.d.separator; }
+    model: [@tr("Separator position" => "None"), @tr("Separator position" => "Before"), @tr("Separator position" => "After"), @tr("Separator position" => "Before and after")];
+    selected => { MenuMapState.set-separator(self.current-index); }
+}
+
 // The selected item: where it comes from, what the rules do to it, and the actions.
 component DetailPanel inherits Rectangle {
     in property <MapDetail> d: MenuMapState.detail;
@@ -691,6 +704,16 @@ component DetailPanel inherits Rectangle {
                     font-size: Tokens.caption;
                 }
                 if root.d.edit-note != "": Wrapped { text: root.d.edit-note; }
+            }
+
+            // sep= on your item's line, or a rule for a Windows item, as Icon.
+            if root.d.can-separator: Section {
+                title: @tr("Separator");
+                SeparatorChoice {
+                    d: root.d;
+                    enabled: !root.d.separator-locked && !root.read-only && !MenuMapState.busy;
+                }
+                if root.d.separator-note != "": Wrapped { text: root.d.separator-note; }
             }
 
             if root.d.can-edit-code || root.d.can-open: Section {

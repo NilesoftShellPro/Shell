@@ -222,7 +222,7 @@ msgstr "右鍵選單"
 msgid "Menus"
 msgstr "選單"
 
-#: ui/components/sidebar.slint:20 ui/pages/menu-map.slint:841 src/ConfigRules.cpp:57
+#: ui/components/sidebar.slint:20 ui/pages/menu-map.slint:864 src/ConfigRules.cpp:57
 msgid "Menu map"
 msgstr "選單地圖"
 
@@ -528,7 +528,7 @@ msgstr "想要更進一步自訂？"
 msgid "Gradients, image colours and per-item rules are in shell.nss and its imports."
 msgstr "漸層、圖示色彩及個別項目的規則位於 shell.nss 及其匯入的檔案中。"
 
-#: ui/pages/appearance.slint:167 ui/pages/appearance.slint:496 ui/pages/appearance.slint:167 ui/pages/appearance.slint:496 src/ConfigRules.cpp:753 src/MenuMapController.cpp:85 src/SnippetPreview.cpp:341
+#: ui/pages/appearance.slint:167 ui/pages/appearance.slint:496 ui/pages/appearance.slint:167 ui/pages/appearance.slint:496 src/ConfigRules.cpp:756 src/MenuMapController.cpp:85 src/SnippetPreview.cpp:341
 msgid "Background"
 msgstr "背景"
 
@@ -984,7 +984,7 @@ msgstr "螢幕擷取畫面"
 msgid "Print Screen saves the open menu"
 msgstr "按 Print Screen 擷取開啟的選單"
 
-#: ui/pages/behavior.slint:187 src/AppearanceController.cpp:82 src/ConfigRules.cpp:738 src/MenuMapController.cpp:85 src/SnippetPreview.cpp:340 src/SnippetPreview.cpp:1847
+#: ui/pages/behavior.slint:187 src/AppearanceController.cpp:82 src/ConfigRules.cpp:741 src/MenuMapController.cpp:85 src/SnippetPreview.cpp:340 src/SnippetPreview.cpp:1847
 msgid "Folder"
 msgstr "資料夾"
 
@@ -1044,7 +1044,7 @@ msgstr "where {}"
 msgid "line {}"
 msgstr "第 {} 行"
 
-#: ui/pages/context-menus.slint:376 ui/pages/menu-map.slint:537 ui/pages/context-menus.slint:376 ui/pages/menu-map.slint:537 ui/pages/openwith.slint:495
+#: ui/pages/context-menus.slint:376 ui/pages/menu-map.slint:550 ui/pages/context-menus.slint:376 ui/pages/menu-map.slint:550 ui/pages/openwith.slint:495
 msgid "Show {} in the menu"
 msgstr "在選單中顯示 {}"
 
@@ -1064,7 +1064,7 @@ msgstr "程式"
 msgid "A program, a shortcut, a document, a web address, or a command such as calc.exe."
 msgstr "程式、捷徑、文件、網址，或像 calc.exe 這樣的命令。"
 
-#: ui/pages/context-menus.slint:467 ui/pages/menu-map.slint:587 ui/pages/context-menus.slint:467 ui/pages/menu-map.slint:587 ui/pages/openwith.slint:311
+#: ui/pages/context-menus.slint:467 ui/pages/menu-map.slint:600 ui/pages/context-menus.slint:467 ui/pages/menu-map.slint:600 ui/pages/openwith.slint:311
 msgid "Browse…"
 msgstr "瀏覽…"
 
@@ -1088,11 +1088,11 @@ msgstr "以系統管理員身分執行"
 msgid "Written by hand in the file. The page keeps it as it is; change it in the Config Editor."
 msgstr "這是在檔案中手動撰寫的內容。此頁面會原樣保留它；請在設定檔編輯器中修改。"
 
-#: ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/menu-map.slint:673 ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/menu-map.slint:673
+#: ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/menu-map.slint:686 ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/menu-map.slint:686
 msgid "Move up"
 msgstr "上移"
 
-#: ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/menu-map.slint:678 ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/menu-map.slint:678
+#: ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/menu-map.slint:691 ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/menu-map.slint:691
 msgid "Move down"
 msgstr "下移"
 
@@ -1153,7 +1153,7 @@ msgstr[0] "已變更 {n} 個檔案"
 msgid "Save"
 msgstr "儲存"
 
-#: ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:854 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:854 ui/pages/snippets.slint:423
+#: ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:877 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:877 ui/pages/snippets.slint:423
 msgid "This is the shared config in the install folder"
 msgstr "這是安裝資料夾中的共用設定檔"
 
@@ -1267,7 +1267,7 @@ msgstr "從磁碟重新載入"
 msgid "Couldn't open the config"
 msgstr "無法開啟設定檔"
 
-#: ui/pages/editor.slint:257 ui/pages/menu-builder.slint:690 ui/pages/editor.slint:257 ui/pages/menu-builder.slint:690 src/ConfigRules.cpp:755 src/MenuModel.cpp:165 src/OtherApps.cpp:268 src/Snippets.cpp:661
+#: ui/pages/editor.slint:257 ui/pages/menu-builder.slint:690 ui/pages/editor.slint:257 ui/pages/menu-builder.slint:690 src/ConfigRules.cpp:758 src/MenuModel.cpp:165 src/OtherApps.cpp:268 src/Snippets.cpp:661
 msgid "Files"
 msgstr "檔案"
 
@@ -1297,7 +1297,7 @@ msgstr "由 Nilesoft Shell Pro 管理。你可以編輯這個檔案，應用程�
 msgid "Problems"
 msgstr "問題"
 
-#: ui/pages/editor.slint:459 ui/pages/menu-map.slint:812 src/EditorController.cpp:712
+#: ui/pages/editor.slint:459 ui/pages/menu-map.slint:835 src/EditorController.cpp:712
 msgid "Checking…"
 msgstr "正在檢查…"
 
@@ -1468,7 +1468,7 @@ msgctxt "Tree badge"
 msgid "menu"
 msgstr "選單"
 
-#: ui/pages/menu-builder.slint:325 src/MenuMapController.cpp:1731 src/OpenWithController.cpp:194
+#: ui/pages/menu-builder.slint:325 src/MenuMapController.cpp:1867 src/OpenWithController.cpp:194
 msgid "Choose an icon"
 msgstr "選擇圖示"
 
@@ -1565,7 +1565,7 @@ msgstr "在字母前加上 & 可將其設為便捷鍵。"
 msgid "Shown in the menu"
 msgstr "顯示在選單中"
 
-#: ui/pages/menu-builder.slint:638 ui/pages/menu-map.slint:573 ui/pages/menu-builder.slint:638 ui/pages/menu-map.slint:573
+#: ui/pages/menu-builder.slint:638 ui/pages/menu-map.slint:586 ui/pages/menu-builder.slint:638 ui/pages/menu-map.slint:586
 msgid "Icon"
 msgstr "圖示"
 
@@ -1591,7 +1591,7 @@ msgstr "顯示於"
 msgid "Everywhere"
 msgstr "所有位置"
 
-#: ui/pages/menu-builder.slint:690 ui/pages/openwith.slint:763 src/ConfigRules.cpp:751 src/MenuModel.cpp:166 src/OtherApps.cpp:269 src/Snippets.cpp:663
+#: ui/pages/menu-builder.slint:690 ui/pages/openwith.slint:763 src/ConfigRules.cpp:754 src/MenuModel.cpp:166 src/OtherApps.cpp:269 src/Snippets.cpp:663
 msgid "Folders"
 msgstr "資料夾"
 
@@ -1717,26 +1717,26 @@ msgstr "最大化"
 msgid "LOOK"
 msgstr "外觀"
 
-#: ui/pages/menu-builder.slint:797 src/MenuBuilderController.cpp:344 src/MenuMapController.cpp:1207 src/TaskbarApps.cpp:561
+#: ui/pages/menu-builder.slint:797 ui/pages/menu-map.slint:711 src/MenuBuilderController.cpp:344 src/MenuMapController.cpp:1330 src/TaskbarApps.cpp:561
 msgid "Separator"
 msgstr "分隔線"
 
-#: ui/pages/menu-builder.slint:803
+#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:392
 msgctxt "Separator position"
 msgid "None"
 msgstr "無"
 
-#: ui/pages/menu-builder.slint:803
+#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:392
 msgctxt "Separator position"
 msgid "Before"
 msgstr "上方"
 
-#: ui/pages/menu-builder.slint:803
+#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:392
 msgctxt "Separator position"
 msgid "After"
 msgstr "下方"
 
-#: ui/pages/menu-builder.slint:803
+#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:392
 msgctxt "Separator position"
 msgid "Before and after"
 msgstr "上方和下方"
@@ -1781,7 +1781,7 @@ msgstr "唯讀。儲存時會寫入 {}。"
 msgid "Nothing to preview yet."
 msgstr "尚無可預覽的內容。"
 
-#: ui/pages/menu-map.slint:301 ui/pages/menu-map.slint:530 src/AppearanceController.cpp:83 src/MenuMapController.cpp:894 src/MenuMapController.cpp:923
+#: ui/pages/menu-map.slint:301 ui/pages/menu-map.slint:543 src/AppearanceController.cpp:83 src/MenuMapController.cpp:1017 src/MenuMapController.cpp:1046
 msgid "Hidden"
 msgstr "隱藏"
 
@@ -1789,175 +1789,175 @@ msgstr "隱藏"
 msgid "Moved"
 msgstr "已移動"
 
-#: ui/pages/menu-map.slint:406
+#: ui/pages/menu-map.slint:419
 msgid "Select an item to see where it comes from and what you can do with it."
 msgstr "選取一個選單項目，查看它的來源以及可以對它做什麼。"
 
-#: ui/pages/menu-map.slint:411
+#: ui/pages/menu-map.slint:424
 msgid "Not in the list?"
 msgstr "清單中沒有？"
 
-#: ui/pages/menu-map.slint:417
+#: ui/pages/menu-map.slint:430
 msgid "Its title, as the menu shows it"
 msgstr "選單中顯示的標題"
 
-#: ui/pages/menu-map.slint:424 ui/pages/rules.slint:130
+#: ui/pages/menu-map.slint:437 ui/pages/rules.slint:130
 msgid "Add"
 msgstr "新增"
 
-#: ui/pages/menu-map.slint:463
+#: ui/pages/menu-map.slint:476
 msgid "Comes from"
 msgstr "來源"
 
-#: ui/pages/menu-map.slint:497
+#: ui/pages/menu-map.slint:510
 msgid "Shows when"
 msgstr "顯示條件"
 
-#: ui/pages/menu-map.slint:506 src/BehaviorController.cpp:24
+#: ui/pages/menu-map.slint:519 src/BehaviorController.cpp:24
 msgid "Rules"
 msgstr "規則"
 
-#: ui/pages/menu-map.slint:512
+#: ui/pages/menu-map.slint:525
 msgid "Open {}"
 msgstr "開啟 {}"
 
-#: ui/pages/menu-map.slint:517
+#: ui/pages/menu-map.slint:530
 msgid "Context Menus page"
 msgstr "右鍵選單頁面"
 
-#: ui/pages/menu-map.slint:525 ui/pages/openwith.slint:718
+#: ui/pages/menu-map.slint:538 ui/pages/openwith.slint:718
 msgid "In the menu"
 msgstr "選單中"
 
-#: ui/pages/menu-map.slint:530
+#: ui/pages/menu-map.slint:543
 msgid "Shown"
 msgstr "顯示"
 
-#: ui/pages/menu-map.slint:549 ui/pages/menu-map.slint:559 src/AppearanceController.cpp:90
+#: ui/pages/menu-map.slint:562 ui/pages/menu-map.slint:572 src/AppearanceController.cpp:90
 msgid "Rename"
 msgstr "重新命名"
 
-#: ui/pages/menu-map.slint:565
+#: ui/pages/menu-map.slint:578
 msgid "Use the original title"
 msgstr "還原原本的標題"
 
-#: ui/pages/menu-map.slint:579
+#: ui/pages/menu-map.slint:592
 msgid "A file, or a glyph like image.mdl(\\uE8C8)"
 msgstr "檔案，或像 image.mdl(\\uE8C8) 這樣的字符"
 
-#: ui/pages/menu-map.slint:600
+#: ui/pages/menu-map.slint:613
 msgid "Change icon"
 msgstr "變更圖示"
 
-#: ui/pages/menu-map.slint:605
+#: ui/pages/menu-map.slint:618
 msgid "Remove icon"
 msgstr "移除圖示"
 
-#: ui/pages/menu-map.slint:611
+#: ui/pages/menu-map.slint:624
 msgid "Use its own icon"
 msgstr "使用它原本的圖示"
 
-#: ui/pages/menu-map.slint:617
+#: ui/pages/menu-map.slint:630
 msgid "Pick an .ico, .png or .svg file, or a program: the number after its comma picks one of its icons. Saved right away, with a snapshot first."
 msgstr "選擇 .ico、.png 或 .svg 檔案，或一個程式：逗號後面的數字決定使用它的哪個圖示。立即儲存，並先建立快照。"
 
-#: ui/pages/menu-map.slint:618
+#: ui/pages/menu-map.slint:631
 msgid "Pick an .ico, .png or .svg file, or a program: the number after its comma picks one of its icons. Save to apply."
 msgstr "選擇 .ico、.png 或 .svg 檔案，或一個程式：逗號後面的數字決定使用它的哪個圖示。儲存後生效。"
 
-#: ui/pages/menu-map.slint:625
+#: ui/pages/menu-map.slint:638
 msgid "Move to"
 msgstr "移至"
 
-#: ui/pages/menu-map.slint:637
+#: ui/pages/menu-map.slint:650
 msgid "Move"
 msgstr "移動"
 
-#: ui/pages/menu-map.slint:643
+#: ui/pages/menu-map.slint:656
 msgid "Put it back where it is written"
 msgstr "放回它在檔案中所寫的位置"
 
-#: ui/pages/menu-map.slint:643
+#: ui/pages/menu-map.slint:656
 msgid "Put it back where Windows has it"
 msgstr "放回 Windows 原本的位置"
 
-#: ui/pages/menu-map.slint:653
+#: ui/pages/menu-map.slint:666
 msgid "Place in this menu"
 msgstr "在此選單中的位置"
 
-#: ui/pages/menu-map.slint:664
+#: ui/pages/menu-map.slint:677
 msgid "Place"
 msgstr "放置"
 
-#: ui/pages/menu-map.slint:684
+#: ui/pages/menu-map.slint:697
 msgid "Use the order in the file"
 msgstr "使用檔案中的順序"
 
-#: ui/pages/menu-map.slint:689
+#: ui/pages/menu-map.slint:702
 msgid "In the outline, Alt+Up and Alt+Down move the selected item too."
 msgstr "在大綱中，Alt+上方向鍵和 Alt+下方向鍵也可以移動所選項目。"
 
-#: ui/pages/menu-map.slint:697
+#: ui/pages/menu-map.slint:720
 msgid "Code"
 msgstr "程式碼"
 
-#: ui/pages/menu-map.slint:702
+#: ui/pages/menu-map.slint:725
 msgid "Edit code"
 msgstr "編輯程式碼"
 
-#: ui/pages/menu-map.slint:752
+#: ui/pages/menu-map.slint:775
 msgid "Edit code: {}"
 msgstr "編輯程式碼：{}"
 
-#: ui/pages/menu-map.slint:759
+#: ui/pages/menu-map.slint:782
 msgid "{} · only this declaration changes; the rest of the file stays as it is."
 msgstr "{} · 只變更這一段宣告，檔案的其餘部分維持不變。"
 
-#: ui/pages/menu-map.slint:812
+#: ui/pages/menu-map.slint:835
 msgid "Check and save"
 msgstr "檢查並儲存"
 
-#: ui/pages/menu-map.slint:842
+#: ui/pages/menu-map.slint:865
 msgid "The menu as it opens for a file, a folder or the desktop: your Shell items with the line that adds each one, and the items Windows and other programs add."
 msgstr "在檔案、資料夾或桌面上按右鍵時開啟的選單：你的 Shell 選單項目及新增每一項的程式碼行，以及 Windows 和其他程式新增的選單項目。"
 
-#: ui/pages/menu-map.slint:844
+#: ui/pages/menu-map.slint:867
 msgid "Reading the menu…"
 msgstr "正在讀取選單…"
 
-#: ui/pages/menu-map.slint:855
+#: ui/pages/menu-map.slint:878
 msgid "It's read-only here, and Program Files is never written to. Create a personal copy in %APPDATA% to hide, rename or move items."
 msgstr "它在這裡是唯讀的，也絕不會寫入 Program Files。在 %APPDATA% 中建立個人副本後，即可隱藏、重新命名或移動選單項目。"
 
-#: ui/pages/menu-map.slint:862
+#: ui/pages/menu-map.slint:885
 msgid "Couldn't read the menu"
 msgstr "無法讀取選單"
 
-#: ui/pages/menu-map.slint:867
+#: ui/pages/menu-map.slint:890
 msgid "Your config doesn't load"
 msgstr "你的設定檔無法載入"
 
-#: ui/pages/menu-map.slint:892 ui/pages/menu-map.slint:909
+#: ui/pages/menu-map.slint:915 ui/pages/menu-map.slint:932
 msgid "Outline"
 msgstr "大綱"
 
-#: ui/pages/menu-map.slint:892 ui/pages/menu-map.slint:909
+#: ui/pages/menu-map.slint:915 ui/pages/menu-map.slint:932
 msgid "Nodes"
 msgstr "節點"
 
-#: ui/pages/menu-map.slint:927
+#: ui/pages/menu-map.slint:950
 msgid "Item not listed?"
 msgstr "找不到某個選單項目？"
 
-#: ui/pages/menu-map.slint:932
+#: ui/pages/menu-map.slint:955
 msgid "Expand all"
 msgstr "全部展開"
 
-#: ui/pages/menu-map.slint:937
+#: ui/pages/menu-map.slint:960
 msgid "Collapse all"
 msgstr "全部摺疊"
 
-#: ui/pages/menu-map.slint:1016
+#: ui/pages/menu-map.slint:1039
 msgid "Nothing to show yet."
 msgstr "目前沒有內容。"
 
@@ -2865,7 +2865,7 @@ msgstr "自訂路徑（登錄）"
 msgid "Shared (install folder)"
 msgstr "共用（安裝資料夾）"
 
-#: src/AppController.cpp:152 src/MenuMapController.cpp:971
+#: src/AppController.cpp:152 src/MenuMapController.cpp:1094
 msgid "Unknown"
 msgstr "未知"
 
@@ -2937,7 +2937,7 @@ msgstr "測試翻譯檔案"
 msgid "Translation files"
 msgstr "翻譯檔案"
 
-#: src/AppController.cpp:300 src/ContextMenusController.cpp:558 src/MenuMapController.cpp:1733 src/OpenWithController.cpp:993
+#: src/AppController.cpp:300 src/ContextMenusController.cpp:558 src/MenuMapController.cpp:1869 src/OpenWithController.cpp:993
 msgid "All files"
 msgstr "所有檔案"
 
@@ -3716,7 +3716,7 @@ msgctxt "type"
 msgid "libraries"
 msgstr "媒體櫃"
 
-#: src/ConfigRules.cpp:531 src/ConfigRules.cpp:666 src/ConfigRules.cpp:674
+#: src/ConfigRules.cpp:531 src/ConfigRules.cpp:669 src/ConfigRules.cpp:677
 msgid "{} or {}"
 msgstr "{}或{}"
 
@@ -3895,149 +3895,158 @@ msgid_plural "adds separators above and below them"
 msgstr[0] "在上方和下方加入分隔線"
 
 #: src/ConfigRules.cpp:620
+msgid "Takes away the separators of {0}"
+msgstr ""
+
+#: src/ConfigRules.cpp:621
+msgid "takes away its separators"
+msgid_plural "takes away their separators"
+msgstr[0] ""
+
+#: src/ConfigRules.cpp:623
 msgid "Changes the separators around {0}"
 msgstr "變更{0}周圍的分隔線"
 
-#: src/ConfigRules.cpp:621
+#: src/ConfigRules.cpp:624
 msgid "changes the separators around it"
 msgid_plural "changes the separators around them"
 msgstr[0] "變更其周圍的分隔線"
 
-#: src/ConfigRules.cpp:624
+#: src/ConfigRules.cpp:627
 msgid "Changes the icon of {0}"
 msgstr "變更{0}的圖示"
 
-#: src/ConfigRules.cpp:624
+#: src/ConfigRules.cpp:627
 msgid "changes its icon"
 msgid_plural "changes their icons"
 msgstr[0] "變更其圖示"
 
-#: src/ConfigRules.cpp:626
+#: src/ConfigRules.cpp:629
 msgid "Shows a shortcut key on {0}"
 msgstr "為{0}顯示快速鍵"
 
-#: src/ConfigRules.cpp:626
+#: src/ConfigRules.cpp:629
 msgid "shows a shortcut key"
 msgid_plural "shows shortcut keys"
 msgstr[0] "顯示快速鍵"
 
-#: src/ConfigRules.cpp:628
+#: src/ConfigRules.cpp:631
 msgid "Adds a tip to {0}"
 msgstr "為{0}加入提示"
 
-#: src/ConfigRules.cpp:628
+#: src/ConfigRules.cpp:631
 msgid "adds a tip"
 msgid_plural "adds tips"
 msgstr[0] "加入提示"
 
-#: src/ConfigRules.cpp:630
+#: src/ConfigRules.cpp:633
 msgid "Changes the state of {0}"
 msgstr "變更{0}的狀態"
 
-#: src/ConfigRules.cpp:630
+#: src/ConfigRules.cpp:633
 msgid "changes its state"
 msgid_plural "changes their state"
 msgstr[0] "變更其狀態"
 
-#: src/ConfigRules.cpp:632
+#: src/ConfigRules.cpp:635
 msgid "Changes the command of {0}"
 msgstr "變更{0}的命令"
 
-#: src/ConfigRules.cpp:632
+#: src/ConfigRules.cpp:635
 msgid "changes its command"
 msgid_plural "changes their commands"
 msgstr[0] "變更其命令"
 
-#: src/ConfigRules.cpp:634
+#: src/ConfigRules.cpp:637
 msgid "Matches {0} but changes nothing"
 msgstr "符合{0}，但不做任何變更"
 
-#: src/ConfigRules.cpp:638
+#: src/ConfigRules.cpp:641
 msgctxt "actions"
 msgid "{0} and {1}"
 msgstr "{0}，並{1}"
 
-#: src/ConfigRules.cpp:638
+#: src/ConfigRules.cpp:641
 msgctxt "actions"
 msgid "{0}, {1}"
 msgstr "{0}，{1}"
 
-#: src/ConfigRules.cpp:646
+#: src/ConfigRules.cpp:649
 msgid "when one or more items are selected"
 msgstr "選取一或多個項目時"
 
-#: src/ConfigRules.cpp:648
+#: src/ConfigRules.cpp:651
 msgid "when several items are selected"
 msgstr "選取多個項目時"
 
-#: src/ConfigRules.cpp:650
+#: src/ConfigRules.cpp:653
 msgid "when nothing is selected"
 msgstr "未選取任何項目時"
 
-#: src/ConfigRules.cpp:655
+#: src/ConfigRules.cpp:658
 msgctxt "when"
 msgid "{0} {1}"
 msgstr "{1}，{0}"
 
-#: src/ConfigRules.cpp:670
+#: src/ConfigRules.cpp:673
 msgid "for {0}"
 msgstr "以滑鼠右鍵按一下{0}時"
 
-#: src/ConfigRules.cpp:676 src/ConfigRules.cpp:679
+#: src/ConfigRules.cpp:679 src/ConfigRules.cpp:682
 msgctxt "where"
 msgid "{0} {1}"
 msgstr "{1}{0}"
 
-#: src/ConfigRules.cpp:678 src/MenuMapController.cpp:1377
+#: src/ConfigRules.cpp:681 src/MenuMapController.cpp:1505
 msgid "in {}"
 msgstr "位於 {}"
 
-#: src/ConfigRules.cpp:682
+#: src/ConfigRules.cpp:685
 msgctxt "where"
 msgid "{0}, {1}"
 msgstr "{1}，{0}"
 
-#: src/ConfigRules.cpp:740 src/MenuMapController.cpp:85 src/SnippetPreview.cpp:339
+#: src/ConfigRules.cpp:743 src/MenuMapController.cpp:85 src/SnippetPreview.cpp:339
 msgid "File"
 msgstr "檔案"
 
-#: src/ConfigRules.cpp:747
+#: src/ConfigRules.cpp:750
 msgid "{} background"
 msgstr "{}背景"
 
-#: src/ConfigRules.cpp:757
+#: src/ConfigRules.cpp:760
 msgid "Recycle bin"
 msgstr "資源回收筒"
 
-#: src/ConfigRules.cpp:759
+#: src/ConfigRules.cpp:762
 msgid "Anything"
 msgstr "任何類型"
 
-#: src/ConfigRules.cpp:833
+#: src/ConfigRules.cpp:836
 msgid "Your own file, imported from {}."
 msgstr "你自己的檔案，從 {} 匯入。"
 
-#: src/ConfigRules.cpp:847
+#: src/ConfigRules.cpp:850
 msgid "The import spans several lines"
 msgstr "此匯入跨越多行"
 
-#: src/ConfigRules.cpp:848
+#: src/ConfigRules.cpp:851
 msgid "Locked: the import spans several lines."
 msgstr "已鎖定：此匯入跨越多行。"
 
-#: src/ConfigRules.cpp:852
+#: src/ConfigRules.cpp:855
 msgid "Something else shares its line"
 msgstr "所在行還有其他內容"
 
-#: src/ConfigRules.cpp:853
+#: src/ConfigRules.cpp:856
 msgid "Locked: something else shares its line."
 msgstr "已鎖定：所在行還有其他內容。"
 
-#: src/ConfigRules.cpp:974
+#: src/ConfigRules.cpp:977
 msgid "Inside a menu"
 msgstr "位於選單內"
 
-#: src/ConfigRules.cpp:977
+#: src/ConfigRules.cpp:980
 msgid "Shares a line with other code"
 msgstr "與其他程式碼共用一行"
 
@@ -4150,7 +4159,7 @@ msgstr "無法檢查設定檔"
 msgid "shell.exe was not found, so nothing was saved."
 msgstr "找不到 shell.exe，因此未儲存任何內容。"
 
-#: src/ContextMenusController.cpp:474 src/ContextMenusController.cpp:483 src/MenuBuilderController.cpp:518 src/MenuMapController.cpp:1986 src/MenuMapController.cpp:2004 src/OpenWithController.cpp:1036 src/SnippetsController.cpp:896
+#: src/ContextMenusController.cpp:474 src/ContextMenusController.cpp:483 src/MenuBuilderController.cpp:518 src/MenuMapController.cpp:2122 src/MenuMapController.cpp:2140 src/OpenWithController.cpp:1036 src/SnippetsController.cpp:896
 msgid "Not saved"
 msgstr "未儲存"
 
@@ -4162,23 +4171,23 @@ msgstr "{} 在此為唯讀。"
 msgid "Saved, but a file couldn't be deleted"
 msgstr "已儲存，但有一個檔案無法刪除"
 
-#: src/ContextMenusController.cpp:515 src/MenuMapController.cpp:2034 src/MenuMapController.cpp:2141
+#: src/ContextMenusController.cpp:515 src/MenuMapController.cpp:2170 src/MenuMapController.cpp:2277
 msgid "Saved"
 msgstr "已儲存"
 
-#: src/ContextMenusController.cpp:515 src/EditorController.cpp:808 src/MenuBuilderController.cpp:561 src/MenuMapController.cpp:2034 src/MenuMapController.cpp:2141 src/OpenWithController.cpp:1146
+#: src/ContextMenusController.cpp:515 src/EditorController.cpp:808 src/MenuBuilderController.cpp:561 src/MenuMapController.cpp:2170 src/MenuMapController.cpp:2277 src/OpenWithController.cpp:1146
 msgid "No changes were needed."
 msgstr "不需要變更。"
 
-#: src/ContextMenusController.cpp:516 src/EditorController.cpp:809 src/MenuMapController.cpp:2035 src/MenuMapController.cpp:2142
+#: src/ContextMenusController.cpp:516 src/EditorController.cpp:809 src/MenuMapController.cpp:2171 src/MenuMapController.cpp:2278
 msgid "Snapshot {} was taken first."
 msgstr "已先建立快照 {}。"
 
-#: src/ContextMenusController.cpp:530 src/MenuMapController.cpp:2047 src/SnippetsController.cpp:985
+#: src/ContextMenusController.cpp:530 src/MenuMapController.cpp:2183 src/SnippetsController.cpp:985
 msgid "Not saved: the config would fail to load"
 msgstr "未儲存：設定檔將無法載入"
 
-#: src/ContextMenusController.cpp:533 src/EditorController.cpp:831 src/MenuBuilderController.cpp:576 src/MenuMapController.cpp:2050 src/OpenWithController.cpp:1161 src/SnippetsController.cpp:988
+#: src/ContextMenusController.cpp:533 src/EditorController.cpp:831 src/MenuBuilderController.cpp:576 src/MenuMapController.cpp:2186 src/OpenWithController.cpp:1161 src/SnippetsController.cpp:988
 msgid "Couldn't save"
 msgstr "無法儲存"
 
@@ -4234,7 +4243,7 @@ msgstr "請為它選擇一個程式"
 msgid "Not found: {}"
 msgstr "找不到：{}"
 
-#: src/ContextMenusController.cpp:828 src/MenuMapController.cpp:2153 src/MenuModel.cpp:535 src/OpenWithModel.cpp:1434
+#: src/ContextMenusController.cpp:828 src/MenuMapController.cpp:2289 src/MenuModel.cpp:535 src/OpenWithModel.cpp:1434
 msgid "Line {}: {}"
 msgstr "第 {} 行：{}"
 
@@ -4254,7 +4263,7 @@ msgstr "選擇程式或捷徑"
 msgid "Programs and shortcuts"
 msgstr "程式和捷徑"
 
-#: src/ContextMenusController.cpp:1021 src/MenuMapController.cpp:968 src/Snippets.cpp:671
+#: src/ContextMenusController.cpp:1021 src/MenuMapController.cpp:1091 src/Snippets.cpp:671
 msgid "Windows"
 msgstr "Windows"
 
@@ -4362,7 +4371,7 @@ msgstr "無法載入設定檔。"
 msgid "refusing to write under Program Files: {}"
 msgstr "拒絕寫入 Program Files 下的位置：{}"
 
-#: src/MenuBuilderController.cpp:77 src/MenuMapController.cpp:70 src/MenuMapController.cpp:2076
+#: src/MenuBuilderController.cpp:77 src/MenuMapController.cpp:70 src/MenuMapController.cpp:2212
 msgid "(no title)"
 msgstr "（無標題）"
 
@@ -4410,7 +4419,7 @@ msgstr "在此選單中"
 msgid "Hidden ({})"
 msgstr "已隱藏 ({})"
 
-#: src/MenuMapController.cpp:44 src/MenuMapController.cpp:890
+#: src/MenuMapController.cpp:44 src/MenuMapController.cpp:1013
 msgid "Not in this menu"
 msgstr "不在此選單中"
 
@@ -4462,433 +4471,437 @@ msgstr "PDF (.pdf)"
 msgid "Music (.mp3)"
 msgstr "音樂 (.mp3)"
 
-#: src/MenuMapController.cpp:380
+#: src/MenuMapController.cpp:381
 msgid "The config file doesn't exist. Create a personal config from Home first."
 msgstr "設定檔不存在。請先在「首頁」建立個人設定檔。"
 
-#: src/MenuMapController.cpp:385 src/ShellCli.cpp:124
+#: src/MenuMapController.cpp:386 src/ShellCli.cpp:124
 msgid "shell.exe was not found next to NilesoftShellPro.exe or the registered shell.dll."
 msgstr "NilesoftShellPro.exe 和已註冊的 shell.dll 所在資料夾中都找不到 shell.exe。"
 
-#: src/MenuMapController.cpp:404 src/SnippetsController.cpp:319
+#: src/MenuMapController.cpp:405 src/SnippetsController.cpp:319
 msgid "shell.exe took too long to read the menu and was stopped."
 msgstr "shell.exe 讀取選單耗時過久，已被停止。"
 
-#: src/MenuMapController.cpp:409 src/SnippetsController.cpp:324
+#: src/MenuMapController.cpp:410 src/SnippetsController.cpp:324
 msgid "shell.exe gave no menu ({}). It may be older than this app."
 msgstr "shell.exe 沒有傳回選單（{}）。它可能比本應用程式舊。"
 
-#: src/MenuMapController.cpp:493 src/MenuMapController.cpp:576
+#: src/MenuMapController.cpp:504 src/MenuMapController.cpp:587
 msgid "{} (Windows)"
 msgstr "{}（Windows）"
 
-#: src/MenuMapController.cpp:633
+#: src/MenuMapController.cpp:644
 msgid "{} came with Shell. What you change here is kept in imports/settings-app-map.nss, so updates still replace the file and keep your changes. Edit code changes the file itself: updates then keep your copy and offer to compare it with the new one."
 msgstr "{} 隨 Shell 一起提供。你在此所做的變更會儲存在 imports/settings-app-map.nss 中，因此更新仍會取代該檔案，同時保留你的變更。「編輯程式碼」會直接修改檔案本身：此後更新會保留你的副本，並提供與新版本比較的選項。"
 
-#: src/MenuMapController.cpp:832 src/MenuMapController.cpp:868 src/MenuMapController.cpp:1344 src/MenuMapController.cpp:1473
+#: src/MenuMapController.cpp:955 src/MenuMapController.cpp:991 src/MenuMapController.cpp:1472 src/MenuMapController.cpp:1609
 msgid "The shared config is read-only here."
 msgstr "共用設定檔在這裡是唯讀的。"
 
-#: src/MenuMapController.cpp:834 src/MenuMapController.cpp:1349
+#: src/MenuMapController.cpp:957 src/MenuMapController.cpp:1477
 msgid "This file is read-only here."
 msgstr "此檔案在這裡是唯讀的。"
 
-#: src/MenuMapController.cpp:836
+#: src/MenuMapController.cpp:959
 msgid "It has its own vis= setting; change it with Edit code."
 msgstr "它有自己的 vis= 設定，請用「編輯程式碼」修改。"
 
-#: src/MenuMapController.cpp:857
+#: src/MenuMapController.cpp:980
 msgid "A rule in your config hides it. Turn that rule off on the Context Menus page."
 msgstr "你設定檔中的一條規則隱藏了它。請在「右鍵選單」頁面關閉那條規則。"
 
-#: src/MenuMapController.cpp:865 src/MenuMapController.cpp:1474
+#: src/MenuMapController.cpp:988 src/MenuMapController.cpp:1610
 msgid "Its title changes with the selection, so a rule can't name it. Use the Config Editor."
 msgstr "它的標題隨選取內容變化，規則無法指定它。請使用設定檔編輯器。"
 
-#: src/MenuMapController.cpp:890
+#: src/MenuMapController.cpp:1013
 msgid "Only for some files or folders"
 msgstr "僅適用於部分檔案或資料夾"
 
-#: src/MenuMapController.cpp:894 src/MenuMapController.cpp:923
+#: src/MenuMapController.cpp:1017 src/MenuMapController.cpp:1046
 msgid "Hidden in {}"
 msgstr "已在 {} 中隱藏"
 
-#: src/MenuMapController.cpp:898
+#: src/MenuMapController.cpp:1021
 msgid "Moved from the main menu"
 msgstr "已從主選單移來"
 
-#: src/MenuMapController.cpp:899 src/MenuMapController.cpp:927
+#: src/MenuMapController.cpp:1022 src/MenuMapController.cpp:1050
 msgid "Moved from {}"
 msgstr "已從 {} 移來"
 
-#: src/MenuMapController.cpp:904 src/MenuMapController.cpp:932
+#: src/MenuMapController.cpp:1027 src/MenuMapController.cpp:1055
 msgid "Moved to {}, which isn't in this menu"
 msgstr "已移到 {}，但它不在此選單中"
 
-#: src/MenuMapController.cpp:905 src/MenuMapController.cpp:935
+#: src/MenuMapController.cpp:1028 src/MenuMapController.cpp:1058
 msgid "Moved to {}"
 msgstr "已移至 {}"
 
-#: src/MenuMapController.cpp:905 src/MenuMapController.cpp:927 src/MenuMapController.cpp:1269 src/MenuMapController.cpp:1272 src/MenuMapController.cpp:1275 src/MenuMapController.cpp:1383
+#: src/MenuMapController.cpp:1028 src/MenuMapController.cpp:1050 src/MenuMapController.cpp:1395 src/MenuMapController.cpp:1398 src/MenuMapController.cpp:1401 src/MenuMapController.cpp:1511
 msgid "the main menu"
 msgstr "主選單"
 
-#: src/MenuMapController.cpp:909
+#: src/MenuMapController.cpp:1032
 msgid "Disabled"
 msgstr "已停用"
 
-#: src/MenuMapController.cpp:913
+#: src/MenuMapController.cpp:1036
 msgid "Shows only sometimes"
 msgstr "僅在部分情況下顯示"
 
-#: src/MenuMapController.cpp:919
+#: src/MenuMapController.cpp:1042
 msgid "Not found in this menu (added by its title)"
 msgstr "在此選單中找不到（依標題新增）"
 
-#: src/MenuMapController.cpp:934
+#: src/MenuMapController.cpp:1057
 msgid "Kept in the main menu"
 msgstr "保留在主選單中"
 
-#: src/MenuMapController.cpp:934
+#: src/MenuMapController.cpp:1057
 msgid "Moved to the main menu"
 msgstr "已移至主選單"
 
-#: src/MenuMapController.cpp:939
+#: src/MenuMapController.cpp:1062
 msgid "Renamed to {}"
 msgstr "已重新命名為 {}"
 
-#: src/MenuMapController.cpp:943
+#: src/MenuMapController.cpp:1066
 msgid "Placed by a rule"
 msgstr "由規則放置"
 
-#: src/MenuMapController.cpp:947
+#: src/MenuMapController.cpp:1070
 msgid "May be hidden"
 msgstr "可能被隱藏"
 
-#: src/MenuMapController.cpp:951
+#: src/MenuMapController.cpp:1074
 msgid "A rule may change it"
 msgstr "規則可能會變更它"
 
-#: src/MenuMapController.cpp:962
+#: src/MenuMapController.cpp:1085
 msgid "{}:{}"
 msgstr "{}:{}"
 
-#: src/MenuMapController.cpp:964
+#: src/MenuMapController.cpp:1087
 msgid "Typed by title"
 msgstr "依標題輸入"
 
-#: src/MenuMapController.cpp:970 src/MenuMapController.cpp:1364
+#: src/MenuMapController.cpp:1093 src/MenuMapController.cpp:1492
 msgid "A program"
 msgstr "某個程式"
 
-#: src/MenuMapController.cpp:996
+#: src/MenuMapController.cpp:1119
 msgid "Windows builds the taskbar's menu itself, so only Shell's items are listed here."
 msgstr "工作列選單由 Windows 自行建立，因此這裡只列出 Shell 的選單項目。"
 
-#: src/MenuMapController.cpp:998
+#: src/MenuMapController.cpp:1121
 msgid "Windows' items couldn't be read: {}"
 msgstr "無法讀取 Windows 的選單項目：{}"
 
-#: src/MenuMapController.cpp:1007
+#: src/MenuMapController.cpp:1130
 msgid "Some programs add their items only inside File Explorer, so they aren't listed here. Type the item's title as the menu shows it to hide, rename or move it."
 msgstr "有些程式只在檔案總管中新增它們的選單項目，所以這裡沒有列出。輸入選單中顯示的標題，即可隱藏、重新命名或移動它。"
 
-#: src/MenuMapController.cpp:1012
+#: src/MenuMapController.cpp:1135
 msgid "Added nothing here: {}."
 msgstr "這些程式在這裡沒有新增任何選單項目：{}。"
 
-#: src/MenuMapController.cpp:1037
+#: src/MenuMapController.cpp:1160
 msgid "{} · {} · {}"
 msgstr "{} · {} · {}"
 
-#: src/MenuMapController.cpp:1037
+#: src/MenuMapController.cpp:1160
 msgid "{n} in this menu"
 msgid_plural "{n} in this menu"
 msgstr[0] "{n} 個在此選單中"
 
-#: src/MenuMapController.cpp:1038
+#: src/MenuMapController.cpp:1161
 msgid "{n} hidden"
 msgid_plural "{n} hidden"
 msgstr[0] "{n} 個已隱藏"
 
-#: src/MenuMapController.cpp:1039 src/MenuMapController.cpp:1044
+#: src/MenuMapController.cpp:1162 src/MenuMapController.cpp:1167
 msgid "{n} not in this menu"
 msgid_plural "{n} not in this menu"
 msgstr[0] "{n} 個不在此選單中"
 
-#: src/MenuMapController.cpp:1041 src/MenuMapController.cpp:1044
+#: src/MenuMapController.cpp:1164 src/MenuMapController.cpp:1167
 msgid "{} · {}"
 msgstr "{} · {}"
 
-#: src/MenuMapController.cpp:1041
+#: src/MenuMapController.cpp:1164
 msgid "{n} of your items"
 msgid_plural "{n} of your items"
 msgstr[0] "你的 {n} 個選單項目"
 
-#: src/MenuMapController.cpp:1042
+#: src/MenuMapController.cpp:1165
 msgid "{n} from Windows and programs"
 msgid_plural "{n} from Windows and programs"
 msgstr[0] "Windows 和程式的 {n} 個選單項目"
 
-#: src/MenuMapController.cpp:1077
+#: src/MenuMapController.cpp:1200
 msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] "{n} 項"
 
-#: src/MenuMapController.cpp:1207
+#: src/MenuMapController.cpp:1330
 msgid "Submenu"
 msgstr "子選單"
 
-#: src/MenuMapController.cpp:1207
+#: src/MenuMapController.cpp:1330
 msgid "Item"
 msgstr "選單項目"
 
-#: src/MenuMapController.cpp:1218 src/MenuMapController.cpp:1224 src/MenuMapController.cpp:1391 src/MenuMapController.cpp:2077 src/SaveService.cpp:220
+#: src/MenuMapController.cpp:1341 src/MenuMapController.cpp:1347 src/MenuMapController.cpp:1519 src/MenuMapController.cpp:2213 src/SaveService.cpp:220
 msgid "{}, line {}"
 msgstr "{}，第 {} 行"
 
-#: src/MenuMapController.cpp:1223
+#: src/MenuMapController.cpp:1346
 msgid "From your config"
 msgstr "來自你的設定檔"
 
-#: src/MenuMapController.cpp:1228
+#: src/MenuMapController.cpp:1351
 msgid "Title from {}"
 msgstr "標題來自 {}"
 
-#: src/MenuMapController.cpp:1251
+#: src/MenuMapController.cpp:1377
 msgid "Not in this menu: its find= leaves it out."
 msgstr "不在此選單中：它的 find= 把它排除了。"
 
-#: src/MenuMapController.cpp:1252
+#: src/MenuMapController.cpp:1378
 msgid "Not in this menu: its vis= hides it here."
 msgstr "不在此選單中：它的 vis= 在這裡隱藏了它。"
 
-#: src/MenuMapController.cpp:1253
+#: src/MenuMapController.cpp:1379
 msgid "Not in this menu: the menu it is in isn't here."
 msgstr "不在此選單中：它所在的選單不在這裡。"
 
-#: src/MenuMapController.cpp:1254
+#: src/MenuMapController.cpp:1380
 msgid "Not in this menu: none of its items show here, and Shell leaves out an empty menu."
 msgstr "不在此選單中：它的選單項目都不在這裡顯示，而 Shell 會省略空選單。"
 
-#: src/MenuMapController.cpp:1255
+#: src/MenuMapController.cpp:1381
 msgid "Not in this menu: its where= leaves it out."
 msgstr "不在此選單中：它的 where= 把它排除了。"
 
-#: src/MenuMapController.cpp:1257
+#: src/MenuMapController.cpp:1383
 msgid "That depends on the name or place of the file or folder, so it may show for others."
 msgstr "這取決於檔案或資料夾的名稱或位置，所以對其他檔案或資料夾可能會顯示。"
 
-#: src/MenuMapController.cpp:1259
+#: src/MenuMapController.cpp:1385
 msgid "It is in a menu that shows only sometimes."
 msgstr "它所在的選單僅在部分情況下顯示。"
 
-#: src/MenuMapController.cpp:1260
+#: src/MenuMapController.cpp:1386
 msgid "Its items show only sometimes, and Shell leaves out an empty menu."
 msgstr "它的選單項目僅在部分情況下顯示，而 Shell 會省略空選單。"
 
-#: src/MenuMapController.cpp:1261
+#: src/MenuMapController.cpp:1387
 msgid "Shows only sometimes: it depends on something known only when the menu opens, such as a key or the window."
 msgstr "僅在部分情況下顯示：它取決於只有在選單開啟時才知道的情況，例如按鍵或視窗。"
 
-#: src/MenuMapController.cpp:1263
+#: src/MenuMapController.cpp:1389
 msgid "Hidden here. The change is kept in imports/settings-app-map.nss."
 msgstr "已在此隱藏。變更儲存在 imports/settings-app-map.nss 中。"
 
-#: src/MenuMapController.cpp:1264
+#: src/MenuMapController.cpp:1390
 msgid "Hidden by vis= in its own line."
 msgstr "由它自己那一行中的 vis= 隱藏。"
 
-#: src/MenuMapController.cpp:1266
+#: src/MenuMapController.cpp:1392
 msgid "Renamed here. The change is kept in imports/settings-app-map.nss."
 msgstr "已在此重新命名。變更儲存在 imports/settings-app-map.nss 中。"
 
-#: src/MenuMapController.cpp:1268
+#: src/MenuMapController.cpp:1394
 msgid "Moved here from {}. The change is kept in imports/settings-app-map.nss."
 msgstr "已從 {} 移到此處。變更儲存在 imports/settings-app-map.nss 中。"
 
-#: src/MenuMapController.cpp:1271
+#: src/MenuMapController.cpp:1397
 msgid "Moved here from {} by menu= in its own line."
 msgstr "由它自己那一行中的 menu= 從 {} 移到這裡。"
 
-#: src/MenuMapController.cpp:1274
+#: src/MenuMapController.cpp:1400
 msgid "Its menu= names {}, which isn't in this menu, so it doesn't show here."
 msgstr "它的 menu= 指向 {}，但此選單中沒有它，所以這裡不顯示。"
 
-#: src/MenuMapController.cpp:1277
+#: src/MenuMapController.cpp:1403
 msgid "Its menu= depends on the selection, so the map shows it where it is written."
 msgstr "它的 menu= 取決於選取內容，所以選單地圖把它顯示在所寫的位置。"
 
-#: src/MenuMapController.cpp:1279
+#: src/MenuMapController.cpp:1405
 msgid "Placed by pos={}, kept in imports/settings-app-map.nss."
 msgstr "由 pos={} 定位，儲存在 imports/settings-app-map.nss 中。"
 
-#: src/MenuMapController.cpp:1281
+#: src/MenuMapController.cpp:1407
 msgid "Placed by pos={} in its own line."
 msgstr "由它自己那一行中的 pos={} 放置。"
 
-#: src/MenuMapController.cpp:1306 src/MenuMapController.cpp:1463
+#: src/MenuMapController.cpp:1434 src/MenuMapController.cpp:1599
 msgid "Main menu"
 msgstr "主選單"
 
-#: src/MenuMapController.cpp:1315 src/MenuMapController.cpp:1449
+#: src/MenuMapController.cpp:1443 src/MenuMapController.cpp:1585
 msgid "At the top"
 msgstr "最上方"
 
-#: src/MenuMapController.cpp:1334 src/MenuMapController.cpp:1453
+#: src/MenuMapController.cpp:1462 src/MenuMapController.cpp:1589
 msgid "After {}"
 msgstr "{} 之後"
 
-#: src/MenuMapController.cpp:1334 src/MenuMapController.cpp:1453
+#: src/MenuMapController.cpp:1462 src/MenuMapController.cpp:1589
 msgid "Before {}"
 msgstr "{} 之前"
 
-#: src/MenuMapController.cpp:1335 src/MenuMapController.cpp:1454
+#: src/MenuMapController.cpp:1463 src/MenuMapController.cpp:1590
 msgid "At the bottom"
 msgstr "最下方"
 
-#: src/MenuMapController.cpp:1346
+#: src/MenuMapController.cpp:1474
 msgid "It isn't in this menu, so it has no place here. Open the tab where it shows to move it."
 msgstr "它不在此選單中，所以這裡沒有它的位置。開啟它顯示的那個分頁來移動它。"
 
-#: src/MenuMapController.cpp:1347
+#: src/MenuMapController.cpp:1475
 msgid "It is switched off, so it has no place in this menu. Turn it on and refresh to place it."
 msgstr "它已關閉，因此在此選單中沒有位置。請先開啟並重新整理，再設定位置。"
 
-#: src/MenuMapController.cpp:1348
+#: src/MenuMapController.cpp:1476
 msgid "Its menu= depends on the selection; change it with Edit code."
 msgstr "它的 menu= 取決於選取內容；請用「編輯程式碼」變更。"
 
-#: src/MenuMapController.cpp:1355
+#: src/MenuMapController.cpp:1483
 msgid "Turning it off adds a line to imports/settings-app-map.nss, so {} stays as it came with Shell and updates keep your change. Saved right away, with a snapshot first."
 msgstr "關閉它會在 imports/settings-app-map.nss 中新增一行，因此 {} 保持 Shell 隨附的樣子，更新也會保留你的變更。會立即儲存，並先建立快照。"
 
-#: src/MenuMapController.cpp:1357
+#: src/MenuMapController.cpp:1485
 msgid "Turning it off adds vis=vis.remove to its line. Saved right away, with a snapshot first."
 msgstr "關閉後會在它那一行加入 vis=vis.remove。立即儲存，並先建立快照。"
 
-#: src/MenuMapController.cpp:1360
+#: src/MenuMapController.cpp:1488
 msgid "Not in the menu read here. Rules made here name it by its title, so they work wherever the menu has it."
 msgstr "不在這裡讀取的選單中。在這裡建立的規則依標題指定它，所以只要選單中有它就會生效。"
 
-#: src/MenuMapController.cpp:1362
+#: src/MenuMapController.cpp:1490
 msgid "Added by Windows"
 msgstr "由 Windows 新增"
 
-#: src/MenuMapController.cpp:1364
+#: src/MenuMapController.cpp:1492
 msgid "Added by {}"
 msgstr "由 {} 新增"
 
-#: src/MenuMapController.cpp:1366
+#: src/MenuMapController.cpp:1494
 msgid "Added by Windows or an installed app; Shell couldn't tell which."
 msgstr "由 Windows 或已安裝的應用程式新增；Shell 無法判斷是哪一個。"
 
-#: src/MenuMapController.cpp:1375
+#: src/MenuMapController.cpp:1503
 msgid "verb {}"
 msgstr "動詞 {}"
 
-#: src/MenuMapController.cpp:1381
+#: src/MenuMapController.cpp:1509
 msgid "Not found in this menu (added by its title)."
 msgstr "在此選單中找不到（依標題新增）。"
 
-#: src/MenuMapController.cpp:1383
+#: src/MenuMapController.cpp:1511
 msgid "Moved here from {}."
 msgstr "已從 {} 移到這裡。"
 
-#: src/MenuMapController.cpp:1385
+#: src/MenuMapController.cpp:1513
 msgid "Moved to {}, which isn't in this menu, so it doesn't show."
 msgstr "已移到 {}，但它不在此選單中，所以不會顯示。"
 
-#: src/MenuMapController.cpp:1390
+#: src/MenuMapController.cpp:1518
 msgid "a rule made here"
 msgstr "在此建立的規則"
 
-#: src/MenuMapController.cpp:1394
+#: src/MenuMapController.cpp:1522
 msgid "Hidden by {}."
 msgstr "被 {} 隱藏。"
 
-#: src/MenuMapController.cpp:1396
+#: src/MenuMapController.cpp:1524
 msgid "Kept in the main menu by {}, so later rules don't move it."
 msgstr "被 {} 保留在主選單中，之後的規則不會移動它。"
 
-#: src/MenuMapController.cpp:1397
+#: src/MenuMapController.cpp:1525
 msgid "Moved to the main menu by {}."
 msgstr "被 {} 移至主選單。"
 
-#: src/MenuMapController.cpp:1399
+#: src/MenuMapController.cpp:1527
 msgid "Moved to {} by {}."
 msgstr "被 {1} 移至 {0}。"
 
-#: src/MenuMapController.cpp:1401
+#: src/MenuMapController.cpp:1529
 msgid "Renamed to {} by {}."
 msgstr "被 {1} 重新命名為 {0}。"
 
-#: src/MenuMapController.cpp:1403
+#: src/MenuMapController.cpp:1531
 msgid "Placed by {}."
 msgstr "由 {} 放置。"
 
-#: src/MenuMapController.cpp:1405
+#: src/MenuMapController.cpp:1533
 msgid "Changed by {}."
 msgstr "被 {} 變更。"
 
-#: src/MenuMapController.cpp:1415
+#: src/MenuMapController.cpp:1543
 msgid "{}, line {} may change it, depending on what is selected."
 msgstr "{}，第 {} 行可能會變更它，取決於選取的內容。"
 
-#: src/MenuMapController.cpp:1476
+#: src/MenuMapController.cpp:1556
+msgid "A rule in your config sets its separator. Change that rule on the Context Menus page."
+msgstr ""
+
+#: src/MenuMapController.cpp:1612
 msgid "Turning it off adds a rule that removes it from the menu. Save to apply."
 msgstr "關閉後會新增一條規則，將它從選單中移除。儲存後生效。"
 
-#: src/MenuMapController.cpp:1477
+#: src/MenuMapController.cpp:1613
 msgid "Hidden by a rule made here. Turning it on removes that rule."
 msgstr "被在此建立的規則隱藏。開啟後會刪除那條規則。"
 
-#: src/MenuMapController.cpp:1502
+#: src/MenuMapController.cpp:1638
 msgid "Shown again once you save."
 msgstr "儲存後重新顯示。"
 
-#: src/MenuMapController.cpp:1503
+#: src/MenuMapController.cpp:1639
 msgid "Hidden once you save."
 msgstr "儲存後隱藏。"
 
-#: src/MenuMapController.cpp:1504
+#: src/MenuMapController.cpp:1640
 msgid "Changes once you save."
 msgstr "儲存後生效。"
 
-#: src/MenuMapController.cpp:1576 src/MenuMapController.cpp:1584 src/MenuMapController.cpp:2011
+#: src/MenuMapController.cpp:1712 src/MenuMapController.cpp:1720 src/MenuMapController.cpp:2147
 msgid "Not changed"
 msgstr "未變更"
 
-#: src/MenuMapController.cpp:1732
+#: src/MenuMapController.cpp:1868
 msgid "Icons, images and programs"
 msgstr "圖示、圖片和程式"
 
-#: src/MenuMapController.cpp:2004
+#: src/MenuMapController.cpp:2140
 msgid "{} couldn't be read."
 msgstr "無法讀取 {}。"
 
-#: src/MenuMapController.cpp:2066
+#: src/MenuMapController.cpp:2202
 msgid "Couldn't open the code"
 msgstr "無法開啟程式碼"
 
-#: src/MenuMapController.cpp:2066
+#: src/MenuMapController.cpp:2202
 msgid "{} has no declaration on line {}."
 msgstr "{} 的第 {} 行沒有宣告。"
 
-#: src/MenuMapController.cpp:2121
+#: src/MenuMapController.cpp:2257
 msgid "The file changed since this code was opened. Cancel, then open it again."
 msgstr "開啟這段程式碼後檔案已被變更。請取消後重新開啟。"
 
-#: src/MenuMapController.cpp:2125 src/SaveService.cpp:475
+#: src/MenuMapController.cpp:2261 src/SaveService.cpp:475
 msgid "Not saved: {}"
 msgstr "未儲存：{}"
 
-#: src/MenuMapController.cpp:2156
+#: src/MenuMapController.cpp:2292
 msgid "Not saved: the config would fail to load. {}"
 msgstr "未儲存：設定檔將無法載入。{}"
 
-#: src/MenuMapController.cpp:2159
+#: src/MenuMapController.cpp:2295
 msgid "Couldn't save: {}"
 msgstr "無法儲存：{}"
 
@@ -6181,77 +6194,101 @@ msgstr "設定為桌面背景"
 msgid "Restore previous versions"
 msgstr "還原舊版"
 
-#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
-#~ msgstr "「自動」會依照 Windows 顯示語言（目前為 {}）。變更後會立即套用。"
-
-#~ msgid "Move to the bottom"
-#~ msgstr "移至底端"
-
-#~ msgid "Imported from {}."
-#~ msgstr "從 {} 匯入。"
-
-#~ msgid "Program (.exe)"
-#~ msgstr "程式 (.exe)"
-
-#~ msgid "no selection"
-#~ msgstr "未選取"
-
-#~ msgid "Add a separator after"
-#~ msgstr "在後方新增分隔線"
-
 #~ msgid "Move to {}, position {}"
 #~ msgstr "移至 {} 的第 {} 個位置"
 
-#~ msgid "{} can't be downloaded from this address."
-#~ msgstr "無法從此位址下載 {}。"
+#~ msgid "{} isn't downloaded yet."
+#~ msgstr "{} 尚未下載。"
 
-#~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
-#~ msgstr "{} 隨 Shell 一起提供。在這裡變更後，更新會保留你的副本，並提供與新版本比較的選項。"
-
-#~ msgid "Show a shortcut"
-#~ msgstr "顯示快速鍵"
-
-#~ msgid "To move one of your items, use Edit code or the Menu Builder."
-#~ msgstr "要移動你自己的選單項目，請使用「編輯程式碼」或「自訂選單」。"
-
-#~ msgid "Move to {}, at the top"
-#~ msgstr "移至 {} 頂端"
-
-#~ msgid "Change command"
-#~ msgstr "變更命令"
-
-#~ msgid "RubicBG's snippet collection"
-#~ msgstr "RubicBG 的擴充功能合集"
-
-#~ msgid "When the app starts, at most once a day."
-#~ msgstr "在應用程式啟動時檢查，每天最多一次。"
-
-#~ msgid "Managed by the app"
-#~ msgstr "由本應用程式管理"
-
-#~ msgid "The file has a syntax problem at line {}: {}"
-#~ msgstr "檔案第 {} 行有語法問題：{}"
-
-#~ msgid "Couldn't turn on {}"
-#~ msgstr "無法開啟「{}」"
-
-#~ msgid "Change state"
-#~ msgstr "變更狀態"
-
-#~ msgid "Move to the middle"
-#~ msgstr "移至中間"
-
-#~ msgid "Move to {}, at the middle"
-#~ msgstr "移至 {} 中間"
-
-#~ msgid "Couldn't download the snippet: {}"
-#~ msgstr "無法下載擴充功能：{}"
+#~ msgid "Couldn't download SHA256SUMS.txt: {}"
+#~ msgstr "無法下載 SHA256SUMS.txt：{}"
 
 #~ msgid "Move to position {}"
 #~ msgstr "移至第 {} 個位置"
 
+#~ msgid "Add a separator before"
+#~ msgstr "在前方新增分隔線"
+
+#~ msgid "The Windows items you hid, renamed or moved on the Menu map page."
+#~ msgstr "你在「選單地圖」頁面隱藏、重新命名或移動的 Windows 選單項目。"
+
+#~ msgid "no selection"
+#~ msgstr "未選取"
+
+#~ msgid "Downloading the code…"
+#~ msgstr "正在下載程式碼…"
+
+#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
+#~ msgstr "「自動」會依照 Windows 顯示語言（目前為 {}）。變更後會立即套用。"
+
+#~ msgid "Downloading the snippet…"
+#~ msgstr "正在下載擴充功能…"
+
+#~ msgid "Move to {}, at the middle"
+#~ msgstr "移至 {} 中間"
+
+#~ msgid "The file doesn't start with the generated header."
+#~ msgstr "檔案開頭不是自動產生的標頭。"
+
+#~ msgid "Couldn't download the snippet: {}"
+#~ msgstr "無法下載擴充功能：{}"
+
+#~ msgid "Move to the top"
+#~ msgstr "移至頂端"
+
+#~ msgid "Turn the bundled menus on or off, and the rules that hide, move or rename Windows' own items."
+#~ msgstr "開啟或關閉內建選單，以及隱藏、移動或重新命名 Windows 內建選單項目的規則。"
+
+#~ msgid "No preview: the snippet couldn't be downloaded. {}"
+#~ msgstr "無法預覽：未能下載此擴充功能。{}"
+
+#~ msgid "Change state"
+#~ msgstr "變更狀態"
+
+#~ msgid "The downloaded file isn't the version this app checked, so it wasn't used."
+#~ msgstr "下載的檔案不是本應用程式檢查過的版本，因此未使用。"
+
+#~ msgid "(set when the menu opens)"
+#~ msgstr "（開啟選單時決定）"
+
+#~ msgid "Each module is an import line in shell.nss. Turning one off comments the line out."
+#~ msgstr "每個模組對應 shell.nss 中的一行 import。關閉模組會將該行變成註解。"
+
+#~ msgid "RubicBG's snippet collection"
+#~ msgstr "RubicBG 的擴充功能合集"
+
+#~ msgid "No visible change"
+#~ msgstr "沒有可見的變更"
+
+#~ msgid "Disable"
+#~ msgstr "停用"
+
+#~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
+#~ msgstr "你的修改已保留。你可以將檔案與新版本比較，或改用新版本。改用前會先把你的副本儲存到「備份」中。"
+
+#~ msgid "{} line(s) of the file weren't written by this page and will be replaced on save. First: {}"
+#~ msgstr "檔案中有 {} 行不是由此頁面寫入的，儲存時將會取代。第一行：{}"
+
+#~ msgid "Add a tip"
+#~ msgstr "新增提示"
+
+#~ msgid "Rename to {}"
+#~ msgstr "重新命名為 {}"
+
+#~ msgid "Couldn't turn on {}"
+#~ msgstr "無法開啟「{}」"
+
+#~ msgid "Program (.exe)"
+#~ msgstr "程式 (.exe)"
+
+#~ msgid "Add a separator after"
+#~ msgstr "在後方新增分隔線"
+
 #~ msgid "Change visibility"
 #~ msgstr "變更可見度"
+
+#~ msgid "Move to {}, at the top"
+#~ msgstr "移至 {} 頂端"
 
 #~ msgid "Move to {}"
 #~ msgstr "移至 {}"
@@ -6259,104 +6296,80 @@ msgstr "還原舊版"
 #~ msgid "Updates download and are verified in the background; you pick when to restart. MSI installs still need one administrator prompt."
 #~ msgstr "更新會在背景下載並驗證；由你決定何時重新啟動。MSI 安裝仍需確認一次系統管理員提示。"
 
-#~ msgid "The downloaded file isn't the version this app checked, so it wasn't used."
-#~ msgstr "下載的檔案不是本應用程式檢查過的版本，因此未使用。"
-
-#~ msgid "The file doesn't start with the generated header."
-#~ msgstr "檔案開頭不是自動產生的標頭。"
-
-#~ msgid "Turn the bundled menus on or off, and the rules that hide, move or rename Windows' own items."
-#~ msgstr "開啟或關閉內建選單，以及隱藏、移動或重新命名 Windows 內建選單項目的規則。"
-
-#~ msgid "Downloading the code…"
-#~ msgstr "正在下載程式碼…"
-
-#~ msgid "{} line(s) of the file weren't written by this page and will be replaced on save. First: {}"
-#~ msgstr "檔案中有 {} 行不是由此頁面寫入的，儲存時將會取代。第一行：{}"
-
-#~ msgid "Each module is an import line in shell.nss. Turning one off comments the line out."
-#~ msgstr "每個模組對應 shell.nss 中的一行 import。關閉模組會將該行變成註解。"
-
 #~ msgid "Move to {}, at the bottom"
 #~ msgstr "移至 {} 底端"
-
-#~ msgid "Rename to {}"
-#~ msgstr "重新命名為 {}"
-
-#~ msgid "Move to the top"
-#~ msgstr "移至頂端"
-
-#~ msgid "multiple selection"
-#~ msgstr "多重選取"
-
-#~ msgid "on the edit"
-#~ msgstr "在編輯方塊中"
-
-#~ msgid "Shown for a {} file."
-#~ msgstr "顯示的是 {} 檔案的選單。"
-
-#~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
-#~ msgstr "你的修改已保留。你可以將檔案與新版本比較，或改用新版本。改用前會先把你的副本儲存到「備份」中。"
-
-#~ msgid "Add separators"
-#~ msgstr "新增分隔線"
-
-#~ msgid "Add a separator before"
-#~ msgstr "在前方新增分隔線"
-
-#~ msgid "Add a separator {}"
-#~ msgstr "新增分隔線（{}）"
-
-#~ msgid "{} statement(s) in the file aren't menus or items and will be dropped on save. First: {}"
-#~ msgstr "檔案中有 {} 個陳述式不是選單或選單項目，儲存時將會捨棄。第一個：{}"
-
-#~ msgid "on the start"
-#~ msgstr "在「開始」功能表中"
 
 #~ msgid "SHA256SUMS.txt is not served from this project's releases."
 #~ msgstr "SHA256SUMS.txt 並非來自此專案的發行版本。"
 
-#~ msgid "Add a tip"
-#~ msgstr "新增提示"
+#~ msgid "on the edit"
+#~ msgstr "在編輯方塊中"
 
-#~ msgid "The Windows items you hid, renamed or moved on the Menu map page."
-#~ msgstr "你在「選單地圖」頁面隱藏、重新命名或移動的 Windows 選單項目。"
+#~ msgid "Add separators"
+#~ msgstr "新增分隔線"
 
-#~ msgid "(set when the menu opens)"
-#~ msgstr "（開啟選單時決定）"
+#~ msgid "Imported from {}."
+#~ msgstr "從 {} 匯入。"
 
-#~ msgid "The snippets by RubicBG come from his collection on GitHub. One is downloaded only when you turn it on, and only if it matches the version this app was checked with."
-#~ msgstr "標示「作者：RubicBG」的擴充功能來自他在 GitHub 上的合集。只有在你開啟開關時才會下載，而且只有與本應用程式檢查過的版本完全一致時才會使用。"
-
-#~ msgid "Items matching an expression"
-#~ msgstr "符合運算式的項目"
-
-#~ msgid "Couldn't download SHA256SUMS.txt: {}"
-#~ msgstr "無法下載 SHA256SUMS.txt：{}"
-
-#~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
-#~ msgstr "此擴充功能不會新增自己的選單項目：它會變更或隱藏其他項目，或在其他地方運作。以下是它的程式碼。"
-
-#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
-#~ msgstr "擴充功能新增的選單項目以藍色標示；灰色的項目是選單中原本就有的。"
-
-#~ msgid "No visible change"
-#~ msgstr "沒有可見的變更"
-
-#~ msgid "{} isn't downloaded yet."
-#~ msgstr "{} 尚未下載。"
-
-#~ msgid "Disable"
-#~ msgstr "停用"
+#~ msgid "Managed by the app"
+#~ msgstr "由本應用程式管理"
 
 #~ msgid "No preview ({}). This is the snippet's code."
 #~ msgstr "無法預覽（{}）。以下是此擴充功能的程式碼。"
 
-#~ msgid "Downloading the snippet…"
-#~ msgstr "正在下載擴充功能…"
+#~ msgid "multiple selection"
+#~ msgstr "多重選取"
+
+#~ msgid "Add a separator {}"
+#~ msgstr "新增分隔線（{}）"
+
+#~ msgid "Show a shortcut"
+#~ msgstr "顯示快速鍵"
+
+#~ msgid "{} statement(s) in the file aren't menus or items and will be dropped on save. First: {}"
+#~ msgstr "檔案中有 {} 個陳述式不是選單或選單項目，儲存時將會捨棄。第一個：{}"
+
+#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
+#~ msgstr "擴充功能新增的選單項目以藍色標示；灰色的項目是選單中原本就有的。"
+
+#~ msgid "To move one of your items, use Edit code or the Menu Builder."
+#~ msgstr "要移動你自己的選單項目，請使用「編輯程式碼」或「自訂選單」。"
+
+#~ msgid "The file has a syntax problem at line {}: {}"
+#~ msgstr "檔案第 {} 行有語法問題：{}"
+
+#~ msgid "Move to the bottom"
+#~ msgstr "移至底端"
+
+#~ msgid "Change command"
+#~ msgstr "變更命令"
+
+#~ msgid "The snippets by RubicBG come from his collection on GitHub. One is downloaded only when you turn it on, and only if it matches the version this app was checked with."
+#~ msgstr "標示「作者：RubicBG」的擴充功能來自他在 GitHub 上的合集。只有在你開啟開關時才會下載，而且只有與本應用程式檢查過的版本完全一致時才會使用。"
+
+#~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
+#~ msgstr "{} 隨 Shell 一起提供。在這裡變更後，更新會保留你的副本，並提供與新版本比較的選項。"
+
+#~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
+#~ msgstr "此擴充功能不會新增自己的選單項目：它會變更或隱藏其他項目，或在其他地方運作。以下是它的程式碼。"
+
+#~ msgid "Items matching an expression"
+#~ msgstr "符合運算式的項目"
+
+#~ msgid "on the start"
+#~ msgstr "在「開始」功能表中"
 
 #~ msgid "Couldn't download the snippet. Check your internet connection and try again."
 #~ msgstr "無法下載擴充功能。請檢查網路連線，然後再試一次。"
 
-#~ msgid "No preview: the snippet couldn't be downloaded. {}"
-#~ msgstr "無法預覽：未能下載此擴充功能。{}"
+#~ msgid "When the app starts, at most once a day."
+#~ msgstr "在應用程式啟動時檢查，每天最多一次。"
+
+#~ msgid "Move to the middle"
+#~ msgstr "移至中間"
+
+#~ msgid "{} can't be downloaded from this address."
+#~ msgstr "無法從此位址下載 {}。"
+
+#~ msgid "Shown for a {} file."
+#~ msgstr "顯示的是 {} 檔案的選單。"

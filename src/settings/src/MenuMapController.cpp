@@ -303,6 +303,7 @@ void MenuMapController::bindCallbacks()
     st.on_move_to([this](int i) { moveTo(i); });
     st.on_reset_menu([this] { resetMenu(); });
     st.on_place([this](int i) { place(i); });
+    st.on_set_separator([this](int i) { setSeparator(i); });
     st.on_reset_position([this] { resetPosition(); });
     st.on_reorder([this](int key, bool up) { reorder(key, up); });
     st.on_add_unlisted([this](slint::SharedString t) { addUnlisted(str(t)); });
@@ -409,7 +410,16 @@ void MenuMapController::load()
                 error = nsp::trf("shell.exe gave no menu ({}). It may be older than this app.", why);
         }
         auto lines = readLines(root.parent_path() / fs::path(nss::widen(maprules::relativePath)));
-        slint::invoke_from_event_loop([this, gen, keep, tree = std::move(tree), error, lines = std::move(lines)]() mutable {
+        // Rules the root has above its import of the map file are read before it.
+        int importLine = 0, at = 0;
+        for (const auto &line : readLines(root)) {
+            ++at;
+            if (auto t = nss::trim(line); t.rfind("import", 0) == 0 && t.find("settings-app-map.nss") != std::string_view::npos) {
+                importLine = at;
+                break;
+            }
+        }
+        slint::invoke_from_event_loop([this, gen, keep, tree = std::move(tree), error, lines = std::move(lines), importLine]() mutable {
             if (gen != gen_)
                 return;
             const auto &st = ui_->global<MenuMapState>();
@@ -431,6 +441,7 @@ void MenuMapController::load()
             if (tree_.systemError.empty())
                 menumap::addUnlisted(tree_, typed_[context_]);
             mapLines_ = std::move(lines);
+            mapImportLine_ = importLine;
             overrides_.clear();
             own_.clear();
             ownDocs_.clear();
@@ -750,6 +761,117 @@ void MenuMapController::setWindowsPos(const Node &n, const std::string &value, c
             stageRule(rule, true, label);
 }
 
+std::vector<std::string> MenuMapController::separatorLines(const Node &n) const
+{
+    std::vector<std::string> out;
+    for (auto &line : mapLinesOf(n.rules, "sep")) {
+        const auto *c = save_.pending().findRule(line);
+        if (!(c && !c->add))
+            out.push_back(std::move(line));
+    }
+    const auto type = menumap::contextType(kContexts[context_]);
+    const auto props = menumap::matchProps(n);
+    for (const auto &[text, change] : save_.pending().rules()) {
+        const auto own = menumap::ownSepLineType(props, text);
+        if (change.add && own && (own->empty() || *own == type) && std::find(out.begin(), out.end(), text) == out.end())
+            out.push_back(text);
+    }
+    return out;
+}
+
+bool MenuMapController::otherSeparatorRule(const Node &n, bool later) const
+{
+    for (int i : n.rules) {
+        if (i < 0 || i >= int(tree_.rules.size()))
+            continue;
+        const auto &r = tree_.rules[size_t(i)];
+        if (!r.hasSep || menumap::isMapFile(r.file))
+            continue;
+        std::error_code ec;
+        const bool earlier = r.line < mapImportLine_ && fs::equivalent(r.file, root_, ec);
+        if (earlier != later)
+            return true;
+    }
+    return false;
+}
+
+int MenuMapController::windowsSeparator(const Node &n, bool *locked) const
+{
+    *locked = otherSeparatorRule(n, true);
+    if (*locked)
+        return menumap::SepUnknown;
+    const auto lines = separatorLines(n);
+    if (!lines.empty()) // the last one read decides
+        return menumap::separatorChoice(menumap::ruleSeparator(lines.back()).value_or("none"));
+    // A rule read before ours sets it: this page doesn't say what to.
+    return otherSeparatorRule(n, false) ? menumap::SepUnknown : menumap::SepNone;
+}
+
+void MenuMapController::setSeparator(int choice)
+{
+    if (selected_ < 0 || !entries_[size_t(selected_)].node || choice < menumap::SepNone || choice > menumap::SepBoth ||
+        save_.saving())
+        return;
+    const auto &n = *entries_[size_t(selected_)].node;
+    if (n.kind == "separator")
+        return;
+    static constexpr const char *what[] = { "no separator for ", "a separator above ", "a separator below ",
+                                            "separators around " };
+    if (n.origin == Origin::Shell) {
+        if (!writable(n.file) || n.line <= 0 || ui_->global<MenuMapState>().get_busy())
+            return;
+        const std::string reason = std::string("Menu map: ") + what[choice] + n.title;
+        std::optional<std::string> declared;
+        if (auto doc = loadDecls(n.file, nullptr))
+            declared = menumap::shellItemProp(*doc, size_t(n.line), size_t(n.column), "sep");
+        const int written = declared ? menumap::separatorChoice(*declared) : menumap::SepNone;
+        if (const auto &own = ownInfo(n); own.key) {
+            // Back to what its own line says: the override's sep= goes.
+            saveOverride(n, reason, *own.key, "sep",
+                         choice == written ? std::nullopt : std::optional<std::string>(menumap::separatorValue(choice)));
+            return;
+        }
+        saveShellEdit(n, reason, [&n, choice](nss::NssDocument &doc, std::string &error) {
+            const auto value = choice == menumap::SepNone ? std::string() : menumap::separatorValue(choice);
+            return menumap::setShellItemProp(doc, size_t(n.line), size_t(n.column), "sep", value, &error);
+        });
+        return;
+    }
+    bool locked = false;
+    if (menumap::matchProps(n).empty() || shared_ || windowsSeparator(n, &locked) == choice || locked)
+        return;
+    // As for a place (setWindowsPos()): the rule reaches this menu alone, and None also
+    // takes out one written for every menu.
+    const auto type = menumap::contextType(kContexts[context_]);
+    const auto props = menumap::matchProps(n);
+    const std::string label = what[choice] + n.title;
+    const auto goes = [&](std::string_view line) {
+        const auto own = menumap::ownSepLineType(props, line);
+        return own && (*own == type || (choice == menumap::SepNone && own->empty()));
+    };
+    std::vector<std::string> drop;
+    for (const auto &[text, change] : save_.pending().rules())
+        if (change.add && goes(text))
+            drop.push_back(text);
+    for (const auto &text : drop)
+        stageRule(text, false, label);
+    for (const auto &line : mapLinesOf(n.rules, "sep"))
+        if (goes(line))
+            stageRule(line, false, label);
+    // None needs a rule of its own only when another one still gives a separator.
+    if (choice == menumap::SepNone) {
+        const auto left = separatorLines(n);
+        const bool given = left.empty()
+                               ? otherSeparatorRule(n, false)
+                               : menumap::separatorChoice(menumap::ruleSeparator(left.back()).value_or("none")) !=
+                                     menumap::SepNone;
+        if (!given)
+            return;
+    }
+    if (auto rule = menumap::separatorRule(n, choice, type); !rule.empty())
+        stageRule(rule, true, label);
+}
+
 std::string MenuMapController::positionOf(const Node &n) const
 {
     if (const auto &own = ownInfo(n); own.key)
@@ -791,6 +913,7 @@ std::vector<std::string> MenuMapController::mapLinesOf(const std::vector<int> &i
                      : w == "title" ? !r.title.empty()
                      : w == "menu"  ? !r.menu.empty()
                      : w == "pos"   ? r.hasPos
+                     : w == "sep"   ? r.hasSep
                      : w == "image" ? menumap::ruleImage(line).has_value()
                                     : true;
         if (match)
@@ -1226,12 +1349,13 @@ void MenuMapController::pushDetail()
         d.line = n.line;
         if (!n.titleSource.empty())
             d.facts = ss(nsp::trf("Title from {}", n.titleSource));
-        std::optional<std::string> menuProp, posProp, imageProp;
+        std::optional<std::string> menuProp, posProp, imageProp, sepProp;
         if (auto doc = loadDecls(n.file, nullptr)) {
             d.conditions = ss(menumap::conditionText(*doc, size_t(n.line), size_t(n.column)));
             menuProp = menumap::shellItemProp(*doc, size_t(n.line), size_t(n.column), "menu");
             posProp = menumap::shellItemProp(*doc, size_t(n.line), size_t(n.column), "pos");
             imageProp = menumap::shellItemProp(*doc, size_t(n.line), size_t(n.column), "image");
+            sepProp = menumap::shellItemProp(*doc, size_t(n.line), size_t(n.column), "sep");
         }
         // A file that came with Shell: what this page changed is in settings-app-map.nss.
         const auto &own = ownInfo(n);
@@ -1244,6 +1368,8 @@ void MenuMapController::pushDetail()
             ovImage = overrideProp(*own.key, "image");
             if (ovImage)
                 imageProp = ovImage;
+            if (auto ovSep = overrideProp(*own.key, "sep"))
+                sepProp = ovSep;
         }
         auto line = [&](const std::string &s) { status += (status.empty() ? "" : "\n") + s; };
         // Whether this menu has it, as shell.exe worked it out for the sample.
@@ -1283,6 +1409,8 @@ void MenuMapController::pushDetail()
         d.rename_value = ss(n.title);
         d.rename_hint = ss(n.title.empty() ? n.titleSample : std::string());
         d.can_icon = d.can_rename && n.line > 0;
+        d.can_separator = d.can_icon;
+        d.separator = sepProp ? menumap::separatorChoice(*sepProp) : menumap::SepNone;
         d.icon_value = ss(imageProp && *imageProp != "null" ? menumap::imageText(*imageProp) : std::string());
         d.can_remove_icon = imageProp.has_value() && *imageProp != "null";
         d.can_reset_title = ovTitle.has_value() && !shared_;
@@ -1419,6 +1547,14 @@ void MenuMapController::pushDetail()
         d.can_rename = named && n.kind != "separator";
         d.rename_value = ss(n.renamed.empty() ? n.title : n.renamed);
         d.can_reset_title = !mapLinesOf(n.rules, "title").empty() && !shared_;
+        d.can_separator = d.can_rename;
+        if (d.can_separator) {
+            bool locked = false;
+            d.separator = windowsSeparator(n, &locked);
+            d.separator_locked = locked;
+            if (locked)
+                d.separator_note = ss(nsp::tr("A rule in your config sets its separator. Change that rule on the Context Menus page."));
+        }
         // Icon: the rule made here that sets it, saved or waiting to be saved.
         d.can_icon = d.can_rename;
         if (d.can_icon) {

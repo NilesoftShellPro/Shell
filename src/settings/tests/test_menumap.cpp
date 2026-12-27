@@ -824,6 +824,27 @@ TEST_CASE("menu map: Windows' items moved into a Windows menu are listed in it")
     CHECK_FALSE(buildMenuList(*t));
 }
 
+TEST_CASE("menu map: separator rules for a Windows item, and the sep= values read back")
+{
+    auto t = parseTree(kTreeJson);
+    REQUIRE(t);
+    const auto &cap = t->system[0];
+    const auto props = matchProps(cap);
+    const auto rule = separatorRule(cap, SepBefore, "file");
+    CHECK(rule == "modify(where=this.id==id.copy_as_path type=\"file\" sep=\"top\")");
+    CHECK(separatorRule(cap, SepNone) == "modify(where=this.id==id.copy_as_path sep=none)");
+    CHECK(separatorRule(cap, SepUnknown).empty());
+    CHECK(ownSepLineType(props, rule) == std::optional<std::string>("file"));
+    CHECK_FALSE(isOwnPosLine(props, rule));
+    CHECK_FALSE(ownSepLineType(props, "modify(" + props + " sep=\"top\" pos=1)"));
+    for (int choice : { SepNone, SepBefore, SepAfter, SepBoth })
+        CHECK(separatorChoice(*ruleSeparator(separatorRule(cap, choice))) == choice);
+    CHECK(separatorChoice(*ruleSeparator("modify(find=\"x\" sep)")) == SepBoth);
+    CHECK(separatorChoice("sep.bottom") == SepAfter);
+    CHECK(separatorChoice("if(sel.count>1, 1)") == SepUnknown);
+    CHECK_FALSE(ruleSeparator("modify(find=\"x\" pos=1)"));
+}
+
 TEST_CASE("menu map: only the app's own pos= line counts as its place for a Windows item")
 {
     const std::string props = "find=\"Copy\" in=\"sendto\"";
