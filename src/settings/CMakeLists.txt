@@ -210,6 +210,7 @@ if(SETTINGS_BUILD_TESTS AND TARGET nsscore)
         tests/test_openwith.cpp
         tests/test_otherapps.cpp
         tests/test_indexof.cpp
+        tests/test_menumatch.cpp
         tests/test_presets.cpp
         tests/test_updater.cpp
         tests/test_tr.cpp

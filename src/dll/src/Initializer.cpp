@@ -435,9 +435,11 @@ namespace Nilesoft
 						uid->title = title.move();
 						uid->set_hash();
 					}
-					else if(auto h = MenuItemInfo::normalize(title); h && !uid->has_hash(h))
+					else
 					{
-						uid->alt_hashes.push_back(h);
+						uid->add_plain_hash(title);
+						if(auto h = MenuItemInfo::normalize(title); h && !uid->has_hash(h))
+							uid->alt_hashes.push_back(h);
 					}
 				}
 
@@ -878,7 +880,22 @@ namespace Nilesoft
 					{IDENT_ID_REMOVE_FROM_QUICK_ACCESS, 51382},
 					{IDENT_ID_UNPIN_FROM_QUICK_ACCESS, 51379},
 					{IDENT_ID_UNPIN_FROM_START, 51394},
+					// "Send to", "Open with" and "Run as different user" as their
+					// shell verbs name them (issue #39).
+					{IDENT_ID_SEND_TO, 30312},
+					{IDENT_ID_OPEN_WITH, 5376},
+					{IDENT_ID_OPEN_WITH, 5377},
+					{IDENT_ID_RUN_AS_DIFFERENT_USER, 50944},
 				});
+
+				// The titles of verbs with no text of their own (fonts' Preview
+				// among them) and of the Share handler.
+				ldalt(L"windows.storage.dll", {
+					{IDENT_ID_PRINT, 8497},
+					{IDENT_ID_PREVIEW, 8499},
+					{IDENT_ID_EDIT, 8516},
+				});
+				ldalt(L"ntshrui.dll", { {IDENT_ID_SHARE, 5168} });
 			}
 
 			//window 7
@@ -929,6 +946,9 @@ namespace Nilesoft
 				{IDENT_ID_TURN_ON_BITLOCKER, 1140},
 				{IDENT_ID_TURN_OFF_BITLOCKER, 1141},
 			});
+			// the drive's own verb (Drive\shell\encrypt-bde)
+			if(os->IsWindows11OrGreater())
+				ldalt(L"fvewiz.dll", { {IDENT_ID_TURN_ON_BITLOCKER, 920} });
 
 			ldstr(L"twext.dll", {
 				{IDENT_ID_RESTORE_PREVIOUS_VERSIONS, 1037},

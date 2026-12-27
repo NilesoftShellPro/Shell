@@ -1,6 +1,7 @@
 #pragma once
 
 #include <oleacc.h>
+#include "MenuMatch.h"
 
 /*
 sent to: +0x18, dwItemData start with 0xaa0df00d before its submenu being populated
@@ -956,7 +957,21 @@ namespace Nilesoft
 			void set_hash()
 			{
 				if(!title.empty())
+				{
 					hash = MenuItemInfo::normalize(title, &title_normalize);
+					add_plain_hash(title);
+				}
+			}
+
+			// The title without an East Asian accelerator is matched too.
+			void add_plain_hash(const string &value)
+			{
+				if(const auto plain = MenuMatch::strip_accelerator(value.c_str()); !plain.empty())
+				{
+					string text = plain.c_str();
+					if(auto h = MenuItemInfo::normalize(text); h && !has_hash(h))
+						alt_hashes.push_back(h);
+				}
 			}
 
 			bool has_hash(uint32_t value) const
