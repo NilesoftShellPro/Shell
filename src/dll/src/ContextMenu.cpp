@@ -850,7 +850,8 @@ namespace Nilesoft
 				else if(menu->owner && mii->image.import == ImageImport::Inherit)
 					mii->image.inherit(&menu->owner->image);
 
-				if(_settings.modify_items.separator)
+				// A rule without a sep= leaves the separator an earlier rule gave it.
+				if(si->separator && _settings.modify_items.separator)
 				{
 					mii->separator = (int)_context.parse_separator(si->separator);
 					_context._this->sep = mii->separator;
