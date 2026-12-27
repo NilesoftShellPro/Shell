@@ -421,7 +421,7 @@ namespace Nilesoft
 						ui = Initializer::find_undo_redo(keys);
 					item.uid = ui ? ui->id : hash;
 					if(!mii.hSubMenu && Initializer::is_delete_title(hash, ui))
-						deletes.emplace_back(out.size(), title.c_str());
+						deletes.emplace_back(out.size(), MenuMatch::view(title));
 
 					if(cm && !mii.hSubMenu && mii.wID >= first_cmd && mii.wID <= last_cmd)
 					{

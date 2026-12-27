@@ -5006,7 +5006,7 @@ namespace Nilesoft
 			{
 				if(item->type == 0 && Initializer::is_delete_title(item->hash, item->ui))
 				{
-					delete_titles.emplace_back(item->title.c_str());
+					delete_titles.push_back(MenuMatch::view(item->title));
 					delete_uis.push_back(&item->ui);
 				}
 			}

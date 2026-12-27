@@ -966,7 +966,7 @@ namespace Nilesoft
 			// The title without an East Asian accelerator is matched too.
 			void add_plain_hash(const string &value)
 			{
-				if(const auto plain = MenuMatch::strip_accelerator(value.c_str()); !plain.empty())
+				if(const auto plain = MenuMatch::strip_accelerator(value); !plain.empty())
 				{
 					string text = plain.c_str();
 					if(auto h = MenuItemInfo::normalize(text); h && !has_hash(h))

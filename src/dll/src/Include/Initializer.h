@@ -700,9 +700,9 @@ namespace Nilesoft
 			// that finds nothing. Only the id lookup: the item keeps its hash.
 			static MUID* find_muid(const string &title, uint32_t hash)
 			{
-				return MenuMatch::find(std::wstring_view(title.c_str()), [&](std::wstring_view text) -> MUID*
+				return MenuMatch::find(title, [&](std::wstring_view text) -> MUID*
 				{
-					if(text == title.c_str())
+					if(text == MenuMatch::view(title))
 						return get_muid(hash);
 					string plain = std::wstring(text).c_str();
 					auto h = MenuItemInfo::normalize(plain);
@@ -715,7 +715,7 @@ namespace Nilesoft
 			// made of its title ("undo_delete"), which configs and images use.
 			static MUID* find_undo_redo(const string &keys)
 			{
-				const auto key = MenuMatch::undo_redo_key(keys.c_str());
+				const auto key = MenuMatch::undo_redo_key(keys);
 				if(!key)
 					return nullptr;
 
@@ -744,7 +744,7 @@ namespace Nilesoft
 				if(it == MAP_MUID.end() || titles.size() < 2)
 					return;
 
-				const auto is = MenuMatch::same_command(titles, it->second.title.c_str());
+				const auto is = MenuMatch::same_command(titles, it->second.title);
 				for(size_t i = 0; i < is.size(); i++)
 					*uis[i] = is[i] ? &it->second : nullptr;
 			}

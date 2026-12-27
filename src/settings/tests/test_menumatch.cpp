@@ -6,6 +6,15 @@
 #include "doctest.h"
 
 #include "../../dll/src/Include/MenuMatch.h"
+// Shell's own string, the type the core hands to MenuMatch. It expects what
+// shared/System.h declares before including it.
+#include <windows.h>
+#include <objbase.h>
+EXTERN_C IMAGE_DOS_HEADER __ImageBase;
+namespace { const auto CurrentModule = reinterpret_cast<HMODULE>(&__ImageBase); }
+#pragma warning(push, 0)
+#include "../../shared/System/Text/string.h"
+#pragma warning(pop)
 
 #include <set>
 #include <string>
@@ -80,4 +89,34 @@ TEST_CASE("menu match: of two items that read Delete, one is Delete")
     CHECK(Match::same_command(Titles{ L"Уда&лить" }, L"&Удалить") == std::vector<bool>{ true });
     CHECK(Match::same_command(Titles{ L"Delete", L"Delete" }, L"&Delete") == std::vector<bool>{ true, true });
     CHECK(Match::same_command(Titles{ L"&Delete", L"&Delete" }, L"&Delete") == std::vector<bool>{ true, true });
+}
+
+TEST_CASE("menu match: empty titles and shortcuts, as the core's strings hold them")
+{
+    // An owner-drawn item has no title and most items no shortcut: c_str() is
+    // null then, which crashed the engine when a view was built from it.
+    const Nilesoft::Text::string none, cleared = L"";
+    REQUIRE(none.c_str() == nullptr);
+    REQUIRE(cleared.c_str() == nullptr);
+
+    for (const auto *text : { &none, &cleared }) {
+        CHECK(Match::view(*text).empty());
+        CHECK(Match::view(*text).data() != nullptr);
+        CHECK(Match::undo_redo_key(*text) == 0);
+        CHECK(Match::strip_accelerator(*text).empty());
+
+        int asked = 0;
+        CHECK(Match::find(*text, [&](std::wstring_view t) -> const int * {
+                  asked += t.empty();
+                  return nullptr;
+              }) == nullptr);
+        CHECK(asked == 1);
+
+        CHECK(Match::same_command(Titles{ Match::view(*text), L"&Delete" }, *text) ==
+              std::vector<bool>{ true, false });
+    }
+
+    const Nilesoft::Text::string keys = L"Ctrl+Z", title = L"编辑(&E)";
+    CHECK(Match::undo_redo_key(keys) == L'Z');
+    CHECK(Match::strip_accelerator(title) == L"编辑");
 }

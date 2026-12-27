@@ -6,10 +6,22 @@
 
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 namespace Nilesoft::Shell::MenuMatch
 {
+	// Shell's own string, as text. Its c_str() is null when it is empty (an
+	// owner-drawn item's title, an item with no shortcut), which a
+	// std::wstring_view must not be built from. Never pass c_str() to the
+	// functions here: pass the string, or this.
+	template<typename String>
+	std::wstring_view view(const String &text)
+	{
+		const wchar_t *data = text.c_str();
+		return data ? std::wstring_view(data, text.length()) : std::wstring_view(L"", 0);
+	}
+
 	// East Asian Windows writes an accelerator after the title, "编辑(&E)", and
 	// the letter need not be the same in the menu and in the resource it is
 	// matched with. Returns the title without it (a trailing "..." stays), or ""
@@ -43,6 +55,12 @@ namespace Nilesoft::Shell::MenuMatch
 		return {};
 	}
 
+	template<typename String, typename = decltype(std::declval<const String &>().c_str())>
+	std::wstring strip_accelerator(const String &title)
+	{
+		return strip_accelerator(view(title));
+	}
+
 	// lookup(title) for the title as it is, then without its accelerator.
 	template<typename Lookup>
 	auto find(std::wstring_view title, Lookup lookup) -> decltype(lookup(title))
@@ -54,6 +72,12 @@ namespace Nilesoft::Shell::MenuMatch
 			return lookup(std::wstring_view(plain));
 
 		return {};
+	}
+
+	template<typename String, typename Lookup, typename = decltype(std::declval<const String &>().c_str())>
+	auto find(const String &title, Lookup lookup)
+	{
+		return find(view(title), lookup);
 	}
 
 	// L'Z' for the shortcut of Undo (Ctrl+Z), L'Y' for that of Redo (Ctrl+Y),
@@ -80,6 +104,12 @@ namespace Nilesoft::Shell::MenuMatch
 		return keys[5] == L'Z' || keys[5] == L'Y' ? keys[5] : 0;
 	}
 
+	template<typename String, typename = decltype(std::declval<const String &>().c_str())>
+	wchar_t undo_redo_key(const String &keys)
+	{
+		return undo_redo_key(view(keys));
+	}
+
 	// Items of one menu whose titles all read as the same Windows command, though
 	// they need not be it: Russian Windows calls both Delete and an installer's
 	// Uninstall "Удалить". Which of them are the command, going by the title as
@@ -104,5 +134,11 @@ namespace Nilesoft::Shell::MenuMatch
 				is[i] = titles[i] == resource;
 		}
 		return is;
+	}
+
+	template<typename String, typename = decltype(std::declval<const String &>().c_str())>
+	std::vector<bool> same_command(const std::vector<std::wstring_view> &titles, const String &resource)
+	{
+		return same_command(titles, view(resource));
 	}
 }
