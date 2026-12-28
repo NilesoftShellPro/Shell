@@ -120,7 +120,7 @@ msgstr "Desde {}"
 msgid "Applied"
 msgstr "Aplicado"
 
-#: ui/components/preset-gallery.slint:225 ui/components/preset-gallery.slint:225 ui/pages/rules.slint:208
+#: ui/components/preset-gallery.slint:225 ui/components/preset-gallery.slint:225 ui/pages/menu-map.slint:401 ui/components/preset-gallery.slint:225 ui/pages/menu-map.slint:401
 msgid "Apply"
 msgstr "Aplicar"
 
@@ -224,7 +224,7 @@ msgstr "Menús contextuales"
 msgid "Menus"
 msgstr "Menús"
 
-#: ui/components/sidebar.slint:20 ui/pages/menu-map.slint:864 src/ConfigRules.cpp:57
+#: ui/components/sidebar.slint:20 ui/pages/menu-map.slint:880 src/ConfigRules.cpp:57
 msgid "Menu map"
 msgstr "Mapa de menús"
 
@@ -1047,7 +1047,7 @@ msgstr "donde {}"
 msgid "line {}"
 msgstr "línea {}"
 
-#: ui/pages/context-menus.slint:376 ui/pages/menu-map.slint:550 ui/pages/context-menus.slint:376 ui/pages/menu-map.slint:550 ui/pages/openwith.slint:495
+#: ui/pages/context-menus.slint:376 ui/pages/menu-map.slint:566 ui/pages/context-menus.slint:376 ui/pages/menu-map.slint:566 ui/pages/openwith.slint:495
 msgid "Show {} in the menu"
 msgstr "Mostrar {} en el menú"
 
@@ -1067,7 +1067,7 @@ msgstr "Programa"
 msgid "A program, a shortcut, a document, a web address, or a command such as calc.exe."
 msgstr "Un programa, un acceso directo, un documento, una dirección web o un comando como calc.exe."
 
-#: ui/pages/context-menus.slint:467 ui/pages/menu-map.slint:600 ui/pages/context-menus.slint:467 ui/pages/menu-map.slint:600 ui/pages/openwith.slint:311
+#: ui/pages/context-menus.slint:467 ui/pages/menu-map.slint:616 ui/pages/context-menus.slint:467 ui/pages/menu-map.slint:616 ui/pages/openwith.slint:311
 msgid "Browse…"
 msgstr "Examinar…"
 
@@ -1091,11 +1091,11 @@ msgstr "Ejecutar como administrador"
 msgid "Written by hand in the file. The page keeps it as it is; change it in the Config Editor."
 msgstr "Escrito a mano en el archivo. La página lo deja como está; cámbialo en el Editor de configuración."
 
-#: ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/menu-map.slint:686 ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/menu-map.slint:686
+#: ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/menu-map.slint:702 ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/menu-map.slint:702
 msgid "Move up"
 msgstr "Subir"
 
-#: ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/menu-map.slint:691 ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/menu-map.slint:691
+#: ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/menu-map.slint:707 ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/menu-map.slint:707
 msgid "Move down"
 msgstr "Bajar"
 
@@ -1157,7 +1157,7 @@ msgstr[1] "{n} archivos modificados"
 msgid "Save"
 msgstr "Guardar"
 
-#: ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:877 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:877 ui/pages/snippets.slint:423
+#: ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:893 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:893 ui/pages/snippets.slint:423
 msgid "This is the shared config in the install folder"
 msgstr "Esta es la configuración compartida de la carpeta de instalación"
 
@@ -1301,7 +1301,7 @@ msgstr "Administrado por Nilesoft Shell Pro. Puedes editarlo; la aplicación con
 msgid "Problems"
 msgstr "Problemas"
 
-#: ui/pages/editor.slint:459 ui/pages/menu-map.slint:835 src/EditorController.cpp:712
+#: ui/pages/editor.slint:459 ui/pages/menu-map.slint:851 src/EditorController.cpp:712
 msgid "Checking…"
 msgstr "Comprobando…"
 
@@ -1570,7 +1570,7 @@ msgstr "Un & antes de una letra la convierte en la tecla de acceso."
 msgid "Shown in the menu"
 msgstr "Se muestra en el menú"
 
-#: ui/pages/menu-builder.slint:638 ui/pages/menu-map.slint:586 ui/pages/menu-builder.slint:638 ui/pages/menu-map.slint:586
+#: ui/pages/menu-builder.slint:638 ui/pages/menu-map.slint:602 ui/pages/menu-builder.slint:638 ui/pages/menu-map.slint:602
 msgid "Icon"
 msgstr "Icono"
 
@@ -1722,26 +1722,26 @@ msgstr "Maximizada"
 msgid "LOOK"
 msgstr "ASPECTO"
 
-#: ui/pages/menu-builder.slint:797 ui/pages/menu-map.slint:711 src/MenuBuilderController.cpp:344 src/MenuMapController.cpp:1330 src/TaskbarApps.cpp:561
+#: ui/pages/menu-builder.slint:797 ui/pages/menu-map.slint:727 src/MenuBuilderController.cpp:344 src/MenuMapController.cpp:1330 src/TaskbarApps.cpp:561
 msgid "Separator"
 msgstr "Separador"
 
-#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:392
+#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:397
 msgctxt "Separator position"
 msgid "None"
 msgstr "Ninguno"
 
-#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:392
+#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:397
 msgctxt "Separator position"
 msgid "Before"
 msgstr "Antes"
 
-#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:392
+#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:397
 msgctxt "Separator position"
 msgid "After"
 msgstr "Después"
 
-#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:392
+#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:397
 msgctxt "Separator position"
 msgid "Before and after"
 msgstr "Antes y después"
@@ -1786,7 +1786,7 @@ msgstr "Solo lectura. Guardar escribe esto en {}."
 msgid "Nothing to preview yet."
 msgstr "Aún no hay nada que previsualizar."
 
-#: ui/pages/menu-map.slint:301 ui/pages/menu-map.slint:543 src/AppearanceController.cpp:83 src/MenuMapController.cpp:1017 src/MenuMapController.cpp:1046
+#: ui/pages/menu-map.slint:301 ui/pages/menu-map.slint:559 src/AppearanceController.cpp:83 src/MenuMapController.cpp:1017 src/MenuMapController.cpp:1046
 msgid "Hidden"
 msgstr "Oculto"
 
@@ -1794,175 +1794,175 @@ msgstr "Oculto"
 msgid "Moved"
 msgstr "Movido"
 
-#: ui/pages/menu-map.slint:419
+#: ui/pages/menu-map.slint:435
 msgid "Select an item to see where it comes from and what you can do with it."
 msgstr "Selecciona un elemento para ver de dónde viene y qué puedes hacer con él."
 
-#: ui/pages/menu-map.slint:424
+#: ui/pages/menu-map.slint:440
 msgid "Not in the list?"
 msgstr "¿No está en la lista?"
 
-#: ui/pages/menu-map.slint:430
+#: ui/pages/menu-map.slint:446
 msgid "Its title, as the menu shows it"
 msgstr "Su título, tal como lo muestra el menú"
 
-#: ui/pages/menu-map.slint:437 ui/pages/rules.slint:130
+#: ui/pages/menu-map.slint:453 ui/pages/rules.slint:130
 msgid "Add"
 msgstr "Agregar"
 
-#: ui/pages/menu-map.slint:476
+#: ui/pages/menu-map.slint:492
 msgid "Comes from"
 msgstr "Proviene de"
 
-#: ui/pages/menu-map.slint:510
+#: ui/pages/menu-map.slint:526
 msgid "Shows when"
 msgstr "Se muestra cuando"
 
-#: ui/pages/menu-map.slint:519 src/BehaviorController.cpp:24
+#: ui/pages/menu-map.slint:535 src/BehaviorController.cpp:24
 msgid "Rules"
 msgstr "Reglas"
 
-#: ui/pages/menu-map.slint:525
+#: ui/pages/menu-map.slint:541
 msgid "Open {}"
 msgstr "Abrir {}"
 
-#: ui/pages/menu-map.slint:530
+#: ui/pages/menu-map.slint:546
 msgid "Context Menus page"
 msgstr "Página Menús contextuales"
 
-#: ui/pages/menu-map.slint:538 ui/pages/openwith.slint:718
+#: ui/pages/menu-map.slint:554 ui/pages/openwith.slint:718
 msgid "In the menu"
 msgstr "En el menú"
 
-#: ui/pages/menu-map.slint:543
+#: ui/pages/menu-map.slint:559
 msgid "Shown"
 msgstr "Visible"
 
-#: ui/pages/menu-map.slint:562 ui/pages/menu-map.slint:572 src/AppearanceController.cpp:90
+#: ui/pages/menu-map.slint:578 ui/pages/menu-map.slint:588 src/AppearanceController.cpp:90
 msgid "Rename"
 msgstr "Cambiar nombre"
 
-#: ui/pages/menu-map.slint:578
+#: ui/pages/menu-map.slint:594
 msgid "Use the original title"
 msgstr "Usar el título original"
 
-#: ui/pages/menu-map.slint:592
+#: ui/pages/menu-map.slint:608
 msgid "A file, or a glyph like image.mdl(\\uE8C8)"
 msgstr "Un archivo, o un glifo como image.mdl(\\uE8C8)"
 
-#: ui/pages/menu-map.slint:613
+#: ui/pages/menu-map.slint:629
 msgid "Change icon"
 msgstr "Cambiar icono"
 
-#: ui/pages/menu-map.slint:618
+#: ui/pages/menu-map.slint:634
 msgid "Remove icon"
 msgstr "Quitar icono"
 
-#: ui/pages/menu-map.slint:624
+#: ui/pages/menu-map.slint:640
 msgid "Use its own icon"
 msgstr "Usar su propio icono"
 
-#: ui/pages/menu-map.slint:630
+#: ui/pages/menu-map.slint:646
 msgid "Pick an .ico, .png or .svg file, or a program: the number after its comma picks one of its icons. Saved right away, with a snapshot first."
 msgstr "Elige un archivo .ico, .png o .svg, o un programa: el número después de la coma elige uno de sus iconos. Se guarda de inmediato, con una instantánea antes."
 
-#: ui/pages/menu-map.slint:631
+#: ui/pages/menu-map.slint:647
 msgid "Pick an .ico, .png or .svg file, or a program: the number after its comma picks one of its icons. Save to apply."
 msgstr "Elige un archivo .ico, .png o .svg, o un programa: el número después de la coma elige uno de sus iconos. Guarda para aplicar."
 
-#: ui/pages/menu-map.slint:638
+#: ui/pages/menu-map.slint:654
 msgid "Move to"
 msgstr "Mover a"
 
-#: ui/pages/menu-map.slint:650
+#: ui/pages/menu-map.slint:666
 msgid "Move"
 msgstr "Mover"
 
-#: ui/pages/menu-map.slint:656
+#: ui/pages/menu-map.slint:672
 msgid "Put it back where it is written"
 msgstr "Devolverlo a donde está escrito"
 
-#: ui/pages/menu-map.slint:656
+#: ui/pages/menu-map.slint:672
 msgid "Put it back where Windows has it"
 msgstr "Devolverlo a donde lo tiene Windows"
 
-#: ui/pages/menu-map.slint:666
+#: ui/pages/menu-map.slint:682
 msgid "Place in this menu"
 msgstr "Lugar en este menú"
 
-#: ui/pages/menu-map.slint:677
+#: ui/pages/menu-map.slint:693
 msgid "Place"
 msgstr "Colocar"
 
-#: ui/pages/menu-map.slint:697
+#: ui/pages/menu-map.slint:713
 msgid "Use the order in the file"
 msgstr "Usar el orden del archivo"
 
-#: ui/pages/menu-map.slint:702
+#: ui/pages/menu-map.slint:718
 msgid "In the outline, Alt+Up and Alt+Down move the selected item too."
 msgstr "En el esquema, Alt+Arriba y Alt+Abajo también mueven el elemento seleccionado."
 
-#: ui/pages/menu-map.slint:720
+#: ui/pages/menu-map.slint:736
 msgid "Code"
 msgstr "Código"
 
-#: ui/pages/menu-map.slint:725
+#: ui/pages/menu-map.slint:741
 msgid "Edit code"
 msgstr "Editar código"
 
-#: ui/pages/menu-map.slint:775
+#: ui/pages/menu-map.slint:791
 msgid "Edit code: {}"
 msgstr "Editar código: {}"
 
-#: ui/pages/menu-map.slint:782
+#: ui/pages/menu-map.slint:798
 msgid "{} · only this declaration changes; the rest of the file stays as it is."
 msgstr "{} · solo cambia esta declaración; el resto del archivo se queda como está."
 
-#: ui/pages/menu-map.slint:835
+#: ui/pages/menu-map.slint:851
 msgid "Check and save"
 msgstr "Comprobar y guardar"
 
-#: ui/pages/menu-map.slint:865
+#: ui/pages/menu-map.slint:881
 msgid "The menu as it opens for a file, a folder or the desktop: your Shell items with the line that adds each one, and the items Windows and other programs add."
 msgstr "El menú tal como se abre para un archivo, una carpeta o el escritorio: tus elementos de Shell con la línea que agrega cada uno y los elementos que agregan Windows y otros programas."
 
-#: ui/pages/menu-map.slint:867
+#: ui/pages/menu-map.slint:883
 msgid "Reading the menu…"
 msgstr "Leyendo el menú…"
 
-#: ui/pages/menu-map.slint:878
+#: ui/pages/menu-map.slint:894
 msgid "It's read-only here, and Program Files is never written to. Create a personal copy in %APPDATA% to hide, rename or move items."
 msgstr "Aquí es de solo lectura y nunca se escribe en Program Files. Crea una copia personal en %APPDATA% para ocultar, renombrar o mover elementos."
 
-#: ui/pages/menu-map.slint:885
+#: ui/pages/menu-map.slint:901
 msgid "Couldn't read the menu"
 msgstr "No se pudo leer el menú"
 
-#: ui/pages/menu-map.slint:890
+#: ui/pages/menu-map.slint:906
 msgid "Your config doesn't load"
 msgstr "Tu configuración no se carga"
 
-#: ui/pages/menu-map.slint:915 ui/pages/menu-map.slint:932
+#: ui/pages/menu-map.slint:931 ui/pages/menu-map.slint:948
 msgid "Outline"
 msgstr "Esquema"
 
-#: ui/pages/menu-map.slint:915 ui/pages/menu-map.slint:932
+#: ui/pages/menu-map.slint:931 ui/pages/menu-map.slint:948
 msgid "Nodes"
 msgstr "Nodos"
 
-#: ui/pages/menu-map.slint:950
+#: ui/pages/menu-map.slint:966
 msgid "Item not listed?"
 msgstr "¿Falta un elemento?"
 
-#: ui/pages/menu-map.slint:955
+#: ui/pages/menu-map.slint:971
 msgid "Expand all"
 msgstr "Expandir todo"
 
-#: ui/pages/menu-map.slint:960
+#: ui/pages/menu-map.slint:976
 msgid "Collapse all"
 msgstr "Contraer todo"
 
-#: ui/pages/menu-map.slint:1039
+#: ui/pages/menu-map.slint:1055
 msgid "Nothing to show yet."
 msgstr "Aún no hay nada que mostrar."
 
@@ -6253,11 +6253,26 @@ msgstr "Establecer como fondo de escritorio"
 msgid "Restore previous versions"
 msgstr "Restaurar versiones anteriores"
 
-#~ msgid "Couldn't download SHA256SUMS.txt: {}"
-#~ msgstr "No se pudo descargar SHA256SUMS.txt: {}"
+#~ msgid "SHA256SUMS.txt is not served from this project's releases."
+#~ msgstr "SHA256SUMS.txt no se sirve desde las versiones de este proyecto."
 
 #~ msgid "The Windows items you hid, renamed or moved on the Menu map page."
 #~ msgstr "Los elementos de Windows que ocultaste, renombraste o moviste en la página Mapa de menús."
+
+#~ msgid "Program (.exe)"
+#~ msgstr "Programa (.exe)"
+
+#~ msgid "Couldn't download SHA256SUMS.txt: {}"
+#~ msgstr "No se pudo descargar SHA256SUMS.txt: {}"
+
+#~ msgid "No preview ({}). This is the snippet's code."
+#~ msgstr "Sin vista previa ({}). Este es el código del snippet."
+
+#~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
+#~ msgstr "Este snippet no agrega elementos propios: cambia u oculta otros elementos, o funciona en otro lugar. Este es su código."
+
+#~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
+#~ msgstr "{} vino con Shell. Una vez que lo cambies aquí, las actualizaciones conservan tu copia y ofrecen compararla con la nueva."
 
 #~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
 #~ msgstr "Auto sigue el idioma de visualización de Windows, que ahora es {}. Un cambio se aplica de inmediato."
@@ -6268,32 +6283,17 @@ msgstr "Restaurar versiones anteriores"
 #~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
 #~ msgstr "Tus cambios se conservan. Compara un archivo con la nueva versión o usa la nueva versión en su lugar. Tu copia se guarda primero en Copias de seguridad."
 
-#~ msgid "Program (.exe)"
-#~ msgstr "Programa (.exe)"
-
-#~ msgid "Updates download and are verified in the background; you pick when to restart. MSI installs still need one administrator prompt."
-#~ msgstr "Las actualizaciones se descargan y verifican en segundo plano; tú eliges cuándo reiniciar. Las instalaciones MSI aún necesitan una solicitud de administrador."
-
-#~ msgid "SHA256SUMS.txt is not served from this project's releases."
-#~ msgstr "SHA256SUMS.txt no se sirve desde las versiones de este proyecto."
-
-#~ msgid "No preview ({}). This is the snippet's code."
-#~ msgstr "Sin vista previa ({}). Este es el código del snippet."
+#~ msgid "When the app starts, at most once a day."
+#~ msgstr "Al iniciar la aplicación, como máximo una vez al día."
 
 #~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
 #~ msgstr "Los elementos del snippet aparecen marcados en azul; los atenuados ya están en el menú."
 
+#~ msgid "Updates download and are verified in the background; you pick when to restart. MSI installs still need one administrator prompt."
+#~ msgstr "Las actualizaciones se descargan y verifican en segundo plano; tú eliges cuándo reiniciar. Las instalaciones MSI aún necesitan una solicitud de administrador."
+
 #~ msgid "To move one of your items, use Edit code or the Menu Builder."
 #~ msgstr "Para mover uno de tus elementos, usa Editar código o el Creador de menús."
-
-#~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
-#~ msgstr "{} vino con Shell. Una vez que lo cambies aquí, las actualizaciones conservan tu copia y ofrecen compararla con la nueva."
-
-#~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
-#~ msgstr "Este snippet no agrega elementos propios: cambia u oculta otros elementos, o funciona en otro lugar. Este es su código."
-
-#~ msgid "When the app starts, at most once a day."
-#~ msgstr "Al iniciar la aplicación, como máximo una vez al día."
 
 #~ msgid "Shown for a {} file."
 #~ msgstr "Se muestra para un archivo {}."

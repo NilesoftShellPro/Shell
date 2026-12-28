@@ -380,17 +380,33 @@ component Wrapped inherits Text {
     font-size: Tokens.caption + 1px;
 }
 
-// The item's separator, applied when picked. It follows the item shown, and goes back to
-// what the item has when a save fails.
-component SeparatorChoice inherits ComboBox {
+// The item's separator: a list and Apply, as Move and Place, since the mouse wheel over a
+// focused list changes what it shows. The list follows the item shown, and goes back to what
+// the item has when a save fails.
+component SeparatorChoice inherits HorizontalLayout {
     in property <MapDetail> d;
+    in property <bool> read-only;
     property <MapDetail> watched: root.d;
     property <bool> busy: MenuMapState.busy;
-    changed watched => { self.current-index = root.d.separator; }
-    changed busy => { if (!self.busy) { self.current-index = root.d.separator; } }
-    init => { self.current-index = root.d.separator; }
-    model: [@tr("Separator position" => "None"), @tr("Separator position" => "Before"), @tr("Separator position" => "After"), @tr("Separator position" => "Before and after")];
-    selected => { MenuMapState.set-separator(self.current-index); }
+    changed watched => { choice.current-index = root.d.separator; }
+    changed busy => { if (!self.busy) { choice.current-index = root.d.separator; } }
+    init => { choice.current-index = root.d.separator; }
+    spacing: Tokens.s2;
+    choice := ComboBox {
+        horizontal-stretch: 1;
+        model: [@tr("Separator position" => "None"), @tr("Separator position" => "Before"), @tr("Separator position" => "After"), @tr("Separator position" => "Before and after")];
+        enabled: !root.d.separator-locked && !root.read-only && !MenuMapState.busy;
+    }
+    AppButton {
+        text: @tr("Apply");
+        enabled: choice.current-index >= 0 && choice.current-index != root.d.separator && !root.d.separator-locked
+                 && !root.read-only && !MenuMapState.busy;
+        clicked => {
+            MenuMapState.set-separator(choice.current-index);
+            // What the item has now: a save that runs on updates it when it is done.
+            choice.current-index = root.d.separator;
+        }
+    }
 }
 
 // The selected item: where it comes from, what the rules do to it, and the actions.
@@ -711,7 +727,7 @@ component DetailPanel inherits Rectangle {
                 title: @tr("Separator");
                 SeparatorChoice {
                     d: root.d;
-                    enabled: !root.d.separator-locked && !root.read-only && !MenuMapState.busy;
+                    read-only: root.read-only;
                 }
                 if root.d.separator-note != "": Wrapped { text: root.d.separator-note; }
             }

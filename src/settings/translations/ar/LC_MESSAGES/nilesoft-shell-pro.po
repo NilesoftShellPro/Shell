@@ -121,7 +121,7 @@ msgstr "من {}"
 msgid "Applied"
 msgstr "تم التطبيق"
 
-#: ui/components/preset-gallery.slint:225 ui/components/preset-gallery.slint:225 ui/pages/rules.slint:208
+#: ui/components/preset-gallery.slint:225 ui/components/preset-gallery.slint:225 ui/pages/menu-map.slint:401 ui/components/preset-gallery.slint:225 ui/pages/menu-map.slint:401
 msgid "Apply"
 msgstr "تطبيق"
 
@@ -233,7 +233,7 @@ msgstr "قوائم السياق"
 msgid "Menus"
 msgstr "القوائم"
 
-#: ui/components/sidebar.slint:20 ui/pages/menu-map.slint:864 src/ConfigRules.cpp:57
+#: ui/components/sidebar.slint:20 ui/pages/menu-map.slint:880 src/ConfigRules.cpp:57
 msgid "Menu map"
 msgstr "خريطة القوائم"
 
@@ -1060,7 +1060,7 @@ msgstr "حيث {}"
 msgid "line {}"
 msgstr "السطر {}"
 
-#: ui/pages/context-menus.slint:376 ui/pages/menu-map.slint:550 ui/pages/context-menus.slint:376 ui/pages/menu-map.slint:550 ui/pages/openwith.slint:495
+#: ui/pages/context-menus.slint:376 ui/pages/menu-map.slint:566 ui/pages/context-menus.slint:376 ui/pages/menu-map.slint:566 ui/pages/openwith.slint:495
 msgid "Show {} in the menu"
 msgstr "إظهار {} في القائمة"
 
@@ -1080,7 +1080,7 @@ msgstr "البرنامج"
 msgid "A program, a shortcut, a document, a web address, or a command such as calc.exe."
 msgstr "برنامج أو اختصار أو مستند أو عنوان ويب أو أمر مثل calc.exe."
 
-#: ui/pages/context-menus.slint:467 ui/pages/menu-map.slint:600 ui/pages/context-menus.slint:467 ui/pages/menu-map.slint:600 ui/pages/openwith.slint:311
+#: ui/pages/context-menus.slint:467 ui/pages/menu-map.slint:616 ui/pages/context-menus.slint:467 ui/pages/menu-map.slint:616 ui/pages/openwith.slint:311
 msgid "Browse…"
 msgstr "استعراض…"
 
@@ -1104,11 +1104,11 @@ msgstr "تشغيل كمسؤول"
 msgid "Written by hand in the file. The page keeps it as it is; change it in the Config Editor."
 msgstr "مكتوب يدويًا في الملف. تحتفظ به هذه الصفحة كما هو؛ غيّره في محرر التكوين."
 
-#: ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/menu-map.slint:686 ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/menu-map.slint:686
+#: ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/menu-map.slint:702 ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/menu-map.slint:702
 msgid "Move up"
 msgstr "نقل لأعلى"
 
-#: ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/menu-map.slint:691 ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/menu-map.slint:691
+#: ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/menu-map.slint:707 ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/menu-map.slint:707
 msgid "Move down"
 msgstr "نقل لأسفل"
 
@@ -1174,7 +1174,7 @@ msgstr[5] "تغيّر {n} ملف"
 msgid "Save"
 msgstr "حفظ"
 
-#: ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:877 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:877 ui/pages/snippets.slint:423
+#: ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:893 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:893 ui/pages/snippets.slint:423
 msgid "This is the shared config in the install folder"
 msgstr "هذا هو التكوين المشترك في مجلد التثبيت"
 
@@ -1318,7 +1318,7 @@ msgstr "يديره Nilesoft Shell Pro. يمكنك تحريره؛ يحتفظ ال
 msgid "Problems"
 msgstr "المشكلات"
 
-#: ui/pages/editor.slint:459 ui/pages/menu-map.slint:835 src/EditorController.cpp:712
+#: ui/pages/editor.slint:459 ui/pages/menu-map.slint:851 src/EditorController.cpp:712
 msgid "Checking…"
 msgstr "جارٍ الفحص…"
 
@@ -1591,7 +1591,7 @@ msgstr "وضع & قبل حرف يجعله مفتاح الوصول."
 msgid "Shown in the menu"
 msgstr "يظهر في القائمة"
 
-#: ui/pages/menu-builder.slint:638 ui/pages/menu-map.slint:586 ui/pages/menu-builder.slint:638 ui/pages/menu-map.slint:586
+#: ui/pages/menu-builder.slint:638 ui/pages/menu-map.slint:602 ui/pages/menu-builder.slint:638 ui/pages/menu-map.slint:602
 msgid "Icon"
 msgstr "الأيقونة"
 
@@ -1743,26 +1743,26 @@ msgstr "مكبرة"
 msgid "LOOK"
 msgstr "الشكل"
 
-#: ui/pages/menu-builder.slint:797 ui/pages/menu-map.slint:711 src/MenuBuilderController.cpp:344 src/MenuMapController.cpp:1330 src/TaskbarApps.cpp:561
+#: ui/pages/menu-builder.slint:797 ui/pages/menu-map.slint:727 src/MenuBuilderController.cpp:344 src/MenuMapController.cpp:1330 src/TaskbarApps.cpp:561
 msgid "Separator"
 msgstr "فاصل"
 
-#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:392
+#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:397
 msgctxt "Separator position"
 msgid "None"
 msgstr "بلا"
 
-#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:392
+#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:397
 msgctxt "Separator position"
 msgid "Before"
 msgstr "قبل"
 
-#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:392
+#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:397
 msgctxt "Separator position"
 msgid "After"
 msgstr "بعد"
 
-#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:392
+#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:397
 msgctxt "Separator position"
 msgid "Before and after"
 msgstr "قبل وبعد"
@@ -1807,7 +1807,7 @@ msgstr "للقراءة فقط. يكتب الحفظ هذا إلى {}."
 msgid "Nothing to preview yet."
 msgstr "لا شيء لمعاينته بعد."
 
-#: ui/pages/menu-map.slint:301 ui/pages/menu-map.slint:543 src/AppearanceController.cpp:83 src/MenuMapController.cpp:1017 src/MenuMapController.cpp:1046
+#: ui/pages/menu-map.slint:301 ui/pages/menu-map.slint:559 src/AppearanceController.cpp:83 src/MenuMapController.cpp:1017 src/MenuMapController.cpp:1046
 msgid "Hidden"
 msgstr "مخفي"
 
@@ -1815,175 +1815,175 @@ msgstr "مخفي"
 msgid "Moved"
 msgstr "منقول"
 
-#: ui/pages/menu-map.slint:419
+#: ui/pages/menu-map.slint:435
 msgid "Select an item to see where it comes from and what you can do with it."
 msgstr "حدد عنصرًا لمعرفة مصدره وما يمكنك فعله به."
 
-#: ui/pages/menu-map.slint:424
+#: ui/pages/menu-map.slint:440
 msgid "Not in the list?"
 msgstr "ليس في القائمة؟"
 
-#: ui/pages/menu-map.slint:430
+#: ui/pages/menu-map.slint:446
 msgid "Its title, as the menu shows it"
 msgstr "عنوانه كما يظهر في القائمة"
 
-#: ui/pages/menu-map.slint:437 ui/pages/rules.slint:130
+#: ui/pages/menu-map.slint:453 ui/pages/rules.slint:130
 msgid "Add"
 msgstr "إضافة"
 
-#: ui/pages/menu-map.slint:476
+#: ui/pages/menu-map.slint:492
 msgid "Comes from"
 msgstr "المصدر"
 
-#: ui/pages/menu-map.slint:510
+#: ui/pages/menu-map.slint:526
 msgid "Shows when"
 msgstr "يظهر عندما"
 
-#: ui/pages/menu-map.slint:519 src/BehaviorController.cpp:24
+#: ui/pages/menu-map.slint:535 src/BehaviorController.cpp:24
 msgid "Rules"
 msgstr "القواعد"
 
-#: ui/pages/menu-map.slint:525
+#: ui/pages/menu-map.slint:541
 msgid "Open {}"
 msgstr "فتح {}"
 
-#: ui/pages/menu-map.slint:530
+#: ui/pages/menu-map.slint:546
 msgid "Context Menus page"
 msgstr "صفحة القوائم المختصرة"
 
-#: ui/pages/menu-map.slint:538 ui/pages/openwith.slint:718
+#: ui/pages/menu-map.slint:554 ui/pages/openwith.slint:718
 msgid "In the menu"
 msgstr "في القائمة"
 
-#: ui/pages/menu-map.slint:543
+#: ui/pages/menu-map.slint:559
 msgid "Shown"
 msgstr "ظاهر"
 
-#: ui/pages/menu-map.slint:562 ui/pages/menu-map.slint:572 src/AppearanceController.cpp:90
+#: ui/pages/menu-map.slint:578 ui/pages/menu-map.slint:588 src/AppearanceController.cpp:90
 msgid "Rename"
 msgstr "إعادة تسمية"
 
-#: ui/pages/menu-map.slint:578
+#: ui/pages/menu-map.slint:594
 msgid "Use the original title"
 msgstr "استخدام العنوان الأصلي"
 
-#: ui/pages/menu-map.slint:592
+#: ui/pages/menu-map.slint:608
 msgid "A file, or a glyph like image.mdl(\\uE8C8)"
 msgstr "ملف، أو رمز مثل image.mdl(\\uE8C8)"
 
-#: ui/pages/menu-map.slint:613
+#: ui/pages/menu-map.slint:629
 msgid "Change icon"
 msgstr "تغيير الأيقونة"
 
-#: ui/pages/menu-map.slint:618
+#: ui/pages/menu-map.slint:634
 msgid "Remove icon"
 msgstr "إزالة الأيقونة"
 
-#: ui/pages/menu-map.slint:624
+#: ui/pages/menu-map.slint:640
 msgid "Use its own icon"
 msgstr "استخدام أيقونته الأصلية"
 
-#: ui/pages/menu-map.slint:630
+#: ui/pages/menu-map.slint:646
 msgid "Pick an .ico, .png or .svg file, or a program: the number after its comma picks one of its icons. Saved right away, with a snapshot first."
 msgstr "اختر ملف ‎.ico‎ أو ‎.png‎ أو ‎.svg‎، أو برنامجًا: الرقم بعد الفاصلة يحدد إحدى أيقوناته. يُحفظ فورًا، مع التقاط لقطة أولاً."
 
-#: ui/pages/menu-map.slint:631
+#: ui/pages/menu-map.slint:647
 msgid "Pick an .ico, .png or .svg file, or a program: the number after its comma picks one of its icons. Save to apply."
 msgstr "اختر ملف ‎.ico‎ أو ‎.png‎ أو ‎.svg‎، أو برنامجًا: الرقم بعد الفاصلة يحدد إحدى أيقوناته. احفظ للتطبيق."
 
-#: ui/pages/menu-map.slint:638
+#: ui/pages/menu-map.slint:654
 msgid "Move to"
 msgstr "نقل إلى"
 
-#: ui/pages/menu-map.slint:650
+#: ui/pages/menu-map.slint:666
 msgid "Move"
 msgstr "نقل"
 
-#: ui/pages/menu-map.slint:656
+#: ui/pages/menu-map.slint:672
 msgid "Put it back where it is written"
 msgstr "إعادته إلى حيث هو مكتوب"
 
-#: ui/pages/menu-map.slint:656
+#: ui/pages/menu-map.slint:672
 msgid "Put it back where Windows has it"
 msgstr "إعادته إلى حيث يضعه Windows"
 
-#: ui/pages/menu-map.slint:666
+#: ui/pages/menu-map.slint:682
 msgid "Place in this menu"
 msgstr "وضع في هذه القائمة"
 
-#: ui/pages/menu-map.slint:677
+#: ui/pages/menu-map.slint:693
 msgid "Place"
 msgstr "وضع"
 
-#: ui/pages/menu-map.slint:697
+#: ui/pages/menu-map.slint:713
 msgid "Use the order in the file"
 msgstr "استخدام الترتيب الموجود في الملف"
 
-#: ui/pages/menu-map.slint:702
+#: ui/pages/menu-map.slint:718
 msgid "In the outline, Alt+Up and Alt+Down move the selected item too."
 msgstr "في المخطط التفصيلي، ينقل Alt+Up وAlt+Down العنصر المحدد أيضًا."
 
-#: ui/pages/menu-map.slint:720
+#: ui/pages/menu-map.slint:736
 msgid "Code"
 msgstr "الكود"
 
-#: ui/pages/menu-map.slint:725
+#: ui/pages/menu-map.slint:741
 msgid "Edit code"
 msgstr "تحرير الكود"
 
-#: ui/pages/menu-map.slint:775
+#: ui/pages/menu-map.slint:791
 msgid "Edit code: {}"
 msgstr "تحرير الكود: {}"
 
-#: ui/pages/menu-map.slint:782
+#: ui/pages/menu-map.slint:798
 msgid "{} · only this declaration changes; the rest of the file stays as it is."
 msgstr "‏{} · يتغير هذا التعريف فقط؛ ويبقى باقي الملف كما هو."
 
-#: ui/pages/menu-map.slint:835
+#: ui/pages/menu-map.slint:851
 msgid "Check and save"
 msgstr "فحص وحفظ"
 
-#: ui/pages/menu-map.slint:865
+#: ui/pages/menu-map.slint:881
 msgid "The menu as it opens for a file, a folder or the desktop: your Shell items with the line that adds each one, and the items Windows and other programs add."
 msgstr "القائمة كما تُفتح لملف أو مجلد أو سطح المكتب: عناصر Shell الخاصة بك مع السطر الذي يضيف كل عنصر منها، والعناصر التي يضيفها Windows والبرامج الأخرى."
 
-#: ui/pages/menu-map.slint:867
+#: ui/pages/menu-map.slint:883
 msgid "Reading the menu…"
 msgstr "جارٍ قراءة القائمة…"
 
-#: ui/pages/menu-map.slint:878
+#: ui/pages/menu-map.slint:894
 msgid "It's read-only here, and Program Files is never written to. Create a personal copy in %APPDATA% to hide, rename or move items."
 msgstr "إنه للقراءة فقط هنا، ولا تتم الكتابة إلى Program Files أبدًا. أنشئ نسخة شخصية في %APPDATA% لإخفاء العناصر أو إعادة تسميتها أو نقلها."
 
-#: ui/pages/menu-map.slint:885
+#: ui/pages/menu-map.slint:901
 msgid "Couldn't read the menu"
 msgstr "تعذرت قراءة القائمة"
 
-#: ui/pages/menu-map.slint:890
+#: ui/pages/menu-map.slint:906
 msgid "Your config doesn't load"
 msgstr "لا يتم تحميل التكوين"
 
-#: ui/pages/menu-map.slint:915 ui/pages/menu-map.slint:932
+#: ui/pages/menu-map.slint:931 ui/pages/menu-map.slint:948
 msgid "Outline"
 msgstr "مخطط"
 
-#: ui/pages/menu-map.slint:915 ui/pages/menu-map.slint:932
+#: ui/pages/menu-map.slint:931 ui/pages/menu-map.slint:948
 msgid "Nodes"
 msgstr "عُقد"
 
-#: ui/pages/menu-map.slint:950
+#: ui/pages/menu-map.slint:966
 msgid "Item not listed?"
 msgstr "العنصر غير مدرج؟"
 
-#: ui/pages/menu-map.slint:955
+#: ui/pages/menu-map.slint:971
 msgid "Expand all"
 msgstr "توسيع الكل"
 
-#: ui/pages/menu-map.slint:960
+#: ui/pages/menu-map.slint:976
 msgid "Collapse all"
 msgstr "طي الكل"
 
-#: ui/pages/menu-map.slint:1039
+#: ui/pages/menu-map.slint:1055
 msgid "Nothing to show yet."
 msgstr "لا شيء لعرضه بعد."
 
@@ -6493,6 +6493,15 @@ msgstr "استعادة الإصدارات السابقة"
 #~ msgid "The Windows items you hid, renamed or moved on the Menu map page."
 #~ msgstr "عناصر Windows التي أخفيتها أو أعدت تسميتها أو نقلتها في صفحة خريطة القوائم."
 
+#~ msgid "No preview ({}). This is the snippet's code."
+#~ msgstr "لا توجد معاينة ({}). هذه هي التعليمات البرمجية للمقتطف."
+
+#~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
+#~ msgstr "لا يضيف هذا المقتطف عناصر خاصة به: فهو يغيّر عناصر أخرى أو يخفيها، أو يعمل في مكان آخر. هذه هي تعليماته البرمجية."
+
+#~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
+#~ msgstr "‏{} مرفق مع Shell. بمجرد تغييره هنا، تحتفظ التحديثات بنسختك وتعرض مقارنتها بالنسخة الجديدة."
+
 #~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
 #~ msgstr "يتبع الخيار التلقائي لغة عرض Windows، وهي حاليًا {}. يُطبَّق التغيير فورًا."
 
@@ -6502,17 +6511,8 @@ msgstr "استعادة الإصدارات السابقة"
 #~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
 #~ msgstr "تم الاحتفاظ بتغييراتك. قارن ملفًا بالإصدار الجديد، أو استخدم الإصدار الجديد بدلاً منه. يتم حفظ نسختك في النسخ الاحتياطية أولاً."
 
-#~ msgid "No preview ({}). This is the snippet's code."
-#~ msgstr "لا توجد معاينة ({}). هذه هي التعليمات البرمجية للمقتطف."
-
 #~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
 #~ msgstr "عناصر المقتطف مميزة باللون الأزرق؛ أما العناصر الرمادية فموجودة بالفعل في القائمة."
-
-#~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
-#~ msgstr "‏{} مرفق مع Shell. بمجرد تغييره هنا، تحتفظ التحديثات بنسختك وتعرض مقارنتها بالنسخة الجديدة."
-
-#~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
-#~ msgstr "لا يضيف هذا المقتطف عناصر خاصة به: فهو يغيّر عناصر أخرى أو يخفيها، أو يعمل في مكان آخر. هذه هي تعليماته البرمجية."
 
 #~ msgid "Shown for a {} file."
 #~ msgstr "يظهر لملف {}."

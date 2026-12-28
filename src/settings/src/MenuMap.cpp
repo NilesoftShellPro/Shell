@@ -793,8 +793,8 @@ bool replacesPosLine(const std::string &props, std::string_view line, std::strin
 }
 
 // True for a line the app wrote to place this item or give it a separator: `prefix`
-// (modify(<props> pos= or sep=) and the value, and nothing else in the rule. A hand-written rule that also sets menu=, title= and so
-// on is not ours.
+// (modify(<props> pos= or sep=) and the value, and nothing else in the rule. A hand-written
+// rule that also sets menu=, title= and so on is not ours.
 static bool isOwnTail(const std::string &prefix, std::string_view line)
 {
     if (line.size() <= prefix.size() + 1 || line.substr(0, prefix.size()) != prefix || line.back() != ')')
