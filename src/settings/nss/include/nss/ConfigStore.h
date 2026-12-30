@@ -8,6 +8,10 @@
 //      failure nothing is written.
 //   2. Snapshot of the current tree into <backups>/YYYYMMDD-HHMMSS/ with a
 //      manifest.json (reason, file hashes), then retention.
+//      A file that hasn't changed since the newest snapshot is a hard link to
+//      that copy (NTFS), so nothing is written for it; every snapshot still looks
+//      like a complete folder and can be deleted on its own. So never write into
+//      a snapshot's file, and never link or move one into the config.
 //   3. A single-level <file>.bak of every file about to change.
 //   4. Atomic writes (temp file in the same folder, FlushFileBuffers,
 //      ReplaceFileW, falling back to MoveFileExW REPLACE_EXISTING |

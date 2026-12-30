@@ -235,3 +235,114 @@ TEST_CASE("backups: the stored limits, and anything wrong with them")
     for (const char *bad : { "", "0", "-3", "10000", "12x", "1.5", "99999999999999999999" })
         CHECK_FALSE(backups::parseLimit(bad, 9999));
 }
+
+namespace {
+
+// Which file on disk a path names, and how many names it has.
+struct FileId
+{
+    uint64_t index = 0;
+    DWORD links = 0;
+};
+
+FileId fileId(const fs::path &path)
+{
+    FileId id;
+    HANDLE h = CreateFileW(path.c_str(), 0, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr,
+                           OPEN_EXISTING, 0, nullptr);
+    REQUIRE(h != INVALID_HANDLE_VALUE);
+    BY_HANDLE_FILE_INFORMATION info{};
+    REQUIRE(GetFileInformationByHandle(h, &info));
+    CloseHandle(h);
+    id.index = uint64_t(info.nFileIndexHigh) << 32 | info.nFileIndexLow;
+    id.links = info.nNumberOfLinks;
+    return id;
+}
+
+std::string bytesOf(const fs::path &path)
+{
+    std::string bytes;
+    REQUIRE(nss::readFile(path, bytes));
+    return bytes;
+}
+
+const fs::path kIcon = fs::path(L"imports") / L"images" / L"padlock-closed.png";
+
+} // namespace
+
+TEST_CASE("backups: an unchanged file is linked to the last snapshot's copy, a changed one written")
+{
+    Scratch s;
+    makeConfig(s);
+    nss::ConfigStore store(s.path / L"shell.nss");
+    auto first = store.snapshot("one");
+    REQUIRE(first);
+    CHECK(fileId(first->dir / kIcon).links == 1);
+
+    s.write("shell.nss", "settings { priority=2 }\r\n");
+    auto second = store.snapshot("two");
+    REQUIRE(second);
+    CHECK(fileId(second->dir / kIcon).index == fileId(first->dir / kIcon).index);
+    CHECK(fileId(second->dir / kIcon).links == 2);
+    CHECK(fileId(second->dir / L"shell.nss").index != fileId(first->dir / L"shell.nss").index);
+    CHECK(fileId(second->dir / L"shell.nss").links == 1);
+    CHECK(bytesOf(first->dir / L"shell.nss") == "settings { priority=1 }\r\nimport 'imports/kaser.nss'\r\n");
+    CHECK(bytesOf(second->dir / L"shell.nss") == "settings { priority=2 }\r\n");
+    // Both are complete folders with a full manifest.
+    CHECK(paths(*second) == paths(*first));
+    for (const auto &f : second->files)
+        CHECK(nss::ConfigStore::sha256(bytesOf(second->dir / fs::path(nss::widen(f.path)))) == f.sha256);
+}
+
+TEST_CASE("backups: a damaged or read-only copy isn't linked")
+{
+    Scratch s;
+    makeConfig(s);
+    nss::ConfigStore store(s.path / L"shell.nss");
+    auto first = store.snapshot("one");
+    REQUIRE(first);
+    // Damaged, with the same size; the manifest still has the old hash.
+    auto damaged = kPng + "closed";
+    damaged.back() = '!';
+    std::ofstream(first->dir / kIcon, std::ios::binary | std::ios::trunc)
+        .write(damaged.data(), std::streamsize(damaged.size()));
+    const auto readOnly = first->dir / L"imports" / L"kaser.nss";
+    REQUIRE(SetFileAttributesW(readOnly.c_str(), FILE_ATTRIBUTE_READONLY));
+
+    auto second = store.snapshot("two");
+    REQUIRE(second);
+    CHECK(fileId(second->dir / kIcon).links == 1);
+    CHECK(bytesOf(second->dir / kIcon) == kPng + "closed");
+    CHECK(fileId(second->dir / L"imports" / L"kaser.nss").links == 1);
+    CHECK((GetFileAttributesW((second->dir / L"imports" / L"kaser.nss").c_str()) & FILE_ATTRIBUTE_READONLY) == 0);
+    SetFileAttributesW(readOnly.c_str(), FILE_ATTRIBUTE_NORMAL);
+}
+
+TEST_CASE("backups: deleting a snapshot leaves the ones linked to it whole, and restore copies")
+{
+    Scratch s;
+    makeConfig(s);
+    nss::ConfigStore store(s.path / L"shell.nss");
+    auto first = store.snapshot("one");
+    REQUIRE(first);
+    auto second = store.snapshot("two");
+    REQUIRE(second);
+    REQUIRE(fileId(second->dir / kIcon).links == 2);
+
+    std::string error;
+    REQUIRE(backups::deleteSnapshot(store, first->id, &error));
+    CHECK(fileId(second->dir / kIcon).links == 1);
+    CHECK(bytesOf(second->dir / kIcon) == kPng + "closed");
+    CHECK(backups::diffSnapshot(store, *second).changed == 0);
+
+    // The restored file is its own: writing into it leaves the backups as they were.
+    fs::remove(s.path / kIcon);
+    s.write("shell.nss", "changed");
+    REQUIRE(store.restore(second->id, &error));
+    for (const auto &file : { fs::path(L"shell.nss"), kIcon }) {
+        CHECK(fileId(s.path / file).links == 1);
+        CHECK(fileId(s.path / file).index != fileId(second->dir / file).index);
+    }
+    s.write(kIcon, "scribbled over");
+    CHECK(bytesOf(second->dir / kIcon) == kPng + "closed");
+}
