@@ -45,6 +45,19 @@ export global BackupsState {
     in property <string> confirm-text;
     in property <string> mono-font: "Cascadia Mono";
 
+    // The "Backup limits" dialog. Its fields change nothing until apply-limits().
+    in-out property <bool> limits-shown;
+    in-out property <string> limits-count;
+    in-out property <string> limits-days;
+    in-out property <bool> limits-no-age;
+    in property <string> limits-note;       // what Apply would remove, or what to type
+    in property <bool> limits-removes;      // Apply would delete snapshots
+    in property <bool> limits-can-apply;
+
+    callback ask-limits();
+    callback limits-edited();
+    callback apply-limits();
+    callback cancel-limits();
     callback activated();
     callback select(index: int);
     callback select-file(index: int);

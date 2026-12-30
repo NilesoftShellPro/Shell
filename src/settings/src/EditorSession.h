@@ -101,8 +101,7 @@ CheckOutcome checkTree(const fs::path &shellExe, const fs::path &root, const std
 
 // Saves through ConfigStore: validator unless `force`, snapshot
 // "Config Editor: <files>", .bak, atomic writes keeping encoding/BOM/EOL.
-nss::SaveResult save(const fs::path &shellExe, const fs::path &root, const std::vector<SaveRequest> &files, bool force,
-                     const nss::RetentionPolicy &retention = {});
+nss::SaveResult save(const fs::path &shellExe, const fs::path &root, const std::vector<SaveRequest> &files, bool force);
 
 std::string saveReason(const fs::path &root, const std::vector<SaveRequest> &files);
 

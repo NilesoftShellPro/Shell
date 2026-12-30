@@ -8,6 +8,8 @@
 
 #include "nss/ConfigStore.h"
 
+#include <optional>
+
 #include <filesystem>
 #include <string>
 #include <vector>
@@ -64,5 +66,19 @@ bool matchesTree(const nss::ConfigStore &store, const nss::SnapshotInfo &snapsho
 std::string displayTime(const nss::SnapshotInfo &snapshot);
 // "just now", "5 minutes ago", "yesterday", "3 days ago".
 std::string relativeTime(const nss::SnapshotInfo &snapshot);
+
+// The user's limits (Backups > Change limits), as the app's preferences keep them:
+// DWORDs under registry::app::key.
+inline constexpr const wchar_t *kKeepCountValue = L"BackupsKeepCount";
+inline constexpr const wchar_t *kKeepDaysValue = L"BackupsKeepDays"; // 0: no age limit
+inline constexpr uint32_t kMaxKeepCount = 9999;
+inline constexpr uint32_t kMaxKeepDays = 36500;
+
+// The policy for the stored values. A missing value or a count of 0 gives the
+// default (50 snapshots, 60 days); too big a number is cut to the maximum.
+nss::RetentionPolicy retentionFromStored(std::optional<uint32_t> count, std::optional<uint32_t> days);
+
+// What the user typed as a limit: digits only, 1 to `max`.
+std::optional<uint32_t> parseLimit(std::string_view text, uint32_t max);
 
 } // namespace backups

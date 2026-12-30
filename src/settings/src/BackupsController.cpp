@@ -1,6 +1,7 @@
 #include "BackupsController.h"
 
 #include "EditorSession.h"
+#include "Registry.h"
 #include "Tr.h"
 
 #include "nss/Text.h"
@@ -38,6 +39,7 @@ BackupsController::BackupsController(slint::ComponentHandle<AppWindow> ui) : ui_
     statusPoll_.start(slint::TimerMode::Repeated, 500ms, [this] { pollStatus(); });
     nsp::onLanguageChanged([this] {
         ui_->global<BackupsState>().set_retention_text(ss(retentionText()));
+        previewLimits();
         statusPath_.clear(); // pollStatus() pushes its text again and reloads the list and the diff summary
         pollStatus();
     });
@@ -47,8 +49,96 @@ BackupsController::~BackupsController() = default;
 
 std::string BackupsController::retentionText() const
 {
+    const auto limits = nss::ConfigStore::retention();
+    if (limits.maxAgeDays < 0)
+        return nsp::trn("Keeps the newest {n} snapshot, however old. Pinned snapshots are always kept.",
+                        "Keeps the newest {n} snapshots, however old. Pinned snapshots are always kept.",
+                        (long long)limits.maxCount);
+    if (limits.maxCount == 1 || limits.maxAgeDays == 1)
+        return nsp::trf("Snapshots to keep: {}. Days to keep them: {}. Pinned snapshots are always kept.",
+                        limits.maxCount, limits.maxAgeDays);
     return nsp::trf("Keeps the newest {} snapshots, none older than {} days. Pinned snapshots are always kept.",
-                    retention_.maxCount, retention_.maxAgeDays);
+                    limits.maxCount, limits.maxAgeDays);
+}
+
+void BackupsController::openLimits()
+{
+    const auto &st = ui_->global<BackupsState>();
+    if (!available_ || st.get_working())
+        return;
+    const auto limits = nss::ConfigStore::retention();
+    st.set_limits_count(ss(std::to_string(limits.maxCount)));
+    st.set_limits_no_age(limits.maxAgeDays < 0);
+    st.set_limits_days(ss(std::to_string(limits.maxAgeDays < 0 ? nss::RetentionPolicy{}.maxAgeDays : limits.maxAgeDays)));
+    st.set_limits_shown(true);
+    previewLimits();
+    refresh(); // the count is of the snapshots there are now
+}
+
+std::optional<nss::RetentionPolicy> BackupsController::typedLimits() const
+{
+    const auto &st = ui_->global<BackupsState>();
+    const auto count = backups::parseLimit(str(st.get_limits_count()), backups::kMaxKeepCount);
+    const auto days = st.get_limits_no_age() ? std::optional<uint32_t>(0)
+                                             : backups::parseLimit(str(st.get_limits_days()), backups::kMaxKeepDays);
+    if (!count || !days)
+        return std::nullopt;
+    return backups::retentionFromStored(count, days);
+}
+
+void BackupsController::previewLimits()
+{
+    const auto &st = ui_->global<BackupsState>();
+    if (!st.get_limits_shown())
+        return;
+    auto typed = typedLimits();
+    if (!typed) {
+        st.set_limits_note(ss(nsp::trf("Enter whole numbers: 1 to {} snapshots, 1 to {} days.", backups::kMaxKeepCount,
+                                       backups::kMaxKeepDays)));
+        st.set_limits_removes(false);
+        st.set_limits_can_apply(false);
+        return;
+    }
+    previewTime_ = std::chrono::system_clock::now();
+    typed->now = previewTime_;
+    const auto removed = nss::ConfigStore::expired(snapshots_, *typed).size();
+    st.set_limits_removes(removed > 0);
+    st.set_limits_note(ss(removed == 0
+                              ? std::string(nsp::tr("No snapshots are removed by these limits now."))
+                              : nsp::trn("Apply deletes {n} snapshot from disk now. This can't be undone.",
+                                         "Apply deletes {n} snapshots from disk now. This can't be undone.",
+                                         (long long)removed)));
+    const auto current = nss::ConfigStore::retention();
+    st.set_limits_can_apply(typed->maxCount != current.maxCount || typed->maxAgeDays != current.maxAgeDays);
+}
+
+void BackupsController::applyLimits()
+{
+    const auto &st = ui_->global<BackupsState>();
+    auto typed = typedLimits();
+    if (!typed || !st.get_limits_shown() || !st.get_limits_can_apply())
+        return;
+    st.set_limits_shown(false);
+    const bool saved =
+        registry::app::set(backups::kKeepCountValue, DWORD(typed->maxCount)) &&
+        registry::app::set(backups::kKeepDaysValue, typed->maxAgeDays < 0 ? 0 : DWORD(typed->maxAgeDays));
+    st.set_retention_text(ss(retentionText()));
+    if (!saved) {
+        toast("error", nsp::tr("Couldn't save the backup limits"));
+        return;
+    }
+    st.set_working(true);
+    typed->now = previewTime_;
+    worker_.post([this, root = root_, policy = *typed] {
+        const auto removed = nss::ConfigStore(root).applyRetention(policy);
+        slint::invoke_from_event_loop([this, removed] {
+            ui_->global<BackupsState>().set_working(false);
+            toast("ok", nsp::tr("Backup limits saved"),
+                  removed == 0 ? std::string()
+                               : nsp::trn("{n} snapshot deleted.", "{n} snapshots deleted.", (long long)removed));
+            refresh();
+        });
+    });
 }
 
 void BackupsController::toast(const std::string &kind, const std::string &title, const std::string &text)
@@ -66,6 +156,9 @@ void BackupsController::bindCallbacks()
 {
     const auto &st = ui_->global<BackupsState>();
     st.on_activated([this] {
+        const auto &st = ui_->global<BackupsState>();
+        st.set_limits_shown(false);
+        st.set_retention_text(ss(retentionText()));
         pollStatus();
         if (!root_.empty())
             refresh();
@@ -95,6 +188,10 @@ void BackupsController::bindCallbacks()
                                         backups::displayTime(s), nsp::tr(s.reason.c_str()))));
         st.set_confirm_kind("delete");
     });
+    st.on_ask_limits([this] { openLimits(); });
+    st.on_limits_edited([this] { previewLimits(); });
+    st.on_apply_limits([this] { applyLimits(); });
+    st.on_cancel_limits([this] { ui_->global<BackupsState>().set_limits_shown(false); });
     st.on_confirm([this] { confirm(); });
     st.on_cancel([this] {
         confirmIndex_ = -1;
@@ -174,6 +271,23 @@ void BackupsController::refresh(const std::string &selectId)
                 if (snapshots_[i].id == keep)
                     index = int(i);
             select(index);
+            // Screenshots: the limits dialog with these values typed, "<count>,<days>" (days 0:
+            // no age limit). Nothing is saved without Apply.
+            static bool shown = false;
+            char typed[32]{};
+            const DWORD length = GetEnvironmentVariableA("NSP_BACKUPS_LIMITS", typed, sizeof typed);
+            if (length > 0 && length < sizeof typed && !shown && available_) {
+                shown = true;
+                const std::string text = typed;
+                const auto comma = text.find(',');
+                openLimits();
+                st.set_limits_count(ss(text.substr(0, comma)));
+                const std::string days = comma == std::string::npos ? std::string() : text.substr(comma + 1);
+                st.set_limits_no_age(days == "0");
+                if (days != "0")
+                    st.set_limits_days(ss(days));
+            }
+            previewLimits();
         });
     });
 }
@@ -266,12 +380,12 @@ void BackupsController::create()
         return;
     const auto &st = ui_->global<BackupsState>();
     st.set_working(true);
-    worker_.post([this, root = root_, retention = retention_] {
+    worker_.post([this, root = root_] {
         nss::ConfigStore store(root);
         std::string error;
         auto snap = store.snapshot(nsp::mark("Manual snapshot"), &error); // stored in English, shown with nsp::tr
         if (snap)
-            store.applyRetention(retention);
+            store.applyRetention();
         slint::invoke_from_event_loop([this, snap, error] {
             ui_->global<BackupsState>().set_working(false);
             if (!snap) {

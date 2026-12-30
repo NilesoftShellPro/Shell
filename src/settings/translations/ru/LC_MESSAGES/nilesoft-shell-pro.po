@@ -83,11 +83,11 @@ msgstr "Сравнить"
 msgid "Use the new version"
 msgstr "Использовать новую версию"
 
-#: ui/components/config-update.slint:145 ui/pages/backups.slint:367
+#: ui/components/config-update.slint:145 ui/pages/backups.slint:489
 msgid "Comparing…"
 msgstr "Сравнение…"
 
-#: ui/components/config-update.slint:145 ui/pages/backups.slint:367
+#: ui/components/config-update.slint:145 ui/pages/backups.slint:489
 msgid "No differences."
 msgstr "Различий нет."
 
@@ -96,7 +96,7 @@ msgstr "Различий нет."
 msgid "OK"
 msgstr "ОК"
 
-#: ui/components/dialog.slint:12 ui/components/save-footer.slint:150 ui/components/dialog.slint:12 ui/components/save-footer.slint:150 ui/pages/context-menus.slint:583 ui/components/dialog.slint:12 ui/components/save-footer.slint:150 ui/pages/context-menus.slint:583 ui/pages/preferences.slint:283
+#: ui/components/dialog.slint:12 ui/components/save-footer.slint:150 ui/components/dialog.slint:12 ui/components/save-footer.slint:150 ui/pages/backups.slint:275 ui/components/dialog.slint:12 ui/components/save-footer.slint:150 ui/pages/backups.slint:275 ui/pages/menu-map.slint:847 ui/components/dialog.slint:12 ui/components/save-footer.slint:150 ui/pages/backups.slint:275 ui/pages/menu-map.slint:847
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -120,7 +120,7 @@ msgstr "Из {}"
 msgid "Applied"
 msgstr "Применено"
 
-#: ui/components/preset-gallery.slint:225 ui/components/preset-gallery.slint:225 ui/pages/menu-map.slint:401 ui/components/preset-gallery.slint:225 ui/pages/menu-map.slint:401
+#: ui/components/preset-gallery.slint:225 ui/components/preset-gallery.slint:225 ui/pages/backups.slint:279 ui/components/preset-gallery.slint:225 ui/pages/backups.slint:279 ui/pages/rules.slint:208
 msgid "Apply"
 msgstr "Применить"
 
@@ -250,7 +250,7 @@ msgstr "Редактор конфигураций"
 msgid "Advanced"
 msgstr "Дополнительно"
 
-#: ui/components/sidebar.slint:25 ui/pages/backups.slint:196
+#: ui/components/sidebar.slint:25 ui/pages/backups.slint:310
 msgid "Backups"
 msgstr "Резервные копии"
 
@@ -784,16 +784,16 @@ msgstr "Цвет разделителя"
 msgid "Separator margin"
 msgstr "Отступ разделителя"
 
-#: ui/pages/backups.slint:79
+#: ui/pages/backups.slint:80
 msgctxt "Snapshot"
 msgid "Current"
 msgstr "Текущий"
 
-#: ui/pages/backups.slint:86
+#: ui/pages/backups.slint:87
 msgid "Pinned"
 msgstr "Закреплён"
 
-#: ui/pages/backups.slint:98 src/ContextMenusController.cpp:381
+#: ui/pages/backups.slint:99 src/ContextMenusController.cpp:381
 msgid "{n} file"
 msgid_plural "{n} files"
 msgstr[0] "{n} файл"
@@ -802,95 +802,119 @@ msgstr[2] "{n} файлов"
 
 #. status is an id from C++ (modified | added | removed | same); this is its
 #. label.
-#: ui/pages/backups.slint:120
+#: ui/pages/backups.slint:121
 msgctxt "File status"
 msgid "modified"
 msgstr "изменён"
 
-#: ui/pages/backups.slint:121
+#: ui/pages/backups.slint:122
 msgctxt "File status"
 msgid "added"
 msgstr "добавлен"
 
-#: ui/pages/backups.slint:122
+#: ui/pages/backups.slint:123
 msgctxt "File status"
 msgid "removed"
 msgstr "удалён"
 
-#: ui/pages/backups.slint:123
+#: ui/pages/backups.slint:124
 msgctxt "File status"
 msgid "same"
 msgstr "без изменений"
 
-#: ui/pages/backups.slint:197
+#: ui/pages/backups.slint:209
+msgid "Backup limits"
+msgstr ""
+
+#: ui/pages/backups.slint:217
+msgid "Snapshots outside these limits are deleted when you apply them, and after each save. Pinned snapshots are always kept and don't count toward the number."
+msgstr ""
+
+#: ui/pages/backups.slint:227 ui/pages/backups.slint:234
+msgid "Snapshots to keep"
+msgstr ""
+
+#: ui/pages/backups.slint:244 ui/pages/backups.slint:252
+msgid "Days to keep them"
+msgstr ""
+
+#: ui/pages/backups.slint:259
+msgid "No age limit"
+msgstr ""
+
+#: ui/pages/backups.slint:311
 msgid "Every save takes a snapshot of your config first. Compare one with your files now, or go back to it."
 msgstr "Перед каждым сохранением создаётся снимок вашей конфигурации. Вы можете сравнить его с текущими файлами или вернуться к нему."
 
-#: ui/pages/backups.slint:199
+#: ui/pages/backups.slint:313
 msgid "Working…"
 msgstr "Выполняется…"
 
-#: ui/pages/backups.slint:201 ui/pages/home.slint:269
+#: ui/pages/backups.slint:315 ui/pages/home.slint:269
 msgid "Open folder"
 msgstr "Открыть папку"
 
-#: ui/pages/backups.slint:209
+#: ui/pages/backups.slint:323
 msgid "Create snapshot now"
 msgstr "Создать снимок конфигурации сейчас"
 
-#: ui/pages/backups.slint:218
+#: ui/pages/backups.slint:332
 msgid "No personal config to back up"
 msgstr "Нет личной конфигурации для резервного копирования"
 
-#: ui/pages/backups.slint:220 ui/pages/context-menus.slint:784 ui/pages/backups.slint:220 ui/pages/context-menus.slint:784 ui/pages/menu-builder.slint:432 ui/pages/backups.slint:220 ui/pages/context-menus.slint:784 ui/pages/menu-builder.slint:432 ui/pages/onboarding.slint:217 ui/pages/backups.slint:220 ui/pages/context-menus.slint:784 ui/pages/menu-builder.slint:432 ui/pages/onboarding.slint:217 ui/pages/snippets.slint:425 src/Status.cpp:189
+#: ui/pages/backups.slint:334 ui/pages/context-menus.slint:784 ui/pages/backups.slint:334 ui/pages/context-menus.slint:784 ui/pages/menu-builder.slint:432 ui/pages/backups.slint:334 ui/pages/context-menus.slint:784 ui/pages/menu-builder.slint:432 ui/pages/onboarding.slint:217 ui/pages/backups.slint:334 ui/pages/context-menus.slint:784 ui/pages/menu-builder.slint:432 ui/pages/onboarding.slint:217 ui/pages/snippets.slint:425 src/Status.cpp:189
 msgid "Create personal config"
 msgstr "Создать личную конфигурацию"
 
-#: ui/pages/backups.slint:244
+#: ui/pages/backups.slint:358
 msgid "Timeline"
 msgstr "Хронология"
 
-#: ui/pages/backups.slint:256
+#: ui/pages/backups.slint:370
 msgid "No snapshots yet.\nOne is taken before every save."
 msgstr "Снимков конфигурации пока нет.\nНовый снимок конфигурации создаётся перед каждым сохранением."
 
-#: ui/pages/backups.slint:296
+#: ui/pages/backups.slint:399
+msgid "Change limits…"
+msgstr ""
+
+#: ui/pages/backups.slint:418
 msgid "Select a snapshot to see what changed since."
 msgstr "Выберите снимок конфигурации, чтобы посмотреть, что изменилось с тех пор."
 
-#: ui/pages/backups.slint:315
+#: ui/pages/backups.slint:437
 msgid "Unpin"
 msgstr "Открепить"
 
-#: ui/pages/backups.slint:315
+#: ui/pages/backups.slint:437
 msgid "Pin"
 msgstr "Закрепить"
 
-#: ui/pages/backups.slint:320
+#: ui/pages/backups.slint:442
 msgid "Delete…"
 msgstr "Удалить…"
 
-#: ui/pages/backups.slint:325
+#: ui/pages/backups.slint:447
 msgid "Restore…"
 msgstr "Восстановить…"
 
-#: ui/pages/backups.slint:367
+#: ui/pages/backups.slint:489
 msgid "No line changes in this file."
 msgstr "В этом файле нет изменённых строк."
 
-#: ui/pages/backups.slint:391
+#: ui/pages/backups.slint:518
 msgid "Delete this snapshot?"
 msgstr "Удалить этот снимок конфигурации?"
 
-#: ui/pages/backups.slint:391
+#: ui/pages/backups.slint:518
 msgid "Restore this snapshot?"
 msgstr "Восстановить этот снимок конфигурации?"
 
-#: ui/pages/backups.slint:393 ui/pages/menu-builder.slint:523 src/AppearanceController.cpp:90
+#: ui/pages/backups.slint:520 ui/pages/menu-builder.slint:523 src/AppearanceController.cpp:90
 msgid "Delete"
 msgstr "Удалить"
 
-#: ui/pages/backups.slint:393
+#: ui/pages/backups.slint:520
 msgid "Restore"
 msgstr "Восстановить"
 
@@ -3271,213 +3295,254 @@ msgstr "Без эффекта: меню непрозрачное, поэтому
 msgid "The background colour over the effect: 0 % shows only the effect and its tint, 100 % is solid and turns the effect off."
 msgstr "Цвет фона поверх эффекта: 0 % показывает только эффект и его оттенок, 100 % делает фон сплошным и отключает эффект."
 
-#: src/BackupsController.cpp:50
+#: src/BackupsController.cpp:54
+msgid "Keeps the newest {n} snapshot, however old. Pinned snapshots are always kept."
+msgid_plural "Keeps the newest {n} snapshots, however old. Pinned snapshots are always kept."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: src/BackupsController.cpp:58
+msgid "Snapshots to keep: {}. Days to keep them: {}. Pinned snapshots are always kept."
+msgstr ""
+
+#: src/BackupsController.cpp:60
 msgid "Keeps the newest {} snapshots, none older than {} days. Pinned snapshots are always kept."
 msgstr "Хранятся до {} последних снимков конфигурации, но не старше {} дней. Закреплённые снимки конфигурации не удаляются."
 
-#: src/BackupsController.cpp:83
+#: src/BackupsController.cpp:96
+msgid "Enter whole numbers: 1 to {} snapshots, 1 to {} days."
+msgstr ""
+
+#: src/BackupsController.cpp:107
+msgid "No snapshots are removed by these limits now."
+msgstr ""
+
+#: src/BackupsController.cpp:108
+msgid "Apply deletes {n} snapshot from disk now. This can't be undone."
+msgid_plural "Apply deletes {n} snapshots from disk now. This can't be undone."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: src/BackupsController.cpp:127
+msgid "Couldn't save the backup limits"
+msgstr ""
+
+#: src/BackupsController.cpp:136
+msgid "Backup limits saved"
+msgstr ""
+
+#: src/BackupsController.cpp:138
+msgid "{n} snapshot deleted."
+msgid_plural "{n} snapshots deleted."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#: src/BackupsController.cpp:176
 msgid "Your config files are put back as they were on {0} ({n} file, \"{1}\").\n\nA snapshot of your current files is taken first, so you can undo this. Files added since then are left alone."
 msgid_plural "Your config files are put back as they were on {0} ({n} files, \"{1}\").\n\nA snapshot of your current files is taken first, so you can undo this. Files added since then are left alone."
 msgstr[0] "Файлы вашей конфигурации будут возвращены к состоянию на {0} ({n} файл, «{1}»).\n\nСначала будет создан снимок конфигурации с текущими файлами, чтобы вы могли отменить это действие. Файлы, добавленные после этого, останутся без изменений."
 msgstr[1] "Файлы вашей конфигурации будут возвращены к состоянию на {0} ({n} файла, «{1}»).\n\nСначала будет создан снимок конфигурации с текущими файлами, чтобы вы могли отменить это действие. Файлы, добавленные после этого, останутся без изменений."
 msgstr[2] "Файлы вашей конфигурации будут возвращены к состоянию на {0} ({n} файлов, «{1}»).\n\nСначала будет создан снимок конфигурации с текущими файлами, чтобы вы могли отменить это действие. Файлы, добавленные после этого, останутся без изменений."
 
-#: src/BackupsController.cpp:94
+#: src/BackupsController.cpp:187
 msgid "The snapshot from {} (\"{}\") is deleted from disk. This can't be undone."
 msgstr "Снимок конфигурации от {} («{}») будет удалён с диска. Это действие нельзя отменить."
 
-#: src/BackupsController.cpp:131
+#: src/BackupsController.cpp:228
 msgid "The active config is the shared one in the install folder, which this app never writes to. Create a personal config to get snapshots."
 msgstr "Активна общая конфигурация из папки установки, в которую это приложение никогда не записывает изменения. Создайте личную конфигурацию, чтобы использовать снимки конфигурации."
 
-#: src/BackupsController.cpp:132 src/ContextMenusController.cpp:89 src/ContextMenusController.cpp:176 src/EditorController.cpp:258 src/MenuBuilderController.cpp:223 src/OpenWithController.cpp:340 src/SnippetsController.cpp:184 src/SnippetsController.cpp:698
+#: src/BackupsController.cpp:229 src/ContextMenusController.cpp:89 src/ContextMenusController.cpp:176 src/EditorController.cpp:258 src/MenuBuilderController.cpp:223 src/OpenWithController.cpp:340 src/SnippetsController.cpp:184 src/SnippetsController.cpp:698
 msgid "The config file doesn't exist: {}"
 msgstr "Файл конфигурации не существует: {}"
 
-#: src/BackupsController.cpp:196
+#: src/BackupsController.cpp:310
 msgid "Comparing with your files now…"
 msgstr "Сравнение с вашими текущими файлами…"
 
-#: src/BackupsController.cpp:220
+#: src/BackupsController.cpp:334
 msgid "Identical to your files now ({n} file)."
 msgid_plural "Identical to your files now ({n} files)."
 msgstr[0] "Полностью совпадает с текущими файлами ({n} файл)."
 msgstr[1] "Полностью совпадает с текущими файлами ({n} файла)."
 msgstr[2] "Полностью совпадает с текущими файлами ({n} файлов)."
 
-#: src/BackupsController.cpp:223
+#: src/BackupsController.cpp:337
 msgid "Since this snapshot: {n} file changed (+{0} −{1} lines), {2} unchanged. Green lines are in your files now; red lines come back if you restore."
 msgid_plural "Since this snapshot: {n} files changed (+{0} −{1} lines), {2} unchanged. Green lines are in your files now; red lines come back if you restore."
 msgstr[0] "С момента этого снимка конфигурации: изменён {n} файл (+{0} −{1} строк), без изменений — {2}. Зелёные строки есть в ваших файлах сейчас; красные вернутся при восстановлении."
 msgstr[1] "С момента этого снимка конфигурации: изменено {n} файла (+{0} −{1} строк), без изменений — {2}. Зелёные строки есть в ваших файлах сейчас; красные вернутся при восстановлении."
 msgstr[2] "С момента этого снимка конфигурации: изменено {n} файлов (+{0} −{1} строк), без изменений — {2}. Зелёные строки есть в ваших файлах сейчас; красные вернутся при восстановлении."
 
-#: src/BackupsController.cpp:243
+#: src/BackupsController.cpp:357
 msgid "Not text, so not compared line by line. Added since this snapshot ({})."
 msgstr "Не текстовый файл, поэтому построчное сравнение недоступно. Добавлен после этого снимка конфигурации ({})."
 
-#: src/BackupsController.cpp:244
+#: src/BackupsController.cpp:358
 msgid "Not text, so not compared line by line. Removed since this snapshot ({}); restoring brings it back."
 msgstr "Не текстовый файл, поэтому построчное сравнение недоступно. Удалён после этого снимка конфигурации ({}); восстановление вернёт его."
 
-#: src/BackupsController.cpp:245
+#: src/BackupsController.cpp:359
 msgid "Not text, so not compared line by line. Changed since this snapshot: {} then, {} now. Restoring puts the old one back."
 msgstr "Не текстовый файл, поэтому построчное сравнение недоступно. Изменён с момента этого снимка конфигурации: было {}, сейчас {}. Восстановление вернёт прежнюю версию."
 
-#: src/BackupsController.cpp:272
+#: src/BackupsController.cpp:386
 msgid "Manual snapshot"
 msgstr "Снимок конфигурации (вручную)"
 
-#: src/BackupsController.cpp:278
+#: src/BackupsController.cpp:392
 msgid "Couldn't create a snapshot"
 msgstr "Не удалось создать снимок конфигурации"
 
-#: src/BackupsController.cpp:281
+#: src/BackupsController.cpp:395
 msgid "Snapshot created"
 msgstr "Снимок конфигурации создан"
 
-#: src/BackupsController.cpp:282
+#: src/BackupsController.cpp:396
 msgid "{n} file saved as {0}."
 msgid_plural "{n} files saved as {0}."
 msgstr[0] "{n} файл сохранён как {0}."
 msgstr[1] "{n} файла сохранено как {0}."
 msgstr[2] "{n} файлов сохранено как {0}."
 
-#: src/BackupsController.cpp:298
+#: src/BackupsController.cpp:412
 msgid "Couldn't pin the snapshot"
 msgstr "Не удалось закрепить снимок конфигурации"
 
-#: src/BackupsController.cpp:298
+#: src/BackupsController.cpp:412
 msgid "Couldn't unpin the snapshot"
 msgstr "Не удалось открепить снимок конфигурации"
 
-#: src/BackupsController.cpp:323
+#: src/BackupsController.cpp:437
 msgid "Restored the snapshot from {}"
 msgstr "Восстановлен снимок конфигурации от {}"
 
-#: src/BackupsController.cpp:324
+#: src/BackupsController.cpp:438
 msgid "Your previous files were snapshotted first."
 msgstr "Для ваших предыдущих файлов предварительно создан снимок конфигурации."
 
-#: src/BackupsController.cpp:326
+#: src/BackupsController.cpp:440
 msgid "Couldn't restore the snapshot"
 msgstr "Не удалось восстановить снимок конфигурации"
 
-#: src/BackupsController.cpp:337
+#: src/BackupsController.cpp:451
 msgid "Snapshot deleted"
 msgstr "Снимок конфигурации удалён"
 
-#: src/BackupsController.cpp:339
+#: src/BackupsController.cpp:453
 msgid "Couldn't delete the snapshot"
 msgstr "Не удалось удалить снимок конфигурации"
 
-#: src/BackupsModel.cpp:57
+#: src/BackupsModel.cpp:58
 msgid "{n} byte"
 msgid_plural "{n} bytes"
 msgstr[0] "{n} байт"
 msgstr[1] "{n} байта"
 msgstr[2] "{n} байт"
 
-#: src/BackupsModel.cpp:60 src/UpdateController.cpp:149
+#: src/BackupsModel.cpp:61 src/UpdateController.cpp:149
 msgid "{} KB"
 msgstr "{} КБ"
 
-#: src/BackupsModel.cpp:63 src/UpdateController.cpp:146
+#: src/BackupsModel.cpp:64 src/UpdateController.cpp:146
 msgid "{} MB"
 msgstr "{} МБ"
 
-#: src/BackupsModel.cpp:84
+#: src/BackupsModel.cpp:85
 msgid "cannot read {} from the snapshot"
 msgstr "не удалось прочитать {} из снимка конфигурации"
 
-#: src/BackupsModel.cpp:138
+#: src/BackupsModel.cpp:139
 msgid "snapshot '{}' not found"
 msgstr "снимок конфигурации «{}» не найден"
 
-#: src/BackupsModel.cpp:143
+#: src/BackupsModel.cpp:144
 msgid "pinned snapshots can't be deleted; unpin it first"
 msgstr "закреплённые снимки конфигурации нельзя удалить; сначала открепите его"
 
-#: src/BackupsModel.cpp:150
+#: src/BackupsModel.cpp:151
 msgid "cannot delete {}: {}"
 msgstr "не удалось удалить {}: {}"
 
-#: src/BackupsModel.cpp:173
+#: src/BackupsModel.cpp:174
 msgid "Jan"
 msgstr "янв"
 
-#: src/BackupsModel.cpp:173
+#: src/BackupsModel.cpp:174
 msgid "Feb"
 msgstr "фев"
 
-#: src/BackupsModel.cpp:173
+#: src/BackupsModel.cpp:174
 msgid "Mar"
 msgstr "мар"
 
-#: src/BackupsModel.cpp:173
+#: src/BackupsModel.cpp:174
 msgid "Apr"
 msgstr "апр"
 
-#: src/BackupsModel.cpp:174 src/UpdateController.cpp:153
+#: src/BackupsModel.cpp:175 src/UpdateController.cpp:153
 msgid "May"
 msgstr "мая"
 
-#: src/BackupsModel.cpp:174
+#: src/BackupsModel.cpp:175
 msgid "Jun"
 msgstr "июн"
 
-#: src/BackupsModel.cpp:174
+#: src/BackupsModel.cpp:175
 msgid "Jul"
 msgstr "июл"
 
-#: src/BackupsModel.cpp:174
+#: src/BackupsModel.cpp:175
 msgid "Aug"
 msgstr "авг"
 
-#: src/BackupsModel.cpp:175
+#: src/BackupsModel.cpp:176
 msgid "Sep"
 msgstr "сен"
 
-#: src/BackupsModel.cpp:175
+#: src/BackupsModel.cpp:176
 msgid "Oct"
 msgstr "окт"
 
-#: src/BackupsModel.cpp:175
+#: src/BackupsModel.cpp:176
 msgid "Nov"
 msgstr "ноя"
 
-#: src/BackupsModel.cpp:175
+#: src/BackupsModel.cpp:176
 msgid "Dec"
 msgstr "дек"
 
-#: src/BackupsModel.cpp:181
+#: src/BackupsModel.cpp:182
 msgctxt "date and time: short month, day, year, time"
 msgid "{0} {1}, {2}, {3}"
 msgstr "{1} {0} {2}, {3}"
 
-#: src/BackupsModel.cpp:194
+#: src/BackupsModel.cpp:195
 msgid "just now"
 msgstr "только что"
 
-#: src/BackupsModel.cpp:196
+#: src/BackupsModel.cpp:197
 msgid "{n} minute ago"
 msgid_plural "{n} minutes ago"
 msgstr[0] "{n} минуту назад"
 msgstr[1] "{n} минуты назад"
 msgstr[2] "{n} минут назад"
 
-#: src/BackupsModel.cpp:198
+#: src/BackupsModel.cpp:199
 msgid "{n} hour ago"
 msgid_plural "{n} hours ago"
 msgstr[0] "{n} час назад"
 msgstr[1] "{n} часа назад"
 msgstr[2] "{n} часов назад"
 
-#: src/BackupsModel.cpp:200
+#: src/BackupsModel.cpp:201
 msgid "yesterday"
 msgstr "вчера"
 
-#: src/BackupsModel.cpp:201
+#: src/BackupsModel.cpp:202
 msgid "{n} day ago"
 msgid_plural "{n} days ago"
 msgstr[0] "{n} день назад"
@@ -4471,7 +4536,7 @@ msgstr "Команда shell.exe -config:check не вернула резуль�
 msgid "The configuration does not load."
 msgstr "Конфигурация не загружается."
 
-#: src/EditorSession.cpp:314
+#: src/EditorSession.cpp:312
 msgid "refusing to write under Program Files: {}"
 msgstr "отказ от записи в Program Files: {}"
 

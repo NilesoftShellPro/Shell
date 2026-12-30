@@ -216,3 +216,22 @@ TEST_CASE("backups: a snapshot keeps to .nss files and imports\, not the rest of
     REQUIRE(info);
     CHECK(paths(*info) == want);
 }
+
+TEST_CASE("backups: the stored limits, and anything wrong with them")
+{
+    auto is = [](std::optional<uint32_t> count, std::optional<uint32_t> days, size_t wantCount, int wantDays) {
+        const auto p = backups::retentionFromStored(count, days);
+        CHECK(p.maxCount == wantCount);
+        CHECK(p.maxAgeDays == wantDays);
+    };
+    is(std::nullopt, std::nullopt, 50, 60); // never set
+    is(5, 7, 5, 7);
+    is(1, 0, 1, -1);                        // 0 days: no age limit
+    is(0, std::nullopt, 50, 60);            // never "keep nothing"
+    is(0xFFFFFFFFu, 0xFFFFFFFFu, backups::kMaxKeepCount, int(backups::kMaxKeepDays));
+
+    CHECK(backups::parseLimit("25", 9999) == 25u);
+    CHECK(backups::parseLimit(" 1 ", 9999) == 1u);
+    for (const char *bad : { "", "0", "-3", "10000", "12x", "1.5", "99999999999999999999" })
+        CHECK_FALSE(backups::parseLimit(bad, 9999));
+}

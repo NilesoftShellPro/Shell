@@ -10,6 +10,7 @@
 #include "BackupsModel.h"
 #include "Worker.h"
 
+#include <chrono>
 #include <cstdint>
 #include <filesystem>
 #include <optional>
@@ -34,6 +35,12 @@ private:
     void confirm();
     void toast(const std::string &kind, const std::string &title, const std::string &text = {});
     std::string retentionText() const;
+    // Backups > Change limits: nothing is saved or deleted until Apply.
+    void openLimits();
+    void previewLimits();
+    void applyLimits();
+    // The limits the dialog shows, or nothing while a field isn't a valid number.
+    std::optional<nss::RetentionPolicy> typedLimits() const;
 
     slint::ComponentHandle<AppWindow> ui_;
     std::filesystem::path root_;
@@ -45,7 +52,8 @@ private:
     int confirmIndex_ = -1;
     uint64_t gen_ = 0;
     uint64_t diffGen_ = 0;
-    nss::RetentionPolicy retention_;
+    // The moment the dialog's count was worked out; Apply removes as of then.
+    std::chrono::system_clock::time_point previewTime_{};
 
     WindowPoll statusPoll_;
     slint::Timer toastTimer_;

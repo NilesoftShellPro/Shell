@@ -83,11 +83,11 @@ msgstr "比較"
 msgid "Use the new version"
 msgstr "使用新版本"
 
-#: ui/components/config-update.slint:145 ui/pages/backups.slint:367
+#: ui/components/config-update.slint:145 ui/pages/backups.slint:489
 msgid "Comparing…"
 msgstr "正在比較…"
 
-#: ui/components/config-update.slint:145 ui/pages/backups.slint:367
+#: ui/components/config-update.slint:145 ui/pages/backups.slint:489
 msgid "No differences."
 msgstr "沒有差異。"
 
@@ -96,7 +96,7 @@ msgstr "沒有差異。"
 msgid "OK"
 msgstr "確定"
 
-#: ui/components/dialog.slint:12 ui/components/save-footer.slint:150 ui/components/dialog.slint:12 ui/components/save-footer.slint:150 ui/pages/context-menus.slint:583 ui/components/dialog.slint:12 ui/components/save-footer.slint:150 ui/pages/context-menus.slint:583 ui/pages/preferences.slint:283
+#: ui/components/dialog.slint:12 ui/components/save-footer.slint:150 ui/components/dialog.slint:12 ui/components/save-footer.slint:150 ui/pages/backups.slint:275 ui/components/dialog.slint:12 ui/components/save-footer.slint:150 ui/pages/backups.slint:275 ui/pages/menu-map.slint:847 ui/components/dialog.slint:12 ui/components/save-footer.slint:150 ui/pages/backups.slint:275 ui/pages/menu-map.slint:847
 msgid "Cancel"
 msgstr "取消"
 
@@ -120,7 +120,7 @@ msgstr "來自 {}"
 msgid "Applied"
 msgstr "已套用"
 
-#: ui/components/preset-gallery.slint:225 ui/components/preset-gallery.slint:225 ui/pages/menu-map.slint:401 ui/components/preset-gallery.slint:225 ui/pages/menu-map.slint:401
+#: ui/components/preset-gallery.slint:225 ui/components/preset-gallery.slint:225 ui/pages/backups.slint:279 ui/components/preset-gallery.slint:225 ui/pages/backups.slint:279 ui/pages/rules.slint:208
 msgid "Apply"
 msgstr "套用"
 
@@ -246,7 +246,7 @@ msgstr "設定檔編輯器"
 msgid "Advanced"
 msgstr "進階"
 
-#: ui/components/sidebar.slint:25 ui/pages/backups.slint:196
+#: ui/components/sidebar.slint:25 ui/pages/backups.slint:310
 msgid "Backups"
 msgstr "備份"
 
@@ -780,111 +780,135 @@ msgstr "分隔線色彩"
 msgid "Separator margin"
 msgstr "分隔線邊界"
 
-#: ui/pages/backups.slint:79
+#: ui/pages/backups.slint:80
 msgctxt "Snapshot"
 msgid "Current"
 msgstr "目前"
 
-#: ui/pages/backups.slint:86
+#: ui/pages/backups.slint:87
 msgid "Pinned"
 msgstr "已釘選"
 
-#: ui/pages/backups.slint:98 src/ContextMenusController.cpp:381
+#: ui/pages/backups.slint:99 src/ContextMenusController.cpp:381
 msgid "{n} file"
 msgid_plural "{n} files"
 msgstr[0] "{n} 個檔案"
 
 #. status is an id from C++ (modified | added | removed | same); this is its
 #. label.
-#: ui/pages/backups.slint:120
+#: ui/pages/backups.slint:121
 msgctxt "File status"
 msgid "modified"
 msgstr "已修改"
 
-#: ui/pages/backups.slint:121
+#: ui/pages/backups.slint:122
 msgctxt "File status"
 msgid "added"
 msgstr "已新增"
 
-#: ui/pages/backups.slint:122
+#: ui/pages/backups.slint:123
 msgctxt "File status"
 msgid "removed"
 msgstr "已移除"
 
-#: ui/pages/backups.slint:123
+#: ui/pages/backups.slint:124
 msgctxt "File status"
 msgid "same"
 msgstr "相同"
 
-#: ui/pages/backups.slint:197
+#: ui/pages/backups.slint:209
+msgid "Backup limits"
+msgstr ""
+
+#: ui/pages/backups.slint:217
+msgid "Snapshots outside these limits are deleted when you apply them, and after each save. Pinned snapshots are always kept and don't count toward the number."
+msgstr ""
+
+#: ui/pages/backups.slint:227 ui/pages/backups.slint:234
+msgid "Snapshots to keep"
+msgstr ""
+
+#: ui/pages/backups.slint:244 ui/pages/backups.slint:252
+msgid "Days to keep them"
+msgstr ""
+
+#: ui/pages/backups.slint:259
+msgid "No age limit"
+msgstr ""
+
+#: ui/pages/backups.slint:311
 msgid "Every save takes a snapshot of your config first. Compare one with your files now, or go back to it."
 msgstr "每次儲存前都會先為你的設定檔建立快照。你可以將快照與目前的檔案比較，或還原到該快照。"
 
-#: ui/pages/backups.slint:199
+#: ui/pages/backups.slint:313
 msgid "Working…"
 msgstr "處理中…"
 
-#: ui/pages/backups.slint:201 ui/pages/home.slint:269
+#: ui/pages/backups.slint:315 ui/pages/home.slint:269
 msgid "Open folder"
 msgstr "開啟資料夾"
 
-#: ui/pages/backups.slint:209
+#: ui/pages/backups.slint:323
 msgid "Create snapshot now"
 msgstr "立即建立快照"
 
-#: ui/pages/backups.slint:218
+#: ui/pages/backups.slint:332
 msgid "No personal config to back up"
 msgstr "沒有可備份的個人設定檔"
 
-#: ui/pages/backups.slint:220 ui/pages/context-menus.slint:784 ui/pages/backups.slint:220 ui/pages/context-menus.slint:784 ui/pages/menu-builder.slint:432 ui/pages/backups.slint:220 ui/pages/context-menus.slint:784 ui/pages/menu-builder.slint:432 ui/pages/onboarding.slint:217 ui/pages/backups.slint:220 ui/pages/context-menus.slint:784 ui/pages/menu-builder.slint:432 ui/pages/onboarding.slint:217 ui/pages/snippets.slint:425 src/Status.cpp:189
+#: ui/pages/backups.slint:334 ui/pages/context-menus.slint:784 ui/pages/backups.slint:334 ui/pages/context-menus.slint:784 ui/pages/menu-builder.slint:432 ui/pages/backups.slint:334 ui/pages/context-menus.slint:784 ui/pages/menu-builder.slint:432 ui/pages/onboarding.slint:217 ui/pages/backups.slint:334 ui/pages/context-menus.slint:784 ui/pages/menu-builder.slint:432 ui/pages/onboarding.slint:217 ui/pages/snippets.slint:425 src/Status.cpp:189
 msgid "Create personal config"
 msgstr "建立個人設定檔"
 
-#: ui/pages/backups.slint:244
+#: ui/pages/backups.slint:358
 msgid "Timeline"
 msgstr "時間軸"
 
-#: ui/pages/backups.slint:256
+#: ui/pages/backups.slint:370
 msgid "No snapshots yet.\nOne is taken before every save."
 msgstr "尚無快照。\n每次儲存前都會自動建立一個。"
 
-#: ui/pages/backups.slint:296
+#: ui/pages/backups.slint:399
+msgid "Change limits…"
+msgstr ""
+
+#: ui/pages/backups.slint:418
 msgid "Select a snapshot to see what changed since."
 msgstr "選取一個快照，查看之後的變更。"
 
-#: ui/pages/backups.slint:315
+#: ui/pages/backups.slint:437
 msgid "Unpin"
 msgstr "取消釘選"
 
-#: ui/pages/backups.slint:315
+#: ui/pages/backups.slint:437
 msgid "Pin"
 msgstr "釘選"
 
-#: ui/pages/backups.slint:320
+#: ui/pages/backups.slint:442
 msgid "Delete…"
 msgstr "刪除…"
 
-#: ui/pages/backups.slint:325
+#: ui/pages/backups.slint:447
 msgid "Restore…"
 msgstr "還原…"
 
-#: ui/pages/backups.slint:367
+#: ui/pages/backups.slint:489
 msgid "No line changes in this file."
 msgstr "此檔案沒有任何行變更。"
 
-#: ui/pages/backups.slint:391
+#: ui/pages/backups.slint:518
 msgid "Delete this snapshot?"
 msgstr "要刪除此快照嗎？"
 
-#: ui/pages/backups.slint:391
+#: ui/pages/backups.slint:518
 msgid "Restore this snapshot?"
 msgstr "要還原此快照嗎？"
 
-#: ui/pages/backups.slint:393 ui/pages/menu-builder.slint:523 src/AppearanceController.cpp:90
+#: ui/pages/backups.slint:520 ui/pages/menu-builder.slint:523 src/AppearanceController.cpp:90
 msgid "Delete"
 msgstr "刪除"
 
-#: ui/pages/backups.slint:393
+#: ui/pages/backups.slint:520
 msgid "Restore"
 msgstr "還原"
 
@@ -3253,199 +3277,234 @@ msgstr "無效果：選單為不透明，因此不透明度不適用。"
 msgid "The background colour over the effect: 0 % shows only the effect and its tint, 100 % is solid and turns the effect off."
 msgstr "覆蓋在效果上的背景色彩：0 % 只顯示效果及其色調，100 % 為不透明並關閉效果。"
 
-#: src/BackupsController.cpp:50
+#: src/BackupsController.cpp:54
+msgid "Keeps the newest {n} snapshot, however old. Pinned snapshots are always kept."
+msgid_plural "Keeps the newest {n} snapshots, however old. Pinned snapshots are always kept."
+msgstr[0] ""
+
+#: src/BackupsController.cpp:58
+msgid "Snapshots to keep: {}. Days to keep them: {}. Pinned snapshots are always kept."
+msgstr ""
+
+#: src/BackupsController.cpp:60
 msgid "Keeps the newest {} snapshots, none older than {} days. Pinned snapshots are always kept."
 msgstr "保留最新的 {} 個快照，且均不超過 {} 天。已釘選的快照一律保留。"
 
-#: src/BackupsController.cpp:83
+#: src/BackupsController.cpp:96
+msgid "Enter whole numbers: 1 to {} snapshots, 1 to {} days."
+msgstr ""
+
+#: src/BackupsController.cpp:107
+msgid "No snapshots are removed by these limits now."
+msgstr ""
+
+#: src/BackupsController.cpp:108
+msgid "Apply deletes {n} snapshot from disk now. This can't be undone."
+msgid_plural "Apply deletes {n} snapshots from disk now. This can't be undone."
+msgstr[0] ""
+
+#: src/BackupsController.cpp:127
+msgid "Couldn't save the backup limits"
+msgstr ""
+
+#: src/BackupsController.cpp:136
+msgid "Backup limits saved"
+msgstr ""
+
+#: src/BackupsController.cpp:138
+msgid "{n} snapshot deleted."
+msgid_plural "{n} snapshots deleted."
+msgstr[0] ""
+
+#: src/BackupsController.cpp:176
 msgid "Your config files are put back as they were on {0} ({n} file, \"{1}\").\n\nA snapshot of your current files is taken first, so you can undo this. Files added since then are left alone."
 msgid_plural "Your config files are put back as they were on {0} ({n} files, \"{1}\").\n\nA snapshot of your current files is taken first, so you can undo this. Files added since then are left alone."
 msgstr[0] "你的設定檔將還原為 {0} 時的狀態（{n} 個檔案，「{1}」）。\n\n還原前會先為目前的檔案建立快照，因此你可以復原此操作。之後新增的檔案不受影響。"
 
-#: src/BackupsController.cpp:94
+#: src/BackupsController.cpp:187
 msgid "The snapshot from {} (\"{}\") is deleted from disk. This can't be undone."
 msgstr "將從磁碟刪除 {} 的快照（「{}」）。此動作無法復原。"
 
-#: src/BackupsController.cpp:131
+#: src/BackupsController.cpp:228
 msgid "The active config is the shared one in the install folder, which this app never writes to. Create a personal config to get snapshots."
 msgstr "目前使用的是安裝資料夾中的共用設定檔，本應用程式從不寫入它。請建立個人設定檔以取得快照。"
 
-#: src/BackupsController.cpp:132 src/ContextMenusController.cpp:89 src/ContextMenusController.cpp:176 src/EditorController.cpp:258 src/MenuBuilderController.cpp:223 src/OpenWithController.cpp:340 src/SnippetsController.cpp:184 src/SnippetsController.cpp:698
+#: src/BackupsController.cpp:229 src/ContextMenusController.cpp:89 src/ContextMenusController.cpp:176 src/EditorController.cpp:258 src/MenuBuilderController.cpp:223 src/OpenWithController.cpp:340 src/SnippetsController.cpp:184 src/SnippetsController.cpp:698
 msgid "The config file doesn't exist: {}"
 msgstr "設定檔不存在：{}"
 
-#: src/BackupsController.cpp:196
+#: src/BackupsController.cpp:310
 msgid "Comparing with your files now…"
 msgstr "正在與你目前的檔案進行比較…"
 
-#: src/BackupsController.cpp:220
+#: src/BackupsController.cpp:334
 msgid "Identical to your files now ({n} file)."
 msgid_plural "Identical to your files now ({n} files)."
 msgstr[0] "與你目前的檔案相同（{n} 個檔案）。"
 
-#: src/BackupsController.cpp:223
+#: src/BackupsController.cpp:337
 msgid "Since this snapshot: {n} file changed (+{0} −{1} lines), {2} unchanged. Green lines are in your files now; red lines come back if you restore."
 msgid_plural "Since this snapshot: {n} files changed (+{0} −{1} lines), {2} unchanged. Green lines are in your files now; red lines come back if you restore."
 msgstr[0] "自此快照以來：{n} 個檔案有變更（+{0} −{1} 行），{2} 個未變更。綠色行為目前檔案中的內容；紅色行會在還原後恢復。"
 
-#: src/BackupsController.cpp:243
+#: src/BackupsController.cpp:357
 msgid "Not text, so not compared line by line. Added since this snapshot ({})."
 msgstr "不是文字，因此不逐行比較。自此快照以來新增（{}）。"
 
-#: src/BackupsController.cpp:244
+#: src/BackupsController.cpp:358
 msgid "Not text, so not compared line by line. Removed since this snapshot ({}); restoring brings it back."
 msgstr "不是文字，因此不逐行比較。自此快照以來已刪除（{}）；還原後會恢復。"
 
-#: src/BackupsController.cpp:245
+#: src/BackupsController.cpp:359
 msgid "Not text, so not compared line by line. Changed since this snapshot: {} then, {} now. Restoring puts the old one back."
 msgstr "不是文字，因此不逐行比較。自此快照以來已變更：當時為 {}，現在為 {}。還原後會換回舊的。"
 
-#: src/BackupsController.cpp:272
+#: src/BackupsController.cpp:386
 msgid "Manual snapshot"
 msgstr "手動快照"
 
-#: src/BackupsController.cpp:278
+#: src/BackupsController.cpp:392
 msgid "Couldn't create a snapshot"
 msgstr "無法建立快照"
 
-#: src/BackupsController.cpp:281
+#: src/BackupsController.cpp:395
 msgid "Snapshot created"
 msgstr "已建立快照"
 
-#: src/BackupsController.cpp:282
+#: src/BackupsController.cpp:396
 msgid "{n} file saved as {0}."
 msgid_plural "{n} files saved as {0}."
 msgstr[0] "已將 {n} 個檔案儲存為 {0}。"
 
-#: src/BackupsController.cpp:298
+#: src/BackupsController.cpp:412
 msgid "Couldn't pin the snapshot"
 msgstr "無法釘選快照"
 
-#: src/BackupsController.cpp:298
+#: src/BackupsController.cpp:412
 msgid "Couldn't unpin the snapshot"
 msgstr "無法取消釘選快照"
 
-#: src/BackupsController.cpp:323
+#: src/BackupsController.cpp:437
 msgid "Restored the snapshot from {}"
 msgstr "已還原 {} 的快照"
 
-#: src/BackupsController.cpp:324
+#: src/BackupsController.cpp:438
 msgid "Your previous files were snapshotted first."
 msgstr "還原前已為原有檔案建立快照。"
 
-#: src/BackupsController.cpp:326
+#: src/BackupsController.cpp:440
 msgid "Couldn't restore the snapshot"
 msgstr "無法還原快照"
 
-#: src/BackupsController.cpp:337
+#: src/BackupsController.cpp:451
 msgid "Snapshot deleted"
 msgstr "已刪除快照"
 
-#: src/BackupsController.cpp:339
+#: src/BackupsController.cpp:453
 msgid "Couldn't delete the snapshot"
 msgstr "無法刪除快照"
 
-#: src/BackupsModel.cpp:57
+#: src/BackupsModel.cpp:58
 msgid "{n} byte"
 msgid_plural "{n} bytes"
 msgstr[0] "{n} 位元組"
 
-#: src/BackupsModel.cpp:60 src/UpdateController.cpp:149
+#: src/BackupsModel.cpp:61 src/UpdateController.cpp:149
 msgid "{} KB"
 msgstr "{} KB"
 
-#: src/BackupsModel.cpp:63 src/UpdateController.cpp:146
+#: src/BackupsModel.cpp:64 src/UpdateController.cpp:146
 msgid "{} MB"
 msgstr "{} MB"
 
-#: src/BackupsModel.cpp:84
+#: src/BackupsModel.cpp:85
 msgid "cannot read {} from the snapshot"
 msgstr "無法從快照讀取 {}"
 
-#: src/BackupsModel.cpp:138
+#: src/BackupsModel.cpp:139
 msgid "snapshot '{}' not found"
 msgstr "找不到快照「{}」"
 
-#: src/BackupsModel.cpp:143
+#: src/BackupsModel.cpp:144
 msgid "pinned snapshots can't be deleted; unpin it first"
 msgstr "無法刪除已釘選的快照；請先取消釘選"
 
-#: src/BackupsModel.cpp:150
+#: src/BackupsModel.cpp:151
 msgid "cannot delete {}: {}"
 msgstr "無法刪除 {}：{}"
 
-#: src/BackupsModel.cpp:173
+#: src/BackupsModel.cpp:174
 msgid "Jan"
 msgstr "1月"
 
-#: src/BackupsModel.cpp:173
+#: src/BackupsModel.cpp:174
 msgid "Feb"
 msgstr "2月"
 
-#: src/BackupsModel.cpp:173
+#: src/BackupsModel.cpp:174
 msgid "Mar"
 msgstr "3月"
 
-#: src/BackupsModel.cpp:173
+#: src/BackupsModel.cpp:174
 msgid "Apr"
 msgstr "4月"
 
-#: src/BackupsModel.cpp:174 src/UpdateController.cpp:153
+#: src/BackupsModel.cpp:175 src/UpdateController.cpp:153
 msgid "May"
 msgstr "5月"
 
-#: src/BackupsModel.cpp:174
+#: src/BackupsModel.cpp:175
 msgid "Jun"
 msgstr "6月"
 
-#: src/BackupsModel.cpp:174
+#: src/BackupsModel.cpp:175
 msgid "Jul"
 msgstr "7月"
 
-#: src/BackupsModel.cpp:174
+#: src/BackupsModel.cpp:175
 msgid "Aug"
 msgstr "8月"
 
-#: src/BackupsModel.cpp:175
+#: src/BackupsModel.cpp:176
 msgid "Sep"
 msgstr "9月"
 
-#: src/BackupsModel.cpp:175
+#: src/BackupsModel.cpp:176
 msgid "Oct"
 msgstr "10月"
 
-#: src/BackupsModel.cpp:175
+#: src/BackupsModel.cpp:176
 msgid "Nov"
 msgstr "11月"
 
-#: src/BackupsModel.cpp:175
+#: src/BackupsModel.cpp:176
 msgid "Dec"
 msgstr "12月"
 
-#: src/BackupsModel.cpp:181
+#: src/BackupsModel.cpp:182
 msgctxt "date and time: short month, day, year, time"
 msgid "{0} {1}, {2}, {3}"
 msgstr "{2}年{0}{1}日 {3}"
 
-#: src/BackupsModel.cpp:194
+#: src/BackupsModel.cpp:195
 msgid "just now"
 msgstr "剛剛"
 
-#: src/BackupsModel.cpp:196
+#: src/BackupsModel.cpp:197
 msgid "{n} minute ago"
 msgid_plural "{n} minutes ago"
 msgstr[0] "{n} 分鐘前"
 
-#: src/BackupsModel.cpp:198
+#: src/BackupsModel.cpp:199
 msgid "{n} hour ago"
 msgid_plural "{n} hours ago"
 msgstr[0] "{n} 小時前"
 
-#: src/BackupsModel.cpp:200
+#: src/BackupsModel.cpp:201
 msgid "yesterday"
 msgstr "昨天"
 
-#: src/BackupsModel.cpp:201
+#: src/BackupsModel.cpp:202
 msgid "{n} day ago"
 msgid_plural "{n} days ago"
 msgstr[0] "{n} 天前"
@@ -4367,7 +4426,7 @@ msgstr "shell.exe -config:check 未傳回結果"
 msgid "The configuration does not load."
 msgstr "無法載入設定檔。"
 
-#: src/EditorSession.cpp:314
+#: src/EditorSession.cpp:312
 msgid "refusing to write under Program Files: {}"
 msgstr "拒絕寫入 Program Files 下的位置：{}"
 
@@ -6194,182 +6253,182 @@ msgstr "設定為桌面背景"
 msgid "Restore previous versions"
 msgstr "還原舊版"
 
-#~ msgid "Imported from {}."
-#~ msgstr "從 {} 匯入。"
-
-#~ msgid "SHA256SUMS.txt is not served from this project's releases."
-#~ msgstr "SHA256SUMS.txt 並非來自此專案的發行版本。"
+#~ msgid "Downloading the snippet…"
+#~ msgstr "正在下載擴充功能…"
 
 #~ msgid "Couldn't turn on {}"
 #~ msgstr "無法開啟「{}」"
 
-#~ msgid "Add a tip"
-#~ msgstr "新增提示"
-
 #~ msgid "multiple selection"
 #~ msgstr "多重選取"
-
-#~ msgid "The Windows items you hid, renamed or moved on the Menu map page."
-#~ msgstr "你在「選單地圖」頁面隱藏、重新命名或移動的 Windows 選單項目。"
-
-#~ msgid "on the start"
-#~ msgstr "在「開始」功能表中"
-
-#~ msgid "No preview: the snippet couldn't be downloaded. {}"
-#~ msgstr "無法預覽：未能下載此擴充功能。{}"
-
-#~ msgid "Program (.exe)"
-#~ msgstr "程式 (.exe)"
-
-#~ msgid "The file has a syntax problem at line {}: {}"
-#~ msgstr "檔案第 {} 行有語法問題：{}"
-
-#~ msgid "Each module is an import line in shell.nss. Turning one off comments the line out."
-#~ msgstr "每個模組對應 shell.nss 中的一行 import。關閉模組會將該行變成註解。"
-
-#~ msgid "{} statement(s) in the file aren't menus or items and will be dropped on save. First: {}"
-#~ msgstr "檔案中有 {} 個陳述式不是選單或選單項目，儲存時將會捨棄。第一個：{}"
-
-#~ msgid "Rename to {}"
-#~ msgstr "重新命名為 {}"
-
-#~ msgid "The file doesn't start with the generated header."
-#~ msgstr "檔案開頭不是自動產生的標頭。"
-
-#~ msgid "The downloaded file isn't the version this app checked, so it wasn't used."
-#~ msgstr "下載的檔案不是本應用程式檢查過的版本，因此未使用。"
-
-#~ msgid "Couldn't download the snippet. Check your internet connection and try again."
-#~ msgstr "無法下載擴充功能。請檢查網路連線，然後再試一次。"
-
-#~ msgid "Move to the bottom"
-#~ msgstr "移至底端"
-
-#~ msgid "Change command"
-#~ msgstr "變更命令"
-
-#~ msgid "Couldn't download SHA256SUMS.txt: {}"
-#~ msgstr "無法下載 SHA256SUMS.txt：{}"
-
-#~ msgid "Move to {}, at the top"
-#~ msgstr "移至 {} 頂端"
-
-#~ msgid "Downloading the snippet…"
-#~ msgstr "正在下載擴充功能…"
-
-#~ msgid "Disable"
-#~ msgstr "停用"
-
-#~ msgid "Move to the top"
-#~ msgstr "移至頂端"
-
-#~ msgid "on the edit"
-#~ msgstr "在編輯方塊中"
-
-#~ msgid "Turn the bundled menus on or off, and the rules that hide, move or rename Windows' own items."
-#~ msgstr "開啟或關閉內建選單，以及隱藏、移動或重新命名 Windows 內建選單項目的規則。"
-
-#~ msgid "Move to {}, at the bottom"
-#~ msgstr "移至 {} 底端"
-
-#~ msgid "Change visibility"
-#~ msgstr "變更可見度"
-
-#~ msgid "Move to position {}"
-#~ msgstr "移至第 {} 個位置"
-
-#~ msgid "No preview ({}). This is the snippet's code."
-#~ msgstr "無法預覽（{}）。以下是此擴充功能的程式碼。"
-
-#~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
-#~ msgstr "此擴充功能不會新增自己的選單項目：它會變更或隱藏其他項目，或在其他地方運作。以下是它的程式碼。"
-
-#~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
-#~ msgstr "{} 隨 Shell 一起提供。在這裡變更後，更新會保留你的副本，並提供與新版本比較的選項。"
-
-#~ msgid "No visible change"
-#~ msgstr "沒有可見的變更"
-
-#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
-#~ msgstr "「自動」會依照 Windows 顯示語言（目前為 {}）。變更後會立即套用。"
-
-#~ msgid "Show a shortcut"
-#~ msgstr "顯示快速鍵"
-
-#~ msgid "Change state"
-#~ msgstr "變更狀態"
-
-#~ msgid "{} line(s) of the file weren't written by this page and will be replaced on save. First: {}"
-#~ msgstr "檔案中有 {} 行不是由此頁面寫入的，儲存時將會取代。第一行：{}"
-
-#~ msgid "(set when the menu opens)"
-#~ msgstr "（開啟選單時決定）"
-
-#~ msgid "Downloading the code…"
-#~ msgstr "正在下載程式碼…"
-
-#~ msgid "no selection"
-#~ msgstr "未選取"
-
-#~ msgid "The snippets by RubicBG come from his collection on GitHub. One is downloaded only when you turn it on, and only if it matches the version this app was checked with."
-#~ msgstr "標示「作者：RubicBG」的擴充功能來自他在 GitHub 上的合集。只有在你開啟開關時才會下載，而且只有與本應用程式檢查過的版本完全一致時才會使用。"
-
-#~ msgid "RubicBG's snippet collection"
-#~ msgstr "RubicBG 的擴充功能合集"
-
-#~ msgid "Add separators"
-#~ msgstr "新增分隔線"
-
-#~ msgid "Move to {}, at the middle"
-#~ msgstr "移至 {} 中間"
-
-#~ msgid "Add a separator before"
-#~ msgstr "在前方新增分隔線"
-
-#~ msgid "Move to {}, position {}"
-#~ msgstr "移至 {} 的第 {} 個位置"
-
-#~ msgid "Managed by the app"
-#~ msgstr "由本應用程式管理"
-
-#~ msgid "{} can't be downloaded from this address."
-#~ msgstr "無法從此位址下載 {}。"
-
-#~ msgid "Move to {}"
-#~ msgstr "移至 {}"
-
-#~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
-#~ msgstr "你的修改已保留。你可以將檔案與新版本比較，或改用新版本。改用前會先把你的副本儲存到「備份」中。"
-
-#~ msgid "Couldn't download the snippet: {}"
-#~ msgstr "無法下載擴充功能：{}"
-
-#~ msgid "When the app starts, at most once a day."
-#~ msgstr "在應用程式啟動時檢查，每天最多一次。"
-
-#~ msgid "Add a separator after"
-#~ msgstr "在後方新增分隔線"
-
-#~ msgid "Items matching an expression"
-#~ msgstr "符合運算式的項目"
-
-#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
-#~ msgstr "擴充功能新增的選單項目以藍色標示；灰色的項目是選單中原本就有的。"
 
 #~ msgid "Updates download and are verified in the background; you pick when to restart. MSI installs still need one administrator prompt."
 #~ msgstr "更新會在背景下載並驗證；由你決定何時重新啟動。MSI 安裝仍需確認一次系統管理員提示。"
 
+#~ msgid "No visible change"
+#~ msgstr "沒有可見的變更"
+
+#~ msgid "When the app starts, at most once a day."
+#~ msgstr "在應用程式啟動時檢查，每天最多一次。"
+
+#~ msgid "Disable"
+#~ msgstr "停用"
+
+#~ msgid "The downloaded file isn't the version this app checked, so it wasn't used."
+#~ msgstr "下載的檔案不是本應用程式檢查過的版本，因此未使用。"
+
+#~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
+#~ msgstr "{} 隨 Shell 一起提供。在這裡變更後，更新會保留你的副本，並提供與新版本比較的選項。"
+
+#~ msgid "Couldn't download SHA256SUMS.txt: {}"
+#~ msgstr "無法下載 SHA256SUMS.txt：{}"
+
+#~ msgid "Add a separator before"
+#~ msgstr "在前方新增分隔線"
+
+#~ msgid "The file has a syntax problem at line {}: {}"
+#~ msgstr "檔案第 {} 行有語法問題：{}"
+
+#~ msgid "Items matching an expression"
+#~ msgstr "符合運算式的項目"
+
+#~ msgid "Rename to {}"
+#~ msgstr "重新命名為 {}"
+
+#~ msgid "Managed by the app"
+#~ msgstr "由本應用程式管理"
+
 #~ msgid "To move one of your items, use Edit code or the Menu Builder."
 #~ msgstr "要移動你自己的選單項目，請使用「編輯程式碼」或「自訂選單」。"
+
+#~ msgid "Add a separator {}"
+#~ msgstr "新增分隔線（{}）"
+
+#~ msgid "Show a shortcut"
+#~ msgstr "顯示快速鍵"
+
+#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
+#~ msgstr "擴充功能新增的選單項目以藍色標示；灰色的項目是選單中原本就有的。"
+
+#~ msgid "Move to the top"
+#~ msgstr "移至頂端"
+
+#~ msgid "(set when the menu opens)"
+#~ msgstr "（開啟選單時決定）"
+
+#~ msgid "Couldn't download the snippet. Check your internet connection and try again."
+#~ msgstr "無法下載擴充功能。請檢查網路連線，然後再試一次。"
+
+#~ msgid "Add separators"
+#~ msgstr "新增分隔線"
+
+#~ msgid "Downloading the code…"
+#~ msgstr "正在下載程式碼…"
+
+#~ msgid "Imported from {}."
+#~ msgstr "從 {} 匯入。"
 
 #~ msgid "{} isn't downloaded yet."
 #~ msgstr "{} 尚未下載。"
 
-#~ msgid "Shown for a {} file."
-#~ msgstr "顯示的是 {} 檔案的選單。"
+#~ msgid "Turn the bundled menus on or off, and the rules that hide, move or rename Windows' own items."
+#~ msgstr "開啟或關閉內建選單，以及隱藏、移動或重新命名 Windows 內建選單項目的規則。"
+
+#~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
+#~ msgstr "此擴充功能不會新增自己的選單項目：它會變更或隱藏其他項目，或在其他地方運作。以下是它的程式碼。"
+
+#~ msgid "on the start"
+#~ msgstr "在「開始」功能表中"
+
+#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
+#~ msgstr "「自動」會依照 Windows 顯示語言（目前為 {}）。變更後會立即套用。"
 
 #~ msgid "Move to the middle"
 #~ msgstr "移至中間"
 
-#~ msgid "Add a separator {}"
-#~ msgstr "新增分隔線（{}）"
+#~ msgid "Add a separator after"
+#~ msgstr "在後方新增分隔線"
+
+#~ msgid "{} statement(s) in the file aren't menus or items and will be dropped on save. First: {}"
+#~ msgstr "檔案中有 {} 個陳述式不是選單或選單項目，儲存時將會捨棄。第一個：{}"
+
+#~ msgid "The snippets by RubicBG come from his collection on GitHub. One is downloaded only when you turn it on, and only if it matches the version this app was checked with."
+#~ msgstr "標示「作者：RubicBG」的擴充功能來自他在 GitHub 上的合集。只有在你開啟開關時才會下載，而且只有與本應用程式檢查過的版本完全一致時才會使用。"
+
+#~ msgid "Add a tip"
+#~ msgstr "新增提示"
+
+#~ msgid "Move to {}"
+#~ msgstr "移至 {}"
+
+#~ msgid "Move to {}, at the bottom"
+#~ msgstr "移至 {} 底端"
+
+#~ msgid "Move to {}, at the top"
+#~ msgstr "移至 {} 頂端"
+
+#~ msgid "RubicBG's snippet collection"
+#~ msgstr "RubicBG 的擴充功能合集"
+
+#~ msgid "{} line(s) of the file weren't written by this page and will be replaced on save. First: {}"
+#~ msgstr "檔案中有 {} 行不是由此頁面寫入的，儲存時將會取代。第一行：{}"
+
+#~ msgid "No preview ({}). This is the snippet's code."
+#~ msgstr "無法預覽（{}）。以下是此擴充功能的程式碼。"
+
+#~ msgid "Change visibility"
+#~ msgstr "變更可見度"
+
+#~ msgid "on the edit"
+#~ msgstr "在編輯方塊中"
+
+#~ msgid "Change command"
+#~ msgstr "變更命令"
+
+#~ msgid "Change state"
+#~ msgstr "變更狀態"
+
+#~ msgid "Move to the bottom"
+#~ msgstr "移至底端"
+
+#~ msgid "Move to position {}"
+#~ msgstr "移至第 {} 個位置"
+
+#~ msgid "Program (.exe)"
+#~ msgstr "程式 (.exe)"
+
+#~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
+#~ msgstr "你的修改已保留。你可以將檔案與新版本比較，或改用新版本。改用前會先把你的副本儲存到「備份」中。"
+
+#~ msgid "The file doesn't start with the generated header."
+#~ msgstr "檔案開頭不是自動產生的標頭。"
+
+#~ msgid "No preview: the snippet couldn't be downloaded. {}"
+#~ msgstr "無法預覽：未能下載此擴充功能。{}"
+
+#~ msgid "SHA256SUMS.txt is not served from this project's releases."
+#~ msgstr "SHA256SUMS.txt 並非來自此專案的發行版本。"
+
+#~ msgid "Shown for a {} file."
+#~ msgstr "顯示的是 {} 檔案的選單。"
+
+#~ msgid "Move to {}, position {}"
+#~ msgstr "移至 {} 的第 {} 個位置"
+
+#~ msgid "The Windows items you hid, renamed or moved on the Menu map page."
+#~ msgstr "你在「選單地圖」頁面隱藏、重新命名或移動的 Windows 選單項目。"
+
+#~ msgid "no selection"
+#~ msgstr "未選取"
+
+#~ msgid "Couldn't download the snippet: {}"
+#~ msgstr "無法下載擴充功能：{}"
+
+#~ msgid "Move to {}, at the middle"
+#~ msgstr "移至 {} 中間"
+
+#~ msgid "{} can't be downloaded from this address."
+#~ msgstr "無法從此位址下載 {}。"
+
+#~ msgid "Each module is an import line in shell.nss. Turning one off comments the line out."
+#~ msgstr "每個模組對應 shell.nss 中的一行 import。關閉模組會將該行變成註解。"
