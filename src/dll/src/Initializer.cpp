@@ -354,6 +354,9 @@ namespace Nilesoft
 			auto load_resource_module = [](const wchar_t *dll) -> HMODULE
 			{
 				constexpr DWORD flags = LOAD_LIBRARY_AS_DATAFILE | LOAD_LIBRARY_AS_IMAGE_RESOURCE;
+				// a full path, "C:\...", is loaded as it is
+				if(::wcschr(dll, L':'))
+					return DLL::LoadSafe(dll, flags);
 				if(::wcspbrk(dll, L"\\/"))
 					return DLL::LoadSafeWindows(dll, flags);
 				if(auto hModule = DLL::LoadSafe(dll, flags))
@@ -896,6 +899,22 @@ namespace Nilesoft
 					{IDENT_ID_EDIT, 8516},
 				});
 				ldalt(L"ntshrui.dll", { {IDENT_ID_SHARE, 5168} });
+			}
+
+			// Commands whose menu title comes from another program's strings, which
+			// outside English need not read like shell32's (issue #39): Media
+			// Player's Play ("Lecture", where shell32 has "Lire") and Photo
+			// Viewer's Rotate (Chinese).
+			ldalt(L"unregmp2.exe", { {IDENT_ID_PLAY, MenuMatch::Resource::MediaPlayerPlay} });
+			ldalt(L"windows.storage.dll", { {IDENT_ID_PLAY, MenuMatch::Resource::DefaultPlay} });
+			if(PWSTR programs{}; SUCCEEDED(::SHGetKnownFolderPath(FOLDERID_ProgramFiles, 0, nullptr, &programs)))
+			{
+				const std::wstring viewer = std::wstring(programs) + L"\\Windows Photo Viewer\\PhotoViewer.dll";
+				ldalt(viewer.c_str(), {
+					{IDENT_ID_ROTATE_RIGHT, MenuMatch::Resource::PhotoViewerRotateRight},
+					{IDENT_ID_ROTATE_LEFT, MenuMatch::Resource::PhotoViewerRotateLeft},
+				});
+				::CoTaskMemFree(programs);
 			}
 
 			//window 7

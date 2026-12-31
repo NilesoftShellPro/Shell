@@ -749,6 +749,17 @@ namespace Nilesoft
 					*uis[i] = is[i] ? &it->second : nullptr;
 			}
 
+			// The commands of a menu and their ui: the Cancel of a drag-and-drop
+			// menu gets Cancel's id, whatever its title read as.
+			static void resolve_drop_cancel(const std::vector<MenuMatch::Command> &commands, const std::vector<MUID **> &uis)
+			{
+				auto it = MAP_MUID.find(IDENT_ID_CANCEL);
+				const auto i = MenuMatch::drop_cancel(commands,
+					{ IDENT_ID_COPY_HERE, IDENT_ID_MOVE_HERE, IDENT_ID_CREATE_SHORTCUTS_HERE });
+				if(it != MAP_MUID.end() && i < uis.size())
+					*uis[i] = &it->second;
+			}
+
 			static uint32_t get_hash(uint32_t id)
 			{
 				for(auto &it : MAP_MUID)

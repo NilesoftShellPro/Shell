@@ -4,6 +4,9 @@
 // stands isn't enough (issue #39). Standard library only, so settings_tests
 // can include it.
 
+#include <cstddef>
+#include <cstdint>
+#include <initializer_list>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -11,6 +14,17 @@
 
 namespace Nilesoft::Shell::MenuMatch
 {
+	// Strings Windows titles a command with that need not read like shell32's
+	// outside English. Play and Lecture are both "Play" in French, and Chinese
+	// words Photo Viewer's rotate commands in its own way.
+	namespace Resource
+	{
+		constexpr uint32_t PhotoViewerRotateRight = 3050;	// PhotoViewer.dll
+		constexpr uint32_t PhotoViewerRotateLeft = 3051;
+		constexpr uint32_t MediaPlayerPlay = 9991;			// unregmp2.exe, Media Player's play verb
+		constexpr uint32_t DefaultPlay = 8498;				// windows.storage.dll, a play verb with no text
+	}
+
 	// Shell's own string, as text. Its c_str() is null when it is empty (an
 	// owner-drawn item's title, an item with no shortcut), which a
 	// std::wstring_view must not be built from. Never pass c_str() to the
@@ -108,6 +122,35 @@ namespace Nilesoft::Shell::MenuMatch
 	wchar_t undo_redo_key(const String &keys)
 	{
 		return undo_redo_key(view(keys));
+	}
+
+	// One command of a menu: its command id, the id its title gave it, and the
+	// title.
+	struct Command
+	{
+		uint32_t wid{};
+		uint32_t uid{};
+		std::wstring_view title;
+	};
+
+	// Cancel in the menu of a right-button drag-and-drop. Its title doesn't say
+	// enough: Russian and French Windows use one word for Cancel and Undo. That
+	// menu is the one with a "... here" command (drop_ids), and Cancel is its
+	// command 0, which dismissing the menu returns. Returns its index, or
+	// commands.size() when this isn't such a menu.
+	inline size_t drop_cancel(const std::vector<Command> &commands, std::initializer_list<uint32_t> drop_ids)
+	{
+		bool drop = false;
+		size_t cancel = commands.size();
+		for(size_t i = 0; i < commands.size(); i++)
+		{
+			for(auto id : drop_ids)
+				drop |= commands[i].uid == id;
+
+			if(commands[i].wid == 0 && !commands[i].title.empty())
+				cancel = i;
+		}
+		return drop ? cancel : commands.size();
 	}
 
 	// Items of one menu whose titles all read as the same Windows command, though

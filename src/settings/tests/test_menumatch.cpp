@@ -120,3 +120,55 @@ TEST_CASE("menu match: empty titles and shortcuts, as the core's strings hold th
     CHECK(Match::undo_redo_key(keys) == L'Z');
     CHECK(Match::strip_accelerator(title) == L"编辑");
 }
+
+TEST_CASE("menu match: Cancel of the drag-and-drop menu, whatever it reads as")
+{
+    constexpr uint32_t copy = 1001, move = 1002, link = 1003, undo = 2001, other = 3001;
+    auto cancel = [](const std::vector<Match::Command> &commands) {
+        return Match::drop_cancel(commands, { copy, move, link });
+    };
+
+    // Russian and French: Cancel read as Undo. Chinese: it matched nothing.
+    CHECK(cancel({ { 2, move, L"Переместить" }, { 1, copy, L"Копировать" }, { 0, undo, L"Отменить" } }) == 2);
+    CHECK(cancel({ { 1, copy, L"Copier ici" }, { 0, undo, L"Annuler" } }) == 1);
+    CHECK(cancel({ { 3, link, L"在当前位置创建快捷方式(&S)" }, { 0, other, L"取消" } }) == 1);
+    // An extension's commands in the same menu don't matter.
+    CHECK(cancel({ { 2, move, L"Move here" }, { 87, other, L"Extract here" }, { 0, other, L"Cancel" } }) == 2);
+
+    // Undo on the desktop or a folder's background: no "... here" command.
+    CHECK(cancel({ { 28699, undo, L"Отменить" }, { 28931, other, L"Обновить" } }) == 2);
+    CHECK(cancel({ { 0, undo, L"Annuler" } }) == 1);
+    // In a drop menu only command 0 is Cancel, and only if it has a title.
+    CHECK(cancel({ { 1, copy, L"Copy here" }, { 40, undo, L"Undo" } }) == 2);
+    CHECK(cancel({ { 1, copy, L"Copy here" }, { 0, other, L"" } }) == 2);
+    CHECK(cancel({}) == 0);
+}
+
+TEST_CASE("menu match: the other strings Play and Rotate are titled with")
+{
+    // The resource ids, read in this Windows' language: English only.
+    if (PRIMARYLANGID(::GetUserDefaultUILanguage()) != LANG_ENGLISH)
+        return;
+
+    auto text = [](const wchar_t *path, uint32_t id) {
+        wchar_t file[MAX_PATH]{}, value[128]{};
+        ::ExpandEnvironmentStringsW(path, file, MAX_PATH);
+        if (auto module = ::LoadLibraryExW(file, nullptr, LOAD_LIBRARY_AS_DATAFILE | LOAD_LIBRARY_AS_IMAGE_RESOURCE)) {
+            ::LoadStringW(module, id, value, ARRAYSIZE(value));
+            ::FreeLibrary(module);
+        }
+        return std::wstring(value);
+    };
+    // Not every edition of Windows has these programs.
+    auto check = [&](const wchar_t *path, uint32_t id, const wchar_t *english) {
+        if (const auto value = text(path, id); !value.empty())
+            CHECK(value == english);
+    };
+
+    namespace Id = Match::Resource;
+    const auto viewer = L"%ProgramFiles%\\Windows Photo Viewer\\PhotoViewer.dll";
+    check(viewer, Id::PhotoViewerRotateRight, L"Rotate righ&t");
+    check(viewer, Id::PhotoViewerRotateLeft, L"Rotate &left");
+    check(L"%SystemRoot%\\System32\\unregmp2.exe", Id::MediaPlayerPlay, L"&Play");
+    check(L"%SystemRoot%\\System32\\windows.storage.dll", Id::DefaultPlay, L"P&lay");
+}

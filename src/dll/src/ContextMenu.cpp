@@ -5012,6 +5012,21 @@ namespace Nilesoft
 				}
 			}
 			Initializer::resolve_delete(delete_titles, delete_uis);
+
+			if(is_root)
+			{
+				std::vector<MenuMatch::Command> commands;
+				std::vector<MUID **> command_uis;
+				for(auto item : menu->items)
+				{
+					if(item->type == 0)
+					{
+						commands.push_back({ item->wid, item->uid(), MenuMatch::view(item->title) });
+						command_uis.push_back(&item->ui);
+					}
+				}
+				Initializer::resolve_drop_cancel(commands, command_uis);
+			}
 		}
 
 		/*
