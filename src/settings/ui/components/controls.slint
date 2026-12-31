@@ -268,6 +268,92 @@ export component Segmented inherits Rectangle {
     }
 }
 
+// Segmented with each option as wide as its label, for labels that are very uneven in
+// some languages. Options share spare room, and give up padding before any text.
+export component FitSegmented inherits Rectangle {
+    in property <[string]> options;
+    in-out property <int> selected;
+    in property <bool> enabled: true;
+    in property <length> min-option-width: 88px;
+    callback changed(index: int);
+
+    height: 32px;
+    min-width: row.min-width;
+    preferred-width: row.preferred-width;
+    border-radius: Tokens.radius-sm;
+    background: Tokens.dark ? Tokens.sidebar : Tokens.layer-3;
+    border-width: 1px;
+    border-color: fs.has-focus ? Tokens.focus-ring : Tokens.stroke;
+    opacity: root.enabled ? 1 : 0.5;
+    accessible-role: tab-list;
+
+    fs := FocusScope {
+        enabled: root.enabled;
+        key-pressed(event) => {
+            if (event.text == Key.LeftArrow && root.selected > 0) {
+                root.selected -= 1;
+                root.changed(root.selected);
+                return accept;
+            }
+            if (event.text == Key.RightArrow && root.selected < root.options.length - 1) {
+                root.selected += 1;
+                root.changed(root.selected);
+                return accept;
+            }
+            return reject;
+        }
+    }
+
+    row := HorizontalLayout {
+        padding: 3px;
+        for option[i] in root.options: Rectangle {
+            // Measured bold, so selecting an option doesn't move the others.
+            measure := Text {
+                visible: false;
+                text: option;
+                font-size: 13px;
+                font-weight: 600;
+            }
+            min-width: measure.preferred-width + 16px;
+            preferred-width: max(root.min-option-width, measure.preferred-width + 16px);
+            horizontal-stretch: 1;
+            border-radius: Tokens.radius-xs;
+            clip: true;
+            background: i == root.selected ? Tokens.accent-fill : ta.has-hover && root.enabled ? Tokens.hover : transparent;
+            animate background { duration: Tokens.fast; }
+            accessible-role: tab;
+            accessible-label: option;
+            accessible-item-selected: i == root.selected;
+            accessible-action-default => {
+                if (root.enabled) {
+                    root.selected = i;
+                    root.changed(i);
+                }
+            }
+            Text {
+                x: 0;
+                width: parent.width;
+                text: option;
+                font-size: 13px;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+                font-weight: i == root.selected ? 600 : 400;
+                color: i == root.selected ? Tokens.on-accent : Tokens.text-2;
+                animate color { duration: Tokens.fast; }
+            }
+            ta := TouchArea {
+                enabled: root.enabled;
+                mouse-cursor: pointer;
+                clicked => {
+                    fs.focus();
+                    root.selected = i;
+                    root.changed(i);
+                }
+            }
+        }
+    }
+}
+
 // A link-styled text button.
 export component Link inherits Rectangle {
     in property <string> text;

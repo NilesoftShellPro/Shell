@@ -7,7 +7,7 @@ import { MenuMapState, MapRow, MapPanel, MapDetail } from "../menumap-types.slin
 import { Banner } from "../components/banner.slint";
 import { PageHeader } from "../components/page-header.slint";
 import { Toggle } from "../components/toggle.slint";
-import { AppButton, Link, Segmented } from "../components/controls.slint";
+import { AppButton, FitSegmented, Link } from "../components/controls.slint";
 import { CodeEditor } from "../components/code.slint";
 import { ScrollColumn } from "../components/scroll-column.slint";
 
@@ -860,14 +860,28 @@ component EditCodeDialog inherits Rectangle {
 
 export component MenuMapPage inherits Rectangle {
     property <float> appear: 0;
+    property <length> inner-width: root.width - 2 * (Tokens.s8 + Tokens.s1);
+    // Wide enough for the longest sample, in the box and in its list.
+    property <length> sample-width: max(168px, sample-measure.preferred-width + 52px);
     // Too narrow for the contexts, the sample and the view on one row.
-    property <bool> narrow: root.width - 2 * (Tokens.s8 + Tokens.s1) < 800px;
+    property <bool> narrow: root.inner-width < max(800px, contexts.min-width + root.sample-width + view-measure.min-width + 2 * Tokens.s3);
     init => {
         root.appear = 1;
         MenuMapState.activated();
     }
     animate appear { duration: 180ms; easing: ease-out; }
     opacity: root.appear;
+
+    // Never shown: their sizes follow the labels of the current language.
+    sample-measure := VerticalLayout {
+        visible: false;
+        for sample in MenuMapState.samples: Text { text: sample; }
+    }
+    view-measure := FitSegmented {
+        visible: false;
+        enabled: false;
+        options: [@tr("Outline"), @tr("Nodes")];
+    }
 
     VerticalLayout {
         padding-left: Tokens.s8 + Tokens.s1;
@@ -911,7 +925,7 @@ export component MenuMapPage inherits Rectangle {
         // window the sample and the view go on a second row.
         HorizontalLayout {
             spacing: Tokens.s3;
-            Segmented {
+            contexts := FitSegmented {
                 horizontal-stretch: root.narrow ? 1 : 0;
                 options: MenuMapState.contexts;
                 selected: MenuMapState.context;
@@ -920,14 +934,14 @@ export component MenuMapPage inherits Rectangle {
                 changed(i) => { MenuMapState.set-context(i); }
             }
             if !root.narrow && MenuMapState.context == 0: ComboBox {
-                width: 168px;
+                width: root.sample-width;
                 model: MenuMapState.samples;
                 current-index: MenuMapState.sample;
                 enabled: !MenuMapState.loading;
                 selected => { MenuMapState.set-sample(self.current-index); }
             }
             if !root.narrow: Rectangle { horizontal-stretch: 1; }
-            if !root.narrow: Segmented {
+            if !root.narrow: FitSegmented {
                 options: [@tr("Outline"), @tr("Nodes")];
                 selected: MenuMapState.view;
                 min-option-width: 76px;
@@ -937,14 +951,14 @@ export component MenuMapPage inherits Rectangle {
         if root.narrow: HorizontalLayout {
             spacing: Tokens.s3;
             if MenuMapState.context == 0: ComboBox {
-                width: 168px;
+                width: root.sample-width;
                 model: MenuMapState.samples;
                 current-index: MenuMapState.sample;
                 enabled: !MenuMapState.loading;
                 selected => { MenuMapState.set-sample(self.current-index); }
             }
             Rectangle { horizontal-stretch: 1; }
-            Segmented {
+            FitSegmented {
                 options: [@tr("Outline"), @tr("Nodes")];
                 selected: MenuMapState.view;
                 min-option-width: 76px;
@@ -960,7 +974,7 @@ export component MenuMapPage inherits Rectangle {
                 font-size: Tokens.caption + 1px;
                 color: Tokens.text-2;
                 vertical-alignment: center;
-                overflow: elide;
+                wrap: word-wrap;
             }
             if MenuMapState.can-add-unlisted && !MenuMapState.shared-config: Link {
                 text: @tr("Item not listed?");
