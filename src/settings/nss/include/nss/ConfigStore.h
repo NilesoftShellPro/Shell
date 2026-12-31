@@ -8,6 +8,10 @@
 //      failure nothing is written.
 //   2. Snapshot of the current tree into <backups>/YYYYMMDD-HHMMSS/ with a
 //      manifest.json (reason, file hashes), then retention.
+//      A file that hasn't changed since the newest snapshot is a hard link to
+//      that copy (NTFS), so nothing is written for it; every snapshot still looks
+//      like a complete folder and can be deleted on its own. So never write into
+//      a snapshot's file, and never link or move one into the config.
 //   3. A single-level <file>.bak of every file about to change.
 //   4. Atomic writes (temp file in the same folder, FlushFileBuffers,
 //      ReplaceFileW, falling back to MoveFileExW REPLACE_EXISTING |
@@ -90,12 +94,17 @@ namespace nss
 		std::vector<SnapshotFile> files;
 	};
 
+	// The limits on backups. Pinned snapshots are outside them.
 	struct RetentionPolicy
 	{
 		size_t maxCount = 50;   // newest unpinned snapshots kept
-		int maxAgeDays = 60;    // unpinned snapshots older than this go
+		int maxAgeDays = 60;    // unpinned snapshots older than this go; < 0: no age limit
 		std::optional<std::chrono::system_clock::time_point> now;  // for tests
 	};
+
+	// Where the user's limits come from (the app reads its preferences). Asked every
+	// time they are needed, on whichever thread is saving.
+	using RetentionSource = RetentionPolicy (*)();
 
 	class ConfigStore
 	{
@@ -125,9 +134,16 @@ namespace nss
 		// snapshot), byte for byte (images too). Files added since are left alone
 		// unless removeExtra; then only those of the kind it kept (allFiles) go.
 		bool restore(const std::string &id, std::string *error = nullptr, bool removeExtra = false);
+		// Every store uses these limits, in save() and applyRetention(), so no caller
+		// can prune with other ones. Without a source (nullptr): RetentionPolicy{}.
+		static void setRetentionSource(RetentionSource source);
+		static RetentionPolicy retention();
+		// The snapshots of `list` (newest first, as snapshots() gives them) that are
+		// outside the policy.
+		static std::vector<SnapshotInfo> expired(const std::vector<SnapshotInfo> &list, const RetentionPolicy &policy);
 		// Deletes snapshots outside the policy; returns how many.
-		size_t applyRetention(const RetentionPolicy &policy = {});
-		void setRetention(const RetentionPolicy &policy) { _retention = policy; }
+		size_t applyRetention(const RetentionPolicy &policy);
+		size_t applyRetention() { return applyRetention(retention()); }
 
 		static bool atomicWrite(const std::filesystem::path &path, std::string_view bytes, std::string *error = nullptr);
 		static std::string sha256(std::string_view bytes);
@@ -138,7 +154,6 @@ namespace nss
 
 		std::filesystem::path _root;
 		std::filesystem::path _backups;
-		RetentionPolicy _retention;
 	};
 
 	// A Validator that runs `shell.exe -silent -config:check <root> -out:<tmp>`

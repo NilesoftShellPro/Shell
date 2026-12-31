@@ -61,6 +61,7 @@
 #include "AppController.h"
 #include "AppearanceController.h"
 #include "BackupsController.h"
+#include "BackupsModel.h"
 #include "BehaviorController.h"
 #include "ConfigUpdateController.h"
 #include "ContextMenusController.h"
@@ -286,6 +287,12 @@ bool activateExistingInstance(HANDLE &mutex, bool background)
 
 int main()
 {
+    // Before anything can save: every ConfigStore prunes by the user's limits.
+    nss::ConfigStore::setRetentionSource([] {
+        return backups::retentionFromStored(registry::app::get(backups::kKeepCountValue),
+                                            registry::app::get(backups::kKeepDaysValue));
+    });
+
     // The update helper: no window, no single-instance check.
     if (int rc = runUpdateHelper(); rc >= 0)
         return rc;

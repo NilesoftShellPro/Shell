@@ -752,6 +752,42 @@ TEST_CASE("menu move: a place given with type= only reaches that menu (real shel
         CHECK(inFolder == std::vector<int>{ 2 });
 }
 
+// What -config:tree can tell: both rules reach Copy and the first one gives a sep=. That the
+// live menu keeps the separator past the second is shell.dll's ContextMenu, not run here.
+TEST_CASE("menu map: a sep= rule followed by a rule without one is reported with its sep (real shell.exe, #36)")
+{
+    if (!haveShell()) {
+        MESSAGE("shell.exe/shell.dll not in src/bin; skipped");
+        return;
+    }
+    Scratch s;
+    s.write("sample.txt", "x");
+    s.write("imports/settings-app-map.nss", "modify(where=this.id==id.copy sep=\"top\")\r\n");
+    s.write("imports/modify.nss", "modify(where=this.id==id.copy pos=1)\r\n");
+    s.write("shell.nss", "settings { priority=1 }\r\n"
+                         "import 'imports/settings-app-map.nss'\r\n"
+                         "import 'imports/modify.nss'\r\n");
+    auto tree = runTree(s.path / "shell.nss", L"file", s.path / "sample.txt");
+    REQUIRE(tree);
+    REQUIRE(tree->ok);
+    REQUIRE(tree->rules.size() == 2);
+    CHECK(tree->rules[0].hasSep);
+    CHECK_FALSE(tree->rules[1].hasSep);
+    const Node *copy = nullptr;
+    std::function<void(const std::vector<Node> &)> walk = [&](const std::vector<Node> &list) {
+        for (const auto &n : list) {
+            if (n.id == "copy")
+                copy = &n;
+            walk(n.children);
+        }
+    };
+    walk(tree->system);
+    if (copy)
+        CHECK(copy->rules == std::vector<int>{ 0, 1 });
+    else
+        MESSAGE("Copy isn't in this menu here; skipped");
+}
+
 TEST_CASE("menu map: the This PC context lists the items for type=computer (real shell.exe)")
 {
     if (!haveShell()) {

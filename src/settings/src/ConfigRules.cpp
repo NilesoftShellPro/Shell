@@ -616,7 +616,10 @@ void describe(const nss::NssDocument &doc, const nss::Node &d, Rule &r, const Na
         else if (v == "both")
             actions.push_back({ nsp::trf("Adds separators above and below {0}", target),
                                 nsp::trn("adds separators above and below it", "adds separators above and below them", (long long)count) });
-        else if (v != "none")
+        else if (v == "none")
+            actions.push_back({ nsp::trf("Takes away the separators of {0}", target),
+                                nsp::trn("takes away its separators", "takes away their separators", (long long)count) });
+        else
             actions.push_back({ nsp::trf("Changes the separators around {0}", target),
                                 nsp::trn("changes the separators around it", "changes the separators around them", (long long)count) });
     }

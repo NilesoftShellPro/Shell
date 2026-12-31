@@ -850,7 +850,8 @@ namespace Nilesoft
 				else if(menu->owner && mii->image.import == ImageImport::Inherit)
 					mii->image.inherit(&menu->owner->image);
 
-				if(_settings.modify_items.separator)
+				// A rule without a sep= leaves the separator an earlier rule gave it.
+				if(si->separator && _settings.modify_items.separator)
 				{
 					mii->separator = (int)_context.parse_separator(si->separator);
 					_context._this->sep = mii->separator;
@@ -982,8 +983,10 @@ namespace Nilesoft
 					mii->title.normalize = item->name;
 					mii->keys = item->keys;
 
+					// Looked up when the item was read, which also settled which of
+					// several "Delete" items is Delete.
 					if(!mii->ui)
-						mii->ui = Initializer::get_muid(mii->hash);
+						mii->ui = item->ui;
 
 					if(mii->ui)
 					{
@@ -4907,7 +4910,9 @@ namespace Nilesoft
 							item->title = title.release(mii.cch).move();
 							item->hash = MenuItemInfo::normalize(item->title, &item->name, &item->tab, &item->length, &item->keys);
 
-							item->ui = Initializer::get_muid(item->hash);
+							item->ui = Initializer::find_muid(item->title, item->hash);
+							if(!item->ui && is_root && !mii.hSubMenu)
+								item->ui = Initializer::find_undo_redo(item->keys);
 
 							// Explorer hands "Empty Recycle Bin" over greyed out and works out
 							// its real state later, so the bin itself is asked. Only a query
@@ -4924,7 +4929,9 @@ namespace Nilesoft
 								}
 							}
 
-							if(remove_duplicate)
+							// Delete is never a duplicate: another command can read
+							// the same, and came first (Russian .msi: Uninstall).
+							if(remove_duplicate && !Initializer::is_delete_title(item->hash, item->ui))
 							{
 								// indexof has to advance with the scan; it used to be
 								// incremented after the loop, so it was always 0 and a
@@ -4992,6 +4999,33 @@ namespace Nilesoft
 					if(found_duplicate != 2)
 						menu->items.push_back(item.release());
 				}
+			}
+
+			std::vector<std::wstring_view> delete_titles;
+			std::vector<MUID **> delete_uis;
+			for(auto item : menu->items)
+			{
+				if(item->type == 0 && Initializer::is_delete_title(item->hash, item->ui))
+				{
+					delete_titles.push_back(MenuMatch::view(item->title));
+					delete_uis.push_back(&item->ui);
+				}
+			}
+			Initializer::resolve_delete(delete_titles, delete_uis);
+
+			if(is_root)
+			{
+				std::vector<MenuMatch::Command> commands;
+				std::vector<MUID **> command_uis;
+				for(auto item : menu->items)
+				{
+					if(item->type == 0)
+					{
+						commands.push_back({ item->wid, item->uid(), MenuMatch::view(item->title) });
+						command_uis.push_back(&item->ui);
+					}
+				}
+				Initializer::resolve_drop_cancel(commands, command_uis);
 			}
 		}
 

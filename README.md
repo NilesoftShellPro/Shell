@@ -45,6 +45,15 @@
 
 Nilesoft Shell Pro is not on winget, Scoop, Chocolatey or any other package manager yet. The packages there install the original Nilesoft Shell.
 
+## What's new in 2.3.6
+
+- **Separators on the Menu map:** put a separator above or below an item, or take away one you added there (#36).
+- **Backup limits:** on the Backups page, *Change limits* sets how many backups to keep and for how many days, or with no age limit.
+- **Far fewer writes per save:** files that haven't changed are shared with the previous backup, so a save writes much less to your drive.
+- **Fix:** on Russian Windows, *Delete* is back in the menu of an .msi file.
+- **Fix:** more menu items get their icons and sit in the right menu in other languages, such as *Rotate* in Chinese and *Play* in French. Thanks to THreeSH98 for the detailed report and for testing four languages (#39).
+- **Fix:** names on the Menu map are no longer cut off in Russian, French and other languages.
+
 ## What's new in 2.3.5
 
 - **Fix:** picking a theme on the Appearance page works again when you have already changed theme settings. *Apply* in the message that asks first did nothing.

@@ -55,7 +55,7 @@ Slint 1.18.1 C++ app built with MSVC and CMake, in `src/settings/`. It never inc
   4. Make a `.bak` and a snapshot.
   5. Write atomically (`.tmp`, `FlushFileBuffers`, `ReplaceFileW`), keeping the encoding, BOM and line endings, and writing imports before the root.
   6. Watch `-status` and `shell.log` for 3 s and roll back automatically if the load failed.
-- **Snapshots:** `%APPDATA%\Nilesoft\Shell\backups\YYYYMMDD-HHMMSS\` plus `manifest.json`. Keep 50 snapshots or 60 days; pinned ones are never deleted.
+- **Snapshots:** `%APPDATA%\Nilesoft\Shell\backups\YYYYMMDD-HHMMSS\` plus `manifest.json`. Keep 50 snapshots, none older than 60 days, unless the user chooses other limits (Backups > Change limits); pinned ones are never deleted.
 
 ## Preview
 `PreviewTheme` is computed by `ThemeModel::resolve()` from a copy of the defaults table in `Theme::Default()`, the accent color in `HKCU\...\DWM\AccentColor`, and `AppsUseLightTheme`.

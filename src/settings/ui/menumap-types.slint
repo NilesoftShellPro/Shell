@@ -68,6 +68,10 @@ export struct MapDetail {
     can-reset-menu: bool,
     can-place: bool,           // your items: a place in their menu (pos=)
     can-reset-position: bool,
+    can-separator: bool,
+    separator: int,            // none, before, after, both; -1: not known here
+    separator-locked: bool,    // a rule in another file decides it
+    separator-note: string,
     can-up: bool,
     can-down: bool,
     edit-note: string,         // the file came with Shell: what changing it means for updates
@@ -131,6 +135,7 @@ export global MenuMapState {
     callback reset-menu();
     callback place(index: int);
     callback reset-position();
+    callback set-separator(index: int);        // none, before, after, both
     callback reorder(key: int, up: bool);      // Move up / Move down, Alt+Up / Alt+Down
     callback add-unlisted(title: string);      // "Not in the list?": an item by its title
     callback show-unlisted();                  // clears the selection, so the panel shows that field

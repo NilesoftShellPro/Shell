@@ -5,6 +5,7 @@
 #include "nss/Text.h"
 
 #include <algorithm>
+#include <charconv>
 #include <chrono>
 #include <cstdio>
 #include <ctime>
@@ -199,6 +200,29 @@ std::string relativeTime(const nss::SnapshotInfo &snapshot)
     if (secs < 2 * 86400)
         return nsp::tr("yesterday");
     return nsp::trn("{n} day ago", "{n} days ago", secs / 86400);
+}
+
+nss::RetentionPolicy retentionFromStored(std::optional<uint32_t> count, std::optional<uint32_t> days)
+{
+    nss::RetentionPolicy policy;
+    if (count && *count > 0)
+        policy.maxCount = std::min(*count, kMaxKeepCount);
+    if (days)
+        policy.maxAgeDays = *days == 0 ? -1 : int(std::min(*days, kMaxKeepDays));
+    return policy;
+}
+
+std::optional<uint32_t> parseLimit(std::string_view text, uint32_t max)
+{
+    while (!text.empty() && text.front() == ' ')
+        text.remove_prefix(1);
+    while (!text.empty() && text.back() == ' ')
+        text.remove_suffix(1);
+    uint32_t value = 0;
+    const auto [end, error] = std::from_chars(text.data(), text.data() + text.size(), value);
+    if (error != std::errc{} || end != text.data() + text.size() || value < 1 || value > max)
+        return std::nullopt;
+    return value;
 }
 
 } // namespace backups

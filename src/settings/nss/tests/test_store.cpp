@@ -229,6 +229,66 @@ TEST_CASE("store: retention keeps 50 or 60 days, never pinned ones")
 	CHECK(store.applyRetention(policy) == 0);
 }
 
+TEST_CASE("store: the user's limits are used by every store, when saving too")
+{
+	test::TempDir dir;
+	makeTree(dir.path);
+	ConfigStore store(dir / "shell.nss");
+	// The defaults without a source.
+	CHECK(ConfigStore::retention().maxCount == 50);
+	CHECK(ConfigStore::retention().maxAgeDays == 60);
+
+	static RetentionPolicy chosen;
+	struct Source
+	{
+		Source() { ConfigStore::setRetentionSource([] { return chosen; }); }
+		~Source() { ConfigStore::setRetentionSource(nullptr); }
+	} source;
+
+	auto now = std::chrono::system_clock::now();
+	auto fake = [&](int days, bool pinned)
+	{
+		// Half a day short of `days`, so a limit of `days` days keeps it.
+		auto id = idAt(now - std::chrono::hours(24 * days - 12));
+		fakeSnapshot(store.backupsDir(), id, pinned);
+		return id;
+	};
+	for(int k = 1; k <= 70; k++)
+		fake(k, false);
+	auto ancient = fake(3000, false);
+	auto pinned = fake(4000, true);
+
+	// More than the defaults, and no age limit: a save deletes nothing.
+	chosen = {};
+	chosen.maxCount = 200;
+	chosen.maxAgeDays = -1;
+	auto res = store.save({ { "shell.nss", "theme { dark = false }\r\n", {} } });
+	REQUIRE(res.ok);
+	CHECK(store.snapshots().size() == 73);
+	CHECK(store.findSnapshot(ancient));
+
+	// A limit in days only.
+	chosen.maxAgeDays = 10;
+	chosen.now = now;
+	CHECK(ConfigStore::expired(store.snapshots(), chosen).size() == 61);
+	CHECK(store.applyRetention() == 61);
+	CHECK_FALSE(store.findSnapshot(ancient));
+	CHECK(store.findSnapshot(pinned));
+
+	// One snapshot: the newest one stays, even for saves within the same second.
+	chosen = {};
+	chosen.maxCount = 1;
+	for(int k = 0; k < 4; k++)
+	{
+		res = store.save({ { "shell.nss", "x=" + std::to_string(k), {} } });
+		REQUIRE(res.ok);
+		auto left = store.snapshots();
+		REQUIRE(left.size() == 2);
+		CHECK(left.front().id == res.snapshotId);
+		CHECK(store.findSnapshot(pinned));
+	}
+}
+
 TEST_CASE("integration: shell.exe -config:check accepts the generated config")
 {
 	auto shell = test::binDir() / "shell.exe";

@@ -83,11 +83,11 @@ msgstr "Сравнить"
 msgid "Use the new version"
 msgstr "Использовать новую версию"
 
-#: ui/components/config-update.slint:145 ui/pages/backups.slint:367
+#: ui/components/config-update.slint:145 ui/pages/backups.slint:489
 msgid "Comparing…"
 msgstr "Сравнение…"
 
-#: ui/components/config-update.slint:145 ui/pages/backups.slint:367
+#: ui/components/config-update.slint:145 ui/pages/backups.slint:489
 msgid "No differences."
 msgstr "Различий нет."
 
@@ -96,7 +96,7 @@ msgstr "Различий нет."
 msgid "OK"
 msgstr "ОК"
 
-#: ui/components/dialog.slint:12 ui/components/save-footer.slint:150 ui/components/dialog.slint:12 ui/components/save-footer.slint:150 ui/pages/context-menus.slint:583 ui/components/dialog.slint:12 ui/components/save-footer.slint:150 ui/pages/context-menus.slint:583 ui/pages/preferences.slint:283
+#: ui/components/dialog.slint:12 ui/components/save-footer.slint:150 ui/components/dialog.slint:12 ui/components/save-footer.slint:150 ui/pages/backups.slint:275 ui/components/dialog.slint:12 ui/components/save-footer.slint:150 ui/pages/backups.slint:275 ui/pages/menu-map.slint:847 ui/components/dialog.slint:12 ui/components/save-footer.slint:150 ui/pages/backups.slint:275 ui/pages/menu-map.slint:847
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -120,7 +120,7 @@ msgstr "Из {}"
 msgid "Applied"
 msgstr "Применено"
 
-#: ui/components/preset-gallery.slint:225 ui/components/preset-gallery.slint:225 ui/pages/rules.slint:208
+#: ui/components/preset-gallery.slint:225 ui/components/preset-gallery.slint:225 ui/pages/backups.slint:279 ui/components/preset-gallery.slint:225 ui/pages/backups.slint:279 ui/pages/rules.slint:208
 msgid "Apply"
 msgstr "Применить"
 
@@ -226,7 +226,7 @@ msgstr "Контекстные меню"
 msgid "Menus"
 msgstr "Меню"
 
-#: ui/components/sidebar.slint:20 ui/pages/menu-map.slint:841 src/ConfigRules.cpp:57
+#: ui/components/sidebar.slint:20 ui/pages/menu-map.slint:894 src/ConfigRules.cpp:57
 msgid "Menu map"
 msgstr "Карта меню"
 
@@ -250,7 +250,7 @@ msgstr "Редактор конфигураций"
 msgid "Advanced"
 msgstr "Дополнительно"
 
-#: ui/components/sidebar.slint:25 ui/pages/backups.slint:196
+#: ui/components/sidebar.slint:25 ui/pages/backups.slint:310
 msgid "Backups"
 msgstr "Резервные копии"
 
@@ -532,7 +532,7 @@ msgstr "Хотите больше возможностей?"
 msgid "Gradients, image colours and per-item rules are in shell.nss and its imports."
 msgstr "Градиенты, цвета иконок и правила для отдельных пунктов задаются в shell.nss и импортируемых файлах."
 
-#: ui/pages/appearance.slint:167 ui/pages/appearance.slint:496 ui/pages/appearance.slint:167 ui/pages/appearance.slint:496 src/ConfigRules.cpp:753 src/MenuMapController.cpp:85 src/SnippetPreview.cpp:341
+#: ui/pages/appearance.slint:167 ui/pages/appearance.slint:496 ui/pages/appearance.slint:167 ui/pages/appearance.slint:496 src/ConfigRules.cpp:756 src/MenuMapController.cpp:85 src/SnippetPreview.cpp:341
 msgid "Background"
 msgstr "Фон"
 
@@ -784,16 +784,16 @@ msgstr "Цвет разделителя"
 msgid "Separator margin"
 msgstr "Отступ разделителя"
 
-#: ui/pages/backups.slint:79
+#: ui/pages/backups.slint:80
 msgctxt "Snapshot"
 msgid "Current"
 msgstr "Текущий"
 
-#: ui/pages/backups.slint:86
+#: ui/pages/backups.slint:87
 msgid "Pinned"
 msgstr "Закреплён"
 
-#: ui/pages/backups.slint:98 src/ContextMenusController.cpp:381
+#: ui/pages/backups.slint:99 src/ContextMenusController.cpp:381
 msgid "{n} file"
 msgid_plural "{n} files"
 msgstr[0] "{n} файл"
@@ -802,95 +802,119 @@ msgstr[2] "{n} файлов"
 
 #. status is an id from C++ (modified | added | removed | same); this is its
 #. label.
-#: ui/pages/backups.slint:120
+#: ui/pages/backups.slint:121
 msgctxt "File status"
 msgid "modified"
 msgstr "изменён"
 
-#: ui/pages/backups.slint:121
+#: ui/pages/backups.slint:122
 msgctxt "File status"
 msgid "added"
 msgstr "добавлен"
 
-#: ui/pages/backups.slint:122
+#: ui/pages/backups.slint:123
 msgctxt "File status"
 msgid "removed"
 msgstr "удалён"
 
-#: ui/pages/backups.slint:123
+#: ui/pages/backups.slint:124
 msgctxt "File status"
 msgid "same"
 msgstr "без изменений"
 
-#: ui/pages/backups.slint:197
+#: ui/pages/backups.slint:209
+msgid "Backup limits"
+msgstr "Ограничения резервных копий"
+
+#: ui/pages/backups.slint:217
+msgid "Snapshots outside these limits are deleted when you apply them, and after each save. Pinned snapshots are always kept and don't count toward the number."
+msgstr "Снимки конфигурации, не укладывающиеся в эти ограничения, удаляются, когда вы их применяете, и после каждого сохранения. Закреплённые снимки не удаляются и не учитываются в этом количестве."
+
+#: ui/pages/backups.slint:227 ui/pages/backups.slint:234
+msgid "Snapshots to keep"
+msgstr "Сколько снимков хранить"
+
+#: ui/pages/backups.slint:244 ui/pages/backups.slint:252
+msgid "Days to keep them"
+msgstr "Сколько дней их хранить"
+
+#: ui/pages/backups.slint:259
+msgid "No age limit"
+msgstr "Без ограничения по сроку"
+
+#: ui/pages/backups.slint:311
 msgid "Every save takes a snapshot of your config first. Compare one with your files now, or go back to it."
 msgstr "Перед каждым сохранением создаётся снимок вашей конфигурации. Вы можете сравнить его с текущими файлами или вернуться к нему."
 
-#: ui/pages/backups.slint:199
+#: ui/pages/backups.slint:313
 msgid "Working…"
 msgstr "Выполняется…"
 
-#: ui/pages/backups.slint:201 ui/pages/home.slint:269
+#: ui/pages/backups.slint:315 ui/pages/home.slint:269
 msgid "Open folder"
 msgstr "Открыть папку"
 
-#: ui/pages/backups.slint:209
+#: ui/pages/backups.slint:323
 msgid "Create snapshot now"
 msgstr "Создать снимок конфигурации сейчас"
 
-#: ui/pages/backups.slint:218
+#: ui/pages/backups.slint:332
 msgid "No personal config to back up"
 msgstr "Нет личной конфигурации для резервного копирования"
 
-#: ui/pages/backups.slint:220 ui/pages/context-menus.slint:784 ui/pages/backups.slint:220 ui/pages/context-menus.slint:784 ui/pages/menu-builder.slint:432 ui/pages/backups.slint:220 ui/pages/context-menus.slint:784 ui/pages/menu-builder.slint:432 ui/pages/onboarding.slint:217 ui/pages/backups.slint:220 ui/pages/context-menus.slint:784 ui/pages/menu-builder.slint:432 ui/pages/onboarding.slint:217 ui/pages/snippets.slint:425 src/Status.cpp:189
+#: ui/pages/backups.slint:334 ui/pages/context-menus.slint:784 ui/pages/backups.slint:334 ui/pages/context-menus.slint:784 ui/pages/menu-builder.slint:432 ui/pages/backups.slint:334 ui/pages/context-menus.slint:784 ui/pages/menu-builder.slint:432 ui/pages/onboarding.slint:217 ui/pages/backups.slint:334 ui/pages/context-menus.slint:784 ui/pages/menu-builder.slint:432 ui/pages/onboarding.slint:217 ui/pages/snippets.slint:425 src/Status.cpp:189
 msgid "Create personal config"
 msgstr "Создать личную конфигурацию"
 
-#: ui/pages/backups.slint:244
+#: ui/pages/backups.slint:358
 msgid "Timeline"
 msgstr "Хронология"
 
-#: ui/pages/backups.slint:256
+#: ui/pages/backups.slint:370
 msgid "No snapshots yet.\nOne is taken before every save."
 msgstr "Снимков конфигурации пока нет.\nНовый снимок конфигурации создаётся перед каждым сохранением."
 
-#: ui/pages/backups.slint:296
+#: ui/pages/backups.slint:399
+msgid "Change limits…"
+msgstr "Изменить ограничения…"
+
+#: ui/pages/backups.slint:418
 msgid "Select a snapshot to see what changed since."
 msgstr "Выберите снимок конфигурации, чтобы посмотреть, что изменилось с тех пор."
 
-#: ui/pages/backups.slint:315
+#: ui/pages/backups.slint:437
 msgid "Unpin"
 msgstr "Открепить"
 
-#: ui/pages/backups.slint:315
+#: ui/pages/backups.slint:437
 msgid "Pin"
 msgstr "Закрепить"
 
-#: ui/pages/backups.slint:320
+#: ui/pages/backups.slint:442
 msgid "Delete…"
 msgstr "Удалить…"
 
-#: ui/pages/backups.slint:325
+#: ui/pages/backups.slint:447
 msgid "Restore…"
 msgstr "Восстановить…"
 
-#: ui/pages/backups.slint:367
+#: ui/pages/backups.slint:489
 msgid "No line changes in this file."
 msgstr "В этом файле нет изменённых строк."
 
-#: ui/pages/backups.slint:391
+#: ui/pages/backups.slint:518
 msgid "Delete this snapshot?"
 msgstr "Удалить этот снимок конфигурации?"
 
-#: ui/pages/backups.slint:391
+#: ui/pages/backups.slint:518
 msgid "Restore this snapshot?"
 msgstr "Восстановить этот снимок конфигурации?"
 
-#: ui/pages/backups.slint:393 ui/pages/menu-builder.slint:523 src/AppearanceController.cpp:90
+#: ui/pages/backups.slint:520 ui/pages/menu-builder.slint:523 src/AppearanceController.cpp:90
 msgid "Delete"
 msgstr "Удалить"
 
-#: ui/pages/backups.slint:393
+#: ui/pages/backups.slint:520
 msgid "Restore"
 msgstr "Восстановить"
 
@@ -990,7 +1014,7 @@ msgstr "Скриншоты"
 msgid "Print Screen saves the open menu"
 msgstr "Клавиша Print Screen сохраняет открытое меню"
 
-#: ui/pages/behavior.slint:187 src/AppearanceController.cpp:82 src/ConfigRules.cpp:738 src/MenuMapController.cpp:85 src/SnippetPreview.cpp:340 src/SnippetPreview.cpp:1847
+#: ui/pages/behavior.slint:187 src/AppearanceController.cpp:82 src/ConfigRules.cpp:741 src/MenuMapController.cpp:85 src/SnippetPreview.cpp:340 src/SnippetPreview.cpp:1847
 msgid "Folder"
 msgstr "Папка"
 
@@ -1050,7 +1074,7 @@ msgstr "где {}"
 msgid "line {}"
 msgstr "строка {}"
 
-#: ui/pages/context-menus.slint:376 ui/pages/menu-map.slint:537 ui/pages/context-menus.slint:376 ui/pages/menu-map.slint:537 ui/pages/openwith.slint:495
+#: ui/pages/context-menus.slint:376 ui/pages/menu-map.slint:566 ui/pages/context-menus.slint:376 ui/pages/menu-map.slint:566 ui/pages/openwith.slint:495
 msgid "Show {} in the menu"
 msgstr "Показывать {} в меню"
 
@@ -1070,7 +1094,7 @@ msgstr "Программа"
 msgid "A program, a shortcut, a document, a web address, or a command such as calc.exe."
 msgstr "Программа, ярлык, документ, веб-адрес или команда, например calc.exe."
 
-#: ui/pages/context-menus.slint:467 ui/pages/menu-map.slint:587 ui/pages/context-menus.slint:467 ui/pages/menu-map.slint:587 ui/pages/openwith.slint:311
+#: ui/pages/context-menus.slint:467 ui/pages/menu-map.slint:616 ui/pages/context-menus.slint:467 ui/pages/menu-map.slint:616 ui/pages/openwith.slint:311
 msgid "Browse…"
 msgstr "Обзор…"
 
@@ -1080,11 +1104,11 @@ msgstr "Аргументы"
 
 #: ui/pages/context-menus.slint:475 ui/pages/menu-builder.slint:760 ui/pages/context-menus.slint:475 ui/pages/menu-builder.slint:760
 msgid "To type a plain @, write @@ (for example name@@mail.com)."
-msgstr ""
+msgstr "Чтобы ввести обычный символ @, напишите @@ (например, name@@mail.com)."
 
 #: ui/pages/context-menus.slint:476 ui/pages/menu-builder.slint:761 ui/pages/context-menus.slint:476 ui/pages/menu-builder.slint:761
 msgid "This looks like an email address. Write @@ for a plain @, or Shell reads it as a command."
-msgstr ""
+msgstr "Похоже на адрес электронной почты. Для обычного символа @ напишите @@, иначе Shell прочитает это как команду."
 
 #: ui/pages/context-menus.slint:487 ui/pages/menu-builder.slint:785 ui/pages/context-menus.slint:487 ui/pages/menu-builder.slint:785
 msgid "Run as administrator"
@@ -1094,11 +1118,11 @@ msgstr "Запуск от имени администратора"
 msgid "Written by hand in the file. The page keeps it as it is; change it in the Config Editor."
 msgstr "Прописано вручную в файле. Эта страница оставляет строку без изменений — отредактируйте её в Редакторе конфигураций."
 
-#: ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/menu-map.slint:673 ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/menu-map.slint:673
+#: ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/menu-map.slint:702 ui/pages/context-menus.slint:504 ui/pages/menu-builder.slint:493 ui/pages/menu-map.slint:702
 msgid "Move up"
 msgstr "Переместить вверх"
 
-#: ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/menu-map.slint:678 ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/menu-map.slint:678
+#: ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/menu-map.slint:707 ui/pages/context-menus.slint:509 ui/pages/menu-builder.slint:499 ui/pages/menu-map.slint:707
 msgid "Move down"
 msgstr "Переместить вниз"
 
@@ -1161,7 +1185,7 @@ msgstr[2] "{n} файлов изменено"
 msgid "Save"
 msgstr "Сохранить"
 
-#: ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:854 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:854 ui/pages/snippets.slint:423
+#: ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:907 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:907 ui/pages/snippets.slint:423
 msgid "This is the shared config in the install folder"
 msgstr "Это общая конфигурация в папке установки"
 
@@ -1275,7 +1299,7 @@ msgstr "Перезагрузить с диска"
 msgid "Couldn't open the config"
 msgstr "Не удалось открыть конфигурацию"
 
-#: ui/pages/editor.slint:257 ui/pages/menu-builder.slint:690 ui/pages/editor.slint:257 ui/pages/menu-builder.slint:690 src/ConfigRules.cpp:755 src/MenuModel.cpp:165 src/OtherApps.cpp:268 src/Snippets.cpp:661
+#: ui/pages/editor.slint:257 ui/pages/menu-builder.slint:690 ui/pages/editor.slint:257 ui/pages/menu-builder.slint:690 src/ConfigRules.cpp:758 src/MenuModel.cpp:165 src/OtherApps.cpp:268 src/Snippets.cpp:661
 msgid "Files"
 msgstr "Файлы"
 
@@ -1305,7 +1329,7 @@ msgstr "Управляется Nilesoft Shell Pro. Вы можете редак�
 msgid "Problems"
 msgstr "Проблемы"
 
-#: ui/pages/editor.slint:459 ui/pages/menu-map.slint:812 src/EditorController.cpp:712
+#: ui/pages/editor.slint:459 ui/pages/menu-map.slint:851 src/EditorController.cpp:712
 msgid "Checking…"
 msgstr "Проверка…"
 
@@ -1476,7 +1500,7 @@ msgctxt "Tree badge"
 msgid "menu"
 msgstr "меню"
 
-#: ui/pages/menu-builder.slint:325 src/MenuMapController.cpp:1731 src/OpenWithController.cpp:194
+#: ui/pages/menu-builder.slint:325 src/MenuMapController.cpp:1867 src/OpenWithController.cpp:194
 msgid "Choose an icon"
 msgstr "Выбрать иконку"
 
@@ -1575,7 +1599,7 @@ msgstr "Символ & перед буквой делает её клавише�
 msgid "Shown in the menu"
 msgstr "Показывать в меню"
 
-#: ui/pages/menu-builder.slint:638 ui/pages/menu-map.slint:573 ui/pages/menu-builder.slint:638 ui/pages/menu-map.slint:573
+#: ui/pages/menu-builder.slint:638 ui/pages/menu-map.slint:602 ui/pages/menu-builder.slint:638 ui/pages/menu-map.slint:602
 msgid "Icon"
 msgstr "Иконка"
 
@@ -1601,7 +1625,7 @@ msgstr "Где показывать"
 msgid "Everywhere"
 msgstr "Везде"
 
-#: ui/pages/menu-builder.slint:690 ui/pages/openwith.slint:763 src/ConfigRules.cpp:751 src/MenuModel.cpp:166 src/OtherApps.cpp:269 src/Snippets.cpp:663
+#: ui/pages/menu-builder.slint:690 ui/pages/openwith.slint:763 src/ConfigRules.cpp:754 src/MenuModel.cpp:166 src/OtherApps.cpp:269 src/Snippets.cpp:663
 msgid "Folders"
 msgstr "Папки"
 
@@ -1727,26 +1751,26 @@ msgstr "Развёрнутое"
 msgid "LOOK"
 msgstr "ВИД"
 
-#: ui/pages/menu-builder.slint:797 src/MenuBuilderController.cpp:344 src/MenuMapController.cpp:1207 src/TaskbarApps.cpp:561
+#: ui/pages/menu-builder.slint:797 ui/pages/menu-map.slint:727 src/MenuBuilderController.cpp:344 src/MenuMapController.cpp:1330 src/TaskbarApps.cpp:561
 msgid "Separator"
 msgstr "Разделитель"
 
-#: ui/pages/menu-builder.slint:803
+#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:397
 msgctxt "Separator position"
 msgid "None"
 msgstr "Нет"
 
-#: ui/pages/menu-builder.slint:803
+#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:397
 msgctxt "Separator position"
 msgid "Before"
 msgstr "Перед"
 
-#: ui/pages/menu-builder.slint:803
+#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:397
 msgctxt "Separator position"
 msgid "After"
 msgstr "После"
 
-#: ui/pages/menu-builder.slint:803
+#: ui/pages/menu-builder.slint:803 ui/pages/menu-map.slint:397
 msgctxt "Separator position"
 msgid "Before and after"
 msgstr "До и после"
@@ -1791,7 +1815,7 @@ msgstr "Только для чтения. При сохранении этот �
 msgid "Nothing to preview yet."
 msgstr "Пока нечего показать в предпросмотре."
 
-#: ui/pages/menu-map.slint:301 ui/pages/menu-map.slint:530 src/AppearanceController.cpp:83 src/MenuMapController.cpp:894 src/MenuMapController.cpp:923
+#: ui/pages/menu-map.slint:301 ui/pages/menu-map.slint:559 src/AppearanceController.cpp:83 src/MenuMapController.cpp:1017 src/MenuMapController.cpp:1046
 msgid "Hidden"
 msgstr "Скрытый"
 
@@ -1799,175 +1823,175 @@ msgstr "Скрытый"
 msgid "Moved"
 msgstr "Перемещён"
 
-#: ui/pages/menu-map.slint:406
+#: ui/pages/menu-map.slint:435
 msgid "Select an item to see where it comes from and what you can do with it."
 msgstr "Выберите пункт, чтобы увидеть, откуда он берётся и что с ним можно сделать."
 
-#: ui/pages/menu-map.slint:411
+#: ui/pages/menu-map.slint:440
 msgid "Not in the list?"
 msgstr "Нет в списке?"
 
-#: ui/pages/menu-map.slint:417
+#: ui/pages/menu-map.slint:446
 msgid "Its title, as the menu shows it"
 msgstr "Его название так, как оно показано в меню"
 
-#: ui/pages/menu-map.slint:424 ui/pages/rules.slint:130
+#: ui/pages/menu-map.slint:453 ui/pages/rules.slint:130
 msgid "Add"
 msgstr "Добавить"
 
-#: ui/pages/menu-map.slint:463
+#: ui/pages/menu-map.slint:492
 msgid "Comes from"
 msgstr "Источник"
 
-#: ui/pages/menu-map.slint:497
+#: ui/pages/menu-map.slint:526
 msgid "Shows when"
 msgstr "Условие показа"
 
-#: ui/pages/menu-map.slint:506 src/BehaviorController.cpp:24
+#: ui/pages/menu-map.slint:535 src/BehaviorController.cpp:24
 msgid "Rules"
 msgstr "Правила"
 
-#: ui/pages/menu-map.slint:512
+#: ui/pages/menu-map.slint:541
 msgid "Open {}"
 msgstr "Открыть {}"
 
-#: ui/pages/menu-map.slint:517
+#: ui/pages/menu-map.slint:546
 msgid "Context Menus page"
 msgstr "страницу «Контекстные меню»"
 
-#: ui/pages/menu-map.slint:525 ui/pages/openwith.slint:718
+#: ui/pages/menu-map.slint:554 ui/pages/openwith.slint:718
 msgid "In the menu"
 msgstr "В меню"
 
-#: ui/pages/menu-map.slint:530
+#: ui/pages/menu-map.slint:559
 msgid "Shown"
 msgstr "Показан"
 
-#: ui/pages/menu-map.slint:549 ui/pages/menu-map.slint:559 src/AppearanceController.cpp:90
+#: ui/pages/menu-map.slint:578 ui/pages/menu-map.slint:588 src/AppearanceController.cpp:90
 msgid "Rename"
 msgstr "Переименовать"
 
-#: ui/pages/menu-map.slint:565
+#: ui/pages/menu-map.slint:594
 msgid "Use the original title"
 msgstr "Использовать исходное название"
 
-#: ui/pages/menu-map.slint:579
+#: ui/pages/menu-map.slint:608
 msgid "A file, or a glyph like image.mdl(\\uE8C8)"
 msgstr "Файл или глиф, например image.mdl(\\uE8C8)"
 
-#: ui/pages/menu-map.slint:600
+#: ui/pages/menu-map.slint:629
 msgid "Change icon"
 msgstr "Изменить иконку"
 
-#: ui/pages/menu-map.slint:605
+#: ui/pages/menu-map.slint:634
 msgid "Remove icon"
 msgstr "Удалить иконку"
 
-#: ui/pages/menu-map.slint:611
+#: ui/pages/menu-map.slint:640
 msgid "Use its own icon"
 msgstr "Использовать собственную иконку"
 
-#: ui/pages/menu-map.slint:617
+#: ui/pages/menu-map.slint:646
 msgid "Pick an .ico, .png or .svg file, or a program: the number after its comma picks one of its icons. Saved right away, with a snapshot first."
 msgstr "Выберите файл .ico, .png или .svg либо программу: число после запятой указывает номер её иконки. Сохраняется сразу, предварительно создаётся снимок конфигурации."
 
-#: ui/pages/menu-map.slint:618
+#: ui/pages/menu-map.slint:647
 msgid "Pick an .ico, .png or .svg file, or a program: the number after its comma picks one of its icons. Save to apply."
 msgstr "Выберите файл .ico, .png или .svg либо программу: число после запятой указывает номер её иконки. Нажмите «Сохранить», чтобы применить."
 
-#: ui/pages/menu-map.slint:625
+#: ui/pages/menu-map.slint:654
 msgid "Move to"
 msgstr "Переместить в"
 
-#: ui/pages/menu-map.slint:637
+#: ui/pages/menu-map.slint:666
 msgid "Move"
 msgstr "Переместить"
 
-#: ui/pages/menu-map.slint:643
+#: ui/pages/menu-map.slint:672
 msgid "Put it back where it is written"
 msgstr "Вернуть туда, где пункт прописан"
 
-#: ui/pages/menu-map.slint:643
+#: ui/pages/menu-map.slint:672
 msgid "Put it back where Windows has it"
 msgstr "Вернуть на стандартное место в Windows"
 
-#: ui/pages/menu-map.slint:653
+#: ui/pages/menu-map.slint:682
 msgid "Place in this menu"
 msgstr "Позиция в этом меню"
 
-#: ui/pages/menu-map.slint:664
+#: ui/pages/menu-map.slint:693
 msgid "Place"
 msgstr "Расположить"
 
-#: ui/pages/menu-map.slint:684
+#: ui/pages/menu-map.slint:713
 msgid "Use the order in the file"
 msgstr "Использовать порядок из файла"
 
-#: ui/pages/menu-map.slint:689
+#: ui/pages/menu-map.slint:718
 msgid "In the outline, Alt+Up and Alt+Down move the selected item too."
 msgstr "В списке Alt+Вверх и Alt+Вниз также перемещают выбранный пункт."
 
-#: ui/pages/menu-map.slint:697
+#: ui/pages/menu-map.slint:736
 msgid "Code"
 msgstr "Код"
 
-#: ui/pages/menu-map.slint:702
+#: ui/pages/menu-map.slint:741
 msgid "Edit code"
 msgstr "Редактировать код"
 
-#: ui/pages/menu-map.slint:752
+#: ui/pages/menu-map.slint:791
 msgid "Edit code: {}"
 msgstr "Редактировать код: {}"
 
-#: ui/pages/menu-map.slint:759
+#: ui/pages/menu-map.slint:798
 msgid "{} · only this declaration changes; the rest of the file stays as it is."
 msgstr "{} · изменится только это объявление; остальная часть файла останется без изменений."
 
-#: ui/pages/menu-map.slint:812
+#: ui/pages/menu-map.slint:851
 msgid "Check and save"
 msgstr "Проверить и сохранить"
 
-#: ui/pages/menu-map.slint:842
-msgid "The menu as it opens for a file, a folder or the desktop: your Shell items with the line that adds each one, and the items Windows and other programs add."
-msgstr "Меню в том виде, как оно открывается для файла, папки или рабочего стола: ваши пункты Shell со строкой, которая добавляет каждый из них, а также пункты от Windows и других программ."
-
-#: ui/pages/menu-map.slint:844
-msgid "Reading the menu…"
-msgstr "Чтение меню…"
-
-#: ui/pages/menu-map.slint:855
-msgid "It's read-only here, and Program Files is never written to. Create a personal copy in %APPDATA% to hide, rename or move items."
-msgstr "Здесь она доступна только для чтения, и запись в Program Files не выполняется. Создайте личную копию в %APPDATA%, чтобы скрывать, переименовывать или перемещать пункты."
-
-#: ui/pages/menu-map.slint:862
-msgid "Couldn't read the menu"
-msgstr "Не удалось прочитать меню"
-
-#: ui/pages/menu-map.slint:867
-msgid "Your config doesn't load"
-msgstr "Ваша конфигурация не загружается"
-
-#: ui/pages/menu-map.slint:892 ui/pages/menu-map.slint:909
+#: ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945 ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945
 msgid "Outline"
 msgstr "Список"
 
-#: ui/pages/menu-map.slint:892 ui/pages/menu-map.slint:909
+#: ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945 ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945
 msgid "Nodes"
 msgstr "Узлы"
 
-#: ui/pages/menu-map.slint:927
+#: ui/pages/menu-map.slint:895
+msgid "The menu as it opens for a file, a folder or the desktop: your Shell items with the line that adds each one, and the items Windows and other programs add."
+msgstr "Меню в том виде, как оно открывается для файла, папки или рабочего стола: ваши пункты Shell со строкой, которая добавляет каждый из них, а также пункты от Windows и других программ."
+
+#: ui/pages/menu-map.slint:897
+msgid "Reading the menu…"
+msgstr "Чтение меню…"
+
+#: ui/pages/menu-map.slint:908
+msgid "It's read-only here, and Program Files is never written to. Create a personal copy in %APPDATA% to hide, rename or move items."
+msgstr "Здесь она доступна только для чтения, и запись в Program Files не выполняется. Создайте личную копию в %APPDATA%, чтобы скрывать, переименовывать или перемещать пункты."
+
+#: ui/pages/menu-map.slint:915
+msgid "Couldn't read the menu"
+msgstr "Не удалось прочитать меню"
+
+#: ui/pages/menu-map.slint:920
+msgid "Your config doesn't load"
+msgstr "Ваша конфигурация не загружается"
+
+#: ui/pages/menu-map.slint:980
 msgid "Item not listed?"
 msgstr "Пункта нет в списке?"
 
-#: ui/pages/menu-map.slint:932
+#: ui/pages/menu-map.slint:985
 msgid "Expand all"
 msgstr "Развернуть все"
 
-#: ui/pages/menu-map.slint:937
+#: ui/pages/menu-map.slint:990
 msgid "Collapse all"
 msgstr "Свернуть все"
 
-#: ui/pages/menu-map.slint:1016
+#: ui/pages/menu-map.slint:1069
 msgid "Nothing to show yet."
 msgstr "Пока нечего показать."
 
@@ -2877,7 +2901,7 @@ msgstr "Пользовательский путь (реестр)"
 msgid "Shared (install folder)"
 msgstr "Общая (папка установки)"
 
-#: src/AppController.cpp:152 src/MenuMapController.cpp:971
+#: src/AppController.cpp:152 src/MenuMapController.cpp:1094
 msgid "Unknown"
 msgstr "Неизвестно"
 
@@ -2949,7 +2973,7 @@ msgstr "Проверить файл перевода"
 msgid "Translation files"
 msgstr "Файлы перевода"
 
-#: src/AppController.cpp:300 src/ContextMenusController.cpp:558 src/MenuMapController.cpp:1733 src/OpenWithController.cpp:993
+#: src/AppController.cpp:300 src/ContextMenusController.cpp:558 src/MenuMapController.cpp:1869 src/OpenWithController.cpp:993
 msgid "All files"
 msgstr "Все файлы"
 
@@ -3271,213 +3295,254 @@ msgstr "Без эффекта: меню непрозрачное, поэтому
 msgid "The background colour over the effect: 0 % shows only the effect and its tint, 100 % is solid and turns the effect off."
 msgstr "Цвет фона поверх эффекта: 0 % показывает только эффект и его оттенок, 100 % делает фон сплошным и отключает эффект."
 
-#: src/BackupsController.cpp:50
+#: src/BackupsController.cpp:54
+msgid "Keeps the newest {n} snapshot, however old. Pinned snapshots are always kept."
+msgid_plural "Keeps the newest {n} snapshots, however old. Pinned snapshots are always kept."
+msgstr[0] "Хранится {n} последний снимок конфигурации, каким бы старым он ни был. Закреплённые снимки конфигурации не удаляются."
+msgstr[1] "Хранятся {n} последних снимка конфигурации, какими бы старыми они ни были. Закреплённые снимки конфигурации не удаляются."
+msgstr[2] "Хранятся {n} последних снимков конфигурации, какими бы старыми они ни были. Закреплённые снимки конфигурации не удаляются."
+
+#: src/BackupsController.cpp:58
+msgid "Snapshots to keep: {}. Days to keep them: {}. Pinned snapshots are always kept."
+msgstr "Сколько снимков хранить: {}. Сколько дней их хранить: {}. Закреплённые снимки конфигурации не удаляются."
+
+#: src/BackupsController.cpp:60
 msgid "Keeps the newest {} snapshots, none older than {} days. Pinned snapshots are always kept."
 msgstr "Хранятся до {} последних снимков конфигурации, но не старше {} дней. Закреплённые снимки конфигурации не удаляются."
 
-#: src/BackupsController.cpp:83
+#: src/BackupsController.cpp:96
+msgid "Enter whole numbers: 1 to {} snapshots, 1 to {} days."
+msgstr "Введите целые числа: снимков от 1 до {}, дней от 1 до {}."
+
+#: src/BackupsController.cpp:107
+msgid "No snapshots are removed by these limits now."
+msgstr "Сейчас эти ограничения не приведут к удалению снимков."
+
+#: src/BackupsController.cpp:108
+msgid "Apply deletes {n} snapshot from disk now. This can't be undone."
+msgid_plural "Apply deletes {n} snapshots from disk now. This can't be undone."
+msgstr[0] "«Применить» сейчас удалит с диска {n} снимок конфигурации. Это действие нельзя отменить."
+msgstr[1] "«Применить» сейчас удалит с диска {n} снимка конфигурации. Это действие нельзя отменить."
+msgstr[2] "«Применить» сейчас удалит с диска {n} снимков конфигурации. Это действие нельзя отменить."
+
+#: src/BackupsController.cpp:127
+msgid "Couldn't save the backup limits"
+msgstr "Не удалось сохранить ограничения резервных копий"
+
+#: src/BackupsController.cpp:136
+msgid "Backup limits saved"
+msgstr "Ограничения резервных копий сохранены"
+
+#: src/BackupsController.cpp:138
+msgid "{n} snapshot deleted."
+msgid_plural "{n} snapshots deleted."
+msgstr[0] "Удалён {n} снимок конфигурации."
+msgstr[1] "Удалено {n} снимка конфигурации."
+msgstr[2] "Удалено {n} снимков конфигурации."
+
+#: src/BackupsController.cpp:176
 msgid "Your config files are put back as they were on {0} ({n} file, \"{1}\").\n\nA snapshot of your current files is taken first, so you can undo this. Files added since then are left alone."
 msgid_plural "Your config files are put back as they were on {0} ({n} files, \"{1}\").\n\nA snapshot of your current files is taken first, so you can undo this. Files added since then are left alone."
 msgstr[0] "Файлы вашей конфигурации будут возвращены к состоянию на {0} ({n} файл, «{1}»).\n\nСначала будет создан снимок конфигурации с текущими файлами, чтобы вы могли отменить это действие. Файлы, добавленные после этого, останутся без изменений."
 msgstr[1] "Файлы вашей конфигурации будут возвращены к состоянию на {0} ({n} файла, «{1}»).\n\nСначала будет создан снимок конфигурации с текущими файлами, чтобы вы могли отменить это действие. Файлы, добавленные после этого, останутся без изменений."
 msgstr[2] "Файлы вашей конфигурации будут возвращены к состоянию на {0} ({n} файлов, «{1}»).\n\nСначала будет создан снимок конфигурации с текущими файлами, чтобы вы могли отменить это действие. Файлы, добавленные после этого, останутся без изменений."
 
-#: src/BackupsController.cpp:94
+#: src/BackupsController.cpp:187
 msgid "The snapshot from {} (\"{}\") is deleted from disk. This can't be undone."
 msgstr "Снимок конфигурации от {} («{}») будет удалён с диска. Это действие нельзя отменить."
 
-#: src/BackupsController.cpp:131
+#: src/BackupsController.cpp:228
 msgid "The active config is the shared one in the install folder, which this app never writes to. Create a personal config to get snapshots."
 msgstr "Активна общая конфигурация из папки установки, в которую это приложение никогда не записывает изменения. Создайте личную конфигурацию, чтобы использовать снимки конфигурации."
 
-#: src/BackupsController.cpp:132 src/ContextMenusController.cpp:89 src/ContextMenusController.cpp:176 src/EditorController.cpp:258 src/MenuBuilderController.cpp:223 src/OpenWithController.cpp:340 src/SnippetsController.cpp:184 src/SnippetsController.cpp:698
+#: src/BackupsController.cpp:229 src/ContextMenusController.cpp:89 src/ContextMenusController.cpp:176 src/EditorController.cpp:258 src/MenuBuilderController.cpp:223 src/OpenWithController.cpp:340 src/SnippetsController.cpp:184 src/SnippetsController.cpp:698
 msgid "The config file doesn't exist: {}"
 msgstr "Файл конфигурации не существует: {}"
 
-#: src/BackupsController.cpp:196
+#: src/BackupsController.cpp:310
 msgid "Comparing with your files now…"
 msgstr "Сравнение с вашими текущими файлами…"
 
-#: src/BackupsController.cpp:220
+#: src/BackupsController.cpp:334
 msgid "Identical to your files now ({n} file)."
 msgid_plural "Identical to your files now ({n} files)."
 msgstr[0] "Полностью совпадает с текущими файлами ({n} файл)."
 msgstr[1] "Полностью совпадает с текущими файлами ({n} файла)."
 msgstr[2] "Полностью совпадает с текущими файлами ({n} файлов)."
 
-#: src/BackupsController.cpp:223
+#: src/BackupsController.cpp:337
 msgid "Since this snapshot: {n} file changed (+{0} −{1} lines), {2} unchanged. Green lines are in your files now; red lines come back if you restore."
 msgid_plural "Since this snapshot: {n} files changed (+{0} −{1} lines), {2} unchanged. Green lines are in your files now; red lines come back if you restore."
 msgstr[0] "С момента этого снимка конфигурации: изменён {n} файл (+{0} −{1} строк), без изменений — {2}. Зелёные строки есть в ваших файлах сейчас; красные вернутся при восстановлении."
 msgstr[1] "С момента этого снимка конфигурации: изменено {n} файла (+{0} −{1} строк), без изменений — {2}. Зелёные строки есть в ваших файлах сейчас; красные вернутся при восстановлении."
 msgstr[2] "С момента этого снимка конфигурации: изменено {n} файлов (+{0} −{1} строк), без изменений — {2}. Зелёные строки есть в ваших файлах сейчас; красные вернутся при восстановлении."
 
-#: src/BackupsController.cpp:243
+#: src/BackupsController.cpp:357
 msgid "Not text, so not compared line by line. Added since this snapshot ({})."
 msgstr "Не текстовый файл, поэтому построчное сравнение недоступно. Добавлен после этого снимка конфигурации ({})."
 
-#: src/BackupsController.cpp:244
+#: src/BackupsController.cpp:358
 msgid "Not text, so not compared line by line. Removed since this snapshot ({}); restoring brings it back."
 msgstr "Не текстовый файл, поэтому построчное сравнение недоступно. Удалён после этого снимка конфигурации ({}); восстановление вернёт его."
 
-#: src/BackupsController.cpp:245
+#: src/BackupsController.cpp:359
 msgid "Not text, so not compared line by line. Changed since this snapshot: {} then, {} now. Restoring puts the old one back."
 msgstr "Не текстовый файл, поэтому построчное сравнение недоступно. Изменён с момента этого снимка конфигурации: было {}, сейчас {}. Восстановление вернёт прежнюю версию."
 
-#: src/BackupsController.cpp:272
+#: src/BackupsController.cpp:386
 msgid "Manual snapshot"
 msgstr "Снимок конфигурации (вручную)"
 
-#: src/BackupsController.cpp:278
+#: src/BackupsController.cpp:392
 msgid "Couldn't create a snapshot"
 msgstr "Не удалось создать снимок конфигурации"
 
-#: src/BackupsController.cpp:281
+#: src/BackupsController.cpp:395
 msgid "Snapshot created"
 msgstr "Снимок конфигурации создан"
 
-#: src/BackupsController.cpp:282
+#: src/BackupsController.cpp:396
 msgid "{n} file saved as {0}."
 msgid_plural "{n} files saved as {0}."
 msgstr[0] "{n} файл сохранён как {0}."
 msgstr[1] "{n} файла сохранено как {0}."
 msgstr[2] "{n} файлов сохранено как {0}."
 
-#: src/BackupsController.cpp:298
+#: src/BackupsController.cpp:412
 msgid "Couldn't pin the snapshot"
 msgstr "Не удалось закрепить снимок конфигурации"
 
-#: src/BackupsController.cpp:298
+#: src/BackupsController.cpp:412
 msgid "Couldn't unpin the snapshot"
 msgstr "Не удалось открепить снимок конфигурации"
 
-#: src/BackupsController.cpp:323
+#: src/BackupsController.cpp:437
 msgid "Restored the snapshot from {}"
 msgstr "Восстановлен снимок конфигурации от {}"
 
-#: src/BackupsController.cpp:324
+#: src/BackupsController.cpp:438
 msgid "Your previous files were snapshotted first."
 msgstr "Для ваших предыдущих файлов предварительно создан снимок конфигурации."
 
-#: src/BackupsController.cpp:326
+#: src/BackupsController.cpp:440
 msgid "Couldn't restore the snapshot"
 msgstr "Не удалось восстановить снимок конфигурации"
 
-#: src/BackupsController.cpp:337
+#: src/BackupsController.cpp:451
 msgid "Snapshot deleted"
 msgstr "Снимок конфигурации удалён"
 
-#: src/BackupsController.cpp:339
+#: src/BackupsController.cpp:453
 msgid "Couldn't delete the snapshot"
 msgstr "Не удалось удалить снимок конфигурации"
 
-#: src/BackupsModel.cpp:57
+#: src/BackupsModel.cpp:58
 msgid "{n} byte"
 msgid_plural "{n} bytes"
 msgstr[0] "{n} байт"
 msgstr[1] "{n} байта"
 msgstr[2] "{n} байт"
 
-#: src/BackupsModel.cpp:60 src/UpdateController.cpp:149
+#: src/BackupsModel.cpp:61 src/UpdateController.cpp:149
 msgid "{} KB"
 msgstr "{} КБ"
 
-#: src/BackupsModel.cpp:63 src/UpdateController.cpp:146
+#: src/BackupsModel.cpp:64 src/UpdateController.cpp:146
 msgid "{} MB"
 msgstr "{} МБ"
 
-#: src/BackupsModel.cpp:84
+#: src/BackupsModel.cpp:85
 msgid "cannot read {} from the snapshot"
 msgstr "не удалось прочитать {} из снимка конфигурации"
 
-#: src/BackupsModel.cpp:138
+#: src/BackupsModel.cpp:139
 msgid "snapshot '{}' not found"
 msgstr "снимок конфигурации «{}» не найден"
 
-#: src/BackupsModel.cpp:143
+#: src/BackupsModel.cpp:144
 msgid "pinned snapshots can't be deleted; unpin it first"
 msgstr "закреплённые снимки конфигурации нельзя удалить; сначала открепите его"
 
-#: src/BackupsModel.cpp:150
+#: src/BackupsModel.cpp:151
 msgid "cannot delete {}: {}"
 msgstr "не удалось удалить {}: {}"
 
-#: src/BackupsModel.cpp:173
+#: src/BackupsModel.cpp:174
 msgid "Jan"
 msgstr "янв"
 
-#: src/BackupsModel.cpp:173
+#: src/BackupsModel.cpp:174
 msgid "Feb"
 msgstr "фев"
 
-#: src/BackupsModel.cpp:173
+#: src/BackupsModel.cpp:174
 msgid "Mar"
 msgstr "мар"
 
-#: src/BackupsModel.cpp:173
+#: src/BackupsModel.cpp:174
 msgid "Apr"
 msgstr "апр"
 
-#: src/BackupsModel.cpp:174 src/UpdateController.cpp:153
+#: src/BackupsModel.cpp:175 src/UpdateController.cpp:153
 msgid "May"
 msgstr "мая"
 
-#: src/BackupsModel.cpp:174
+#: src/BackupsModel.cpp:175
 msgid "Jun"
 msgstr "июн"
 
-#: src/BackupsModel.cpp:174
+#: src/BackupsModel.cpp:175
 msgid "Jul"
 msgstr "июл"
 
-#: src/BackupsModel.cpp:174
+#: src/BackupsModel.cpp:175
 msgid "Aug"
 msgstr "авг"
 
-#: src/BackupsModel.cpp:175
+#: src/BackupsModel.cpp:176
 msgid "Sep"
 msgstr "сен"
 
-#: src/BackupsModel.cpp:175
+#: src/BackupsModel.cpp:176
 msgid "Oct"
 msgstr "окт"
 
-#: src/BackupsModel.cpp:175
+#: src/BackupsModel.cpp:176
 msgid "Nov"
 msgstr "ноя"
 
-#: src/BackupsModel.cpp:175
+#: src/BackupsModel.cpp:176
 msgid "Dec"
 msgstr "дек"
 
-#: src/BackupsModel.cpp:181
+#: src/BackupsModel.cpp:182
 msgctxt "date and time: short month, day, year, time"
 msgid "{0} {1}, {2}, {3}"
 msgstr "{1} {0} {2}, {3}"
 
-#: src/BackupsModel.cpp:194
+#: src/BackupsModel.cpp:195
 msgid "just now"
 msgstr "только что"
 
-#: src/BackupsModel.cpp:196
+#: src/BackupsModel.cpp:197
 msgid "{n} minute ago"
 msgid_plural "{n} minutes ago"
 msgstr[0] "{n} минуту назад"
 msgstr[1] "{n} минуты назад"
 msgstr[2] "{n} минут назад"
 
-#: src/BackupsModel.cpp:198
+#: src/BackupsModel.cpp:199
 msgid "{n} hour ago"
 msgid_plural "{n} hours ago"
 msgstr[0] "{n} час назад"
 msgstr[1] "{n} часа назад"
 msgstr[2] "{n} часов назад"
 
-#: src/BackupsModel.cpp:200
+#: src/BackupsModel.cpp:201
 msgid "yesterday"
 msgstr "вчера"
 
-#: src/BackupsModel.cpp:201
+#: src/BackupsModel.cpp:202
 msgid "{n} day ago"
 msgid_plural "{n} days ago"
 msgstr[0] "{n} день назад"
@@ -3752,7 +3817,7 @@ msgctxt "type"
 msgid "libraries"
 msgstr "библиотек"
 
-#: src/ConfigRules.cpp:531 src/ConfigRules.cpp:666 src/ConfigRules.cpp:674
+#: src/ConfigRules.cpp:531 src/ConfigRules.cpp:669 src/ConfigRules.cpp:677
 msgid "{} or {}"
 msgstr "{} или {}"
 
@@ -3967,161 +4032,172 @@ msgstr[1] "добавляет разделители над ними и под �
 msgstr[2] "добавляет разделители над ними и под ними"
 
 #: src/ConfigRules.cpp:620
+msgid "Takes away the separators of {0}"
+msgstr "Убирает разделители ({0})"
+
+#: src/ConfigRules.cpp:621
+msgid "takes away its separators"
+msgid_plural "takes away their separators"
+msgstr[0] "убирает его разделители"
+msgstr[1] "убирает их разделители"
+msgstr[2] "убирает их разделители"
+
+#: src/ConfigRules.cpp:623
 msgid "Changes the separators around {0}"
 msgstr "Изменяет разделители ({0})"
 
-#: src/ConfigRules.cpp:621
+#: src/ConfigRules.cpp:624
 msgid "changes the separators around it"
 msgid_plural "changes the separators around them"
 msgstr[0] "изменяет разделители вокруг него"
 msgstr[1] "изменяет разделители вокруг них"
 msgstr[2] "изменяет разделители вокруг них"
 
-#: src/ConfigRules.cpp:624
+#: src/ConfigRules.cpp:627
 msgid "Changes the icon of {0}"
 msgstr "Изменяет иконку ({0})"
 
-#: src/ConfigRules.cpp:624
+#: src/ConfigRules.cpp:627
 msgid "changes its icon"
 msgid_plural "changes their icons"
 msgstr[0] "изменяет его иконку"
 msgstr[1] "изменяет их иконки"
 msgstr[2] "изменяет их иконки"
 
-#: src/ConfigRules.cpp:626
+#: src/ConfigRules.cpp:629
 msgid "Shows a shortcut key on {0}"
 msgstr "Показывает сочетание клавиш ({0})"
 
-#: src/ConfigRules.cpp:626
+#: src/ConfigRules.cpp:629
 msgid "shows a shortcut key"
 msgid_plural "shows shortcut keys"
 msgstr[0] "показывает сочетание клавиш"
 msgstr[1] "показывает сочетания клавиш"
 msgstr[2] "показывает сочетания клавиш"
 
-#: src/ConfigRules.cpp:628
+#: src/ConfigRules.cpp:631
 msgid "Adds a tip to {0}"
 msgstr "Добавляет подсказку ({0})"
 
-#: src/ConfigRules.cpp:628
+#: src/ConfigRules.cpp:631
 msgid "adds a tip"
 msgid_plural "adds tips"
 msgstr[0] "добавляет подсказку"
 msgstr[1] "добавляет подсказки"
 msgstr[2] "добавляет подсказки"
 
-#: src/ConfigRules.cpp:630
+#: src/ConfigRules.cpp:633
 msgid "Changes the state of {0}"
 msgstr "Изменяет состояние ({0})"
 
-#: src/ConfigRules.cpp:630
+#: src/ConfigRules.cpp:633
 msgid "changes its state"
 msgid_plural "changes their state"
 msgstr[0] "изменяет его состояние"
 msgstr[1] "изменяет их состояние"
 msgstr[2] "изменяет их состояние"
 
-#: src/ConfigRules.cpp:632
+#: src/ConfigRules.cpp:635
 msgid "Changes the command of {0}"
 msgstr "Изменяет команду ({0})"
 
-#: src/ConfigRules.cpp:632
+#: src/ConfigRules.cpp:635
 msgid "changes its command"
 msgid_plural "changes their commands"
 msgstr[0] "изменяет его команду"
 msgstr[1] "изменяет их команды"
 msgstr[2] "изменяет их команды"
 
-#: src/ConfigRules.cpp:634
+#: src/ConfigRules.cpp:637
 msgid "Matches {0} but changes nothing"
 msgstr "Затрагивает {0}, но ничего не меняет"
 
-#: src/ConfigRules.cpp:638
+#: src/ConfigRules.cpp:641
 msgctxt "actions"
 msgid "{0} and {1}"
 msgstr "{0} и {1}"
 
-#: src/ConfigRules.cpp:638
+#: src/ConfigRules.cpp:641
 msgctxt "actions"
 msgid "{0}, {1}"
 msgstr "{0}, {1}"
 
-#: src/ConfigRules.cpp:646
+#: src/ConfigRules.cpp:649
 msgid "when one or more items are selected"
 msgstr "когда выбран один или несколько объектов"
 
-#: src/ConfigRules.cpp:648
+#: src/ConfigRules.cpp:651
 msgid "when several items are selected"
 msgstr "когда выбрано несколько объектов"
 
-#: src/ConfigRules.cpp:650
+#: src/ConfigRules.cpp:653
 msgid "when nothing is selected"
 msgstr "когда ничего не выбрано"
 
-#: src/ConfigRules.cpp:655
+#: src/ConfigRules.cpp:658
 msgctxt "when"
 msgid "{0} {1}"
 msgstr "{0} {1}"
 
-#: src/ConfigRules.cpp:670
+#: src/ConfigRules.cpp:673
 msgid "for {0}"
 msgstr "для {0}"
 
-#: src/ConfigRules.cpp:676 src/ConfigRules.cpp:679
+#: src/ConfigRules.cpp:679 src/ConfigRules.cpp:682
 msgctxt "where"
 msgid "{0} {1}"
 msgstr "{0} {1}"
 
-#: src/ConfigRules.cpp:678 src/MenuMapController.cpp:1377
+#: src/ConfigRules.cpp:681 src/MenuMapController.cpp:1505
 msgid "in {}"
 msgstr "в {}"
 
-#: src/ConfigRules.cpp:682
+#: src/ConfigRules.cpp:685
 msgctxt "where"
 msgid "{0}, {1}"
 msgstr "{0}, {1}"
 
-#: src/ConfigRules.cpp:740 src/MenuMapController.cpp:85 src/SnippetPreview.cpp:339
+#: src/ConfigRules.cpp:743 src/MenuMapController.cpp:85 src/SnippetPreview.cpp:339
 msgid "File"
 msgstr "Файл"
 
-#: src/ConfigRules.cpp:747
+#: src/ConfigRules.cpp:750
 msgid "{} background"
 msgstr "Фон: {}"
 
-#: src/ConfigRules.cpp:757
+#: src/ConfigRules.cpp:760
 msgid "Recycle bin"
 msgstr "Корзина"
 
-#: src/ConfigRules.cpp:759
+#: src/ConfigRules.cpp:762
 msgid "Anything"
 msgstr "Любой объект"
 
-#: src/ConfigRules.cpp:833
+#: src/ConfigRules.cpp:836
 msgid "Your own file, imported from {}."
 msgstr "Ваш собственный файл, импортированный из {}."
 
-#: src/ConfigRules.cpp:847
+#: src/ConfigRules.cpp:850
 msgid "The import spans several lines"
 msgstr "Импорт занимает несколько строк"
 
-#: src/ConfigRules.cpp:848
+#: src/ConfigRules.cpp:851
 msgid "Locked: the import spans several lines."
 msgstr "Заблокировано: импорт занимает несколько строк."
 
-#: src/ConfigRules.cpp:852
+#: src/ConfigRules.cpp:855
 msgid "Something else shares its line"
 msgstr "На этой строке есть другой код"
 
-#: src/ConfigRules.cpp:853
+#: src/ConfigRules.cpp:856
 msgid "Locked: something else shares its line."
 msgstr "Заблокировано: на этой строке есть другой код."
 
-#: src/ConfigRules.cpp:974
+#: src/ConfigRules.cpp:977
 msgid "Inside a menu"
 msgstr "Внутри меню"
 
-#: src/ConfigRules.cpp:977
+#: src/ConfigRules.cpp:980
 msgid "Shares a line with other code"
 msgstr "На одной строке с другим кодом"
 
@@ -4244,7 +4320,7 @@ msgstr "Не удалось проверить конфигурацию"
 msgid "shell.exe was not found, so nothing was saved."
 msgstr "Файл shell.exe не найден, поэтому ничего не сохранено."
 
-#: src/ContextMenusController.cpp:474 src/ContextMenusController.cpp:483 src/MenuBuilderController.cpp:518 src/MenuMapController.cpp:1986 src/MenuMapController.cpp:2004 src/OpenWithController.cpp:1036 src/SnippetsController.cpp:896
+#: src/ContextMenusController.cpp:474 src/ContextMenusController.cpp:483 src/MenuBuilderController.cpp:518 src/MenuMapController.cpp:2122 src/MenuMapController.cpp:2140 src/OpenWithController.cpp:1036 src/SnippetsController.cpp:896
 msgid "Not saved"
 msgstr "Не сохранено"
 
@@ -4256,23 +4332,23 @@ msgstr "{} доступен здесь только для чтения."
 msgid "Saved, but a file couldn't be deleted"
 msgstr "Сохранено, но не удалось удалить файл"
 
-#: src/ContextMenusController.cpp:515 src/MenuMapController.cpp:2034 src/MenuMapController.cpp:2141
+#: src/ContextMenusController.cpp:515 src/MenuMapController.cpp:2170 src/MenuMapController.cpp:2277
 msgid "Saved"
 msgstr "Сохранено"
 
-#: src/ContextMenusController.cpp:515 src/EditorController.cpp:808 src/MenuBuilderController.cpp:561 src/MenuMapController.cpp:2034 src/MenuMapController.cpp:2141 src/OpenWithController.cpp:1146
+#: src/ContextMenusController.cpp:515 src/EditorController.cpp:808 src/MenuBuilderController.cpp:561 src/MenuMapController.cpp:2170 src/MenuMapController.cpp:2277 src/OpenWithController.cpp:1146
 msgid "No changes were needed."
 msgstr "Изменения не потребовались."
 
-#: src/ContextMenusController.cpp:516 src/EditorController.cpp:809 src/MenuMapController.cpp:2035 src/MenuMapController.cpp:2142
+#: src/ContextMenusController.cpp:516 src/EditorController.cpp:809 src/MenuMapController.cpp:2171 src/MenuMapController.cpp:2278
 msgid "Snapshot {} was taken first."
 msgstr "Предварительно создан снимок конфигурации {}."
 
-#: src/ContextMenusController.cpp:530 src/MenuMapController.cpp:2047 src/SnippetsController.cpp:985
+#: src/ContextMenusController.cpp:530 src/MenuMapController.cpp:2183 src/SnippetsController.cpp:985
 msgid "Not saved: the config would fail to load"
 msgstr "Не сохранено: конфигурация не сможет загрузиться"
 
-#: src/ContextMenusController.cpp:533 src/EditorController.cpp:831 src/MenuBuilderController.cpp:576 src/MenuMapController.cpp:2050 src/OpenWithController.cpp:1161 src/SnippetsController.cpp:988
+#: src/ContextMenusController.cpp:533 src/EditorController.cpp:831 src/MenuBuilderController.cpp:576 src/MenuMapController.cpp:2186 src/OpenWithController.cpp:1161 src/SnippetsController.cpp:988
 msgid "Couldn't save"
 msgstr "Не удалось сохранить"
 
@@ -4328,7 +4404,7 @@ msgstr "Выберите программу для этого пункта"
 msgid "Not found: {}"
 msgstr "Не найдено: {}"
 
-#: src/ContextMenusController.cpp:828 src/MenuMapController.cpp:2153 src/MenuModel.cpp:535 src/OpenWithModel.cpp:1434
+#: src/ContextMenusController.cpp:828 src/MenuMapController.cpp:2289 src/MenuModel.cpp:535 src/OpenWithModel.cpp:1434
 msgid "Line {}: {}"
 msgstr "Строка {}: {}"
 
@@ -4348,7 +4424,7 @@ msgstr "Выберите программу или ярлык"
 msgid "Programs and shortcuts"
 msgstr "Программы и ярлыки"
 
-#: src/ContextMenusController.cpp:1021 src/MenuMapController.cpp:968 src/Snippets.cpp:671
+#: src/ContextMenusController.cpp:1021 src/MenuMapController.cpp:1091 src/Snippets.cpp:671
 msgid "Windows"
 msgstr "Windows"
 
@@ -4460,11 +4536,11 @@ msgstr "Команда shell.exe -config:check не вернула резуль�
 msgid "The configuration does not load."
 msgstr "Конфигурация не загружается."
 
-#: src/EditorSession.cpp:314
+#: src/EditorSession.cpp:312
 msgid "refusing to write under Program Files: {}"
 msgstr "отказ от записи в Program Files: {}"
 
-#: src/MenuBuilderController.cpp:77 src/MenuMapController.cpp:70 src/MenuMapController.cpp:2076
+#: src/MenuBuilderController.cpp:77 src/MenuMapController.cpp:70 src/MenuMapController.cpp:2212
 msgid "(no title)"
 msgstr "(без названия)"
 
@@ -4512,7 +4588,7 @@ msgstr "В этом меню"
 msgid "Hidden ({})"
 msgstr "Скрытые ({})"
 
-#: src/MenuMapController.cpp:44 src/MenuMapController.cpp:890
+#: src/MenuMapController.cpp:44 src/MenuMapController.cpp:1013
 msgid "Not in this menu"
 msgstr "Нет в этом меню"
 
@@ -4564,445 +4640,449 @@ msgstr "PDF (.pdf)"
 msgid "Music (.mp3)"
 msgstr "Музыка (.mp3)"
 
-#: src/MenuMapController.cpp:380
+#: src/MenuMapController.cpp:381
 msgid "The config file doesn't exist. Create a personal config from Home first."
 msgstr "Файл конфигурации не существует. Сначала создайте личную конфигурацию на странице «Главная»."
 
-#: src/MenuMapController.cpp:385 src/ShellCli.cpp:124
+#: src/MenuMapController.cpp:386 src/ShellCli.cpp:124
 msgid "shell.exe was not found next to NilesoftShellPro.exe or the registered shell.dll."
 msgstr "Файл shell.exe не найден рядом с NilesoftShellPro.exe или зарегистрированным shell.dll."
 
-#: src/MenuMapController.cpp:404 src/SnippetsController.cpp:319
+#: src/MenuMapController.cpp:405 src/SnippetsController.cpp:319
 msgid "shell.exe took too long to read the menu and was stopped."
 msgstr "shell.exe слишком долго читал меню и был остановлен."
 
-#: src/MenuMapController.cpp:409 src/SnippetsController.cpp:324
+#: src/MenuMapController.cpp:410 src/SnippetsController.cpp:324
 msgid "shell.exe gave no menu ({}). It may be older than this app."
 msgstr "shell.exe не вернул меню ({}). Возможно, его версия старше этого приложения."
 
-#: src/MenuMapController.cpp:493 src/MenuMapController.cpp:576
+#: src/MenuMapController.cpp:504 src/MenuMapController.cpp:587
 msgid "{} (Windows)"
 msgstr "{} (Windows)"
 
-#: src/MenuMapController.cpp:633
+#: src/MenuMapController.cpp:644
 msgid "{} came with Shell. What you change here is kept in imports/settings-app-map.nss, so updates still replace the file and keep your changes. Edit code changes the file itself: updates then keep your copy and offer to compare it with the new one."
 msgstr "Файл {} входит в комплект Shell. Изменения, внесённые здесь, хранятся в imports/settings-app-map.nss, поэтому обновления заменят файл, сохранив ваши правки. Кнопка «Редактировать код» изменяет сам файл — в этом случае обновления оставят вашу копию и предложат сравнить её с новой."
 
-#: src/MenuMapController.cpp:832 src/MenuMapController.cpp:868 src/MenuMapController.cpp:1344 src/MenuMapController.cpp:1473
+#: src/MenuMapController.cpp:955 src/MenuMapController.cpp:991 src/MenuMapController.cpp:1472 src/MenuMapController.cpp:1609
 msgid "The shared config is read-only here."
 msgstr "Общая конфигурация доступна здесь только для чтения."
 
-#: src/MenuMapController.cpp:834 src/MenuMapController.cpp:1349
+#: src/MenuMapController.cpp:957 src/MenuMapController.cpp:1477
 msgid "This file is read-only here."
 msgstr "Этот файл доступен здесь только для чтения."
 
-#: src/MenuMapController.cpp:836
+#: src/MenuMapController.cpp:959
 msgid "It has its own vis= setting; change it with Edit code."
 msgstr "У него задан собственный параметр vis=; измените его через «Редактировать код»."
 
-#: src/MenuMapController.cpp:857
+#: src/MenuMapController.cpp:980
 msgid "A rule in your config hides it. Turn that rule off on the Context Menus page."
 msgstr "Этот пункт скрыт правилом в вашей конфигурации. Отключите это правило на странице «Контекстные меню»."
 
-#: src/MenuMapController.cpp:865 src/MenuMapController.cpp:1474
+#: src/MenuMapController.cpp:988 src/MenuMapController.cpp:1610
 msgid "Its title changes with the selection, so a rule can't name it. Use the Config Editor."
 msgstr "Его название меняется в зависимости от выделения, поэтому правило не может обратиться к нему по имени. Используйте Редактор конфигураций."
 
-#: src/MenuMapController.cpp:890
+#: src/MenuMapController.cpp:1013
 msgid "Only for some files or folders"
 msgstr "Только для некоторых файлов или папок"
 
-#: src/MenuMapController.cpp:894 src/MenuMapController.cpp:923
+#: src/MenuMapController.cpp:1017 src/MenuMapController.cpp:1046
 msgid "Hidden in {}"
 msgstr "Скрыт в {}"
 
-#: src/MenuMapController.cpp:898
+#: src/MenuMapController.cpp:1021
 msgid "Moved from the main menu"
 msgstr "Перемещён из главного меню"
 
-#: src/MenuMapController.cpp:899 src/MenuMapController.cpp:927
+#: src/MenuMapController.cpp:1022 src/MenuMapController.cpp:1050
 msgid "Moved from {}"
 msgstr "Перемещён из: {}"
 
-#: src/MenuMapController.cpp:904 src/MenuMapController.cpp:932
+#: src/MenuMapController.cpp:1027 src/MenuMapController.cpp:1055
 msgid "Moved to {}, which isn't in this menu"
 msgstr "Перемещён в {}, но его нет в этом меню"
 
-#: src/MenuMapController.cpp:905 src/MenuMapController.cpp:935
+#: src/MenuMapController.cpp:1028 src/MenuMapController.cpp:1058
 msgid "Moved to {}"
 msgstr "Перемещён в: {}"
 
-#: src/MenuMapController.cpp:905 src/MenuMapController.cpp:927 src/MenuMapController.cpp:1269 src/MenuMapController.cpp:1272 src/MenuMapController.cpp:1275 src/MenuMapController.cpp:1383
+#: src/MenuMapController.cpp:1028 src/MenuMapController.cpp:1050 src/MenuMapController.cpp:1395 src/MenuMapController.cpp:1398 src/MenuMapController.cpp:1401 src/MenuMapController.cpp:1511
 msgid "the main menu"
 msgstr "главное меню"
 
-#: src/MenuMapController.cpp:909
+#: src/MenuMapController.cpp:1032
 msgid "Disabled"
 msgstr "Отключён"
 
-#: src/MenuMapController.cpp:913
+#: src/MenuMapController.cpp:1036
 msgid "Shows only sometimes"
 msgstr "Показывается не всегда"
 
-#: src/MenuMapController.cpp:919
+#: src/MenuMapController.cpp:1042
 msgid "Not found in this menu (added by its title)"
 msgstr "Не найден в этом меню (добавлен по названию)"
 
-#: src/MenuMapController.cpp:934
+#: src/MenuMapController.cpp:1057
 msgid "Kept in the main menu"
 msgstr "Остаётся в главном меню"
 
-#: src/MenuMapController.cpp:934
+#: src/MenuMapController.cpp:1057
 msgid "Moved to the main menu"
 msgstr "Перемещён в главное меню"
 
-#: src/MenuMapController.cpp:939
+#: src/MenuMapController.cpp:1062
 msgid "Renamed to {}"
 msgstr "Переименован в «{}»"
 
-#: src/MenuMapController.cpp:943
+#: src/MenuMapController.cpp:1066
 msgid "Placed by a rule"
 msgstr "Позиция задана правилом"
 
-#: src/MenuMapController.cpp:947
+#: src/MenuMapController.cpp:1070
 msgid "May be hidden"
 msgstr "Может быть скрыт"
 
-#: src/MenuMapController.cpp:951
+#: src/MenuMapController.cpp:1074
 msgid "A rule may change it"
 msgstr "Может изменяться правилом"
 
-#: src/MenuMapController.cpp:962
+#: src/MenuMapController.cpp:1085
 msgid "{}:{}"
 msgstr "{}:{}"
 
-#: src/MenuMapController.cpp:964
+#: src/MenuMapController.cpp:1087
 msgid "Typed by title"
 msgstr "Введён по названию"
 
-#: src/MenuMapController.cpp:970 src/MenuMapController.cpp:1364
+#: src/MenuMapController.cpp:1093 src/MenuMapController.cpp:1492
 msgid "A program"
 msgstr "Программа"
 
-#: src/MenuMapController.cpp:996
+#: src/MenuMapController.cpp:1119
 msgid "Windows builds the taskbar's menu itself, so only Shell's items are listed here."
 msgstr "Windows сама формирует меню панели задач, поэтому здесь показаны только пункты Shell."
 
-#: src/MenuMapController.cpp:998
+#: src/MenuMapController.cpp:1121
 msgid "Windows' items couldn't be read: {}"
 msgstr "Не удалось прочитать пункты Windows: {}"
 
-#: src/MenuMapController.cpp:1007
+#: src/MenuMapController.cpp:1130
 msgid "Some programs add their items only inside File Explorer, so they aren't listed here. Type the item's title as the menu shows it to hide, rename or move it."
 msgstr "Некоторые программы добавляют свои пункты только внутри Проводника, поэтому их нет в этом списке. Введите название пункта точно так, как оно показано в меню, чтобы скрыть, переименовать или переместить его."
 
-#: src/MenuMapController.cpp:1012
+#: src/MenuMapController.cpp:1135
 msgid "Added nothing here: {}."
 msgstr "Ничего не добавили сюда: {}."
 
-#: src/MenuMapController.cpp:1037
+#: src/MenuMapController.cpp:1160
 msgid "{} · {} · {}"
 msgstr "{} · {} · {}"
 
-#: src/MenuMapController.cpp:1037
+#: src/MenuMapController.cpp:1160
 msgid "{n} in this menu"
 msgid_plural "{n} in this menu"
 msgstr[0] "{n} в этом меню"
 msgstr[1] "{n} в этом меню"
 msgstr[2] "{n} в этом меню"
 
-#: src/MenuMapController.cpp:1038
+#: src/MenuMapController.cpp:1161
 msgid "{n} hidden"
 msgid_plural "{n} hidden"
 msgstr[0] "{n} скрыт"
 msgstr[1] "{n} скрыто"
 msgstr[2] "{n} скрыто"
 
-#: src/MenuMapController.cpp:1039 src/MenuMapController.cpp:1044
+#: src/MenuMapController.cpp:1162 src/MenuMapController.cpp:1167
 msgid "{n} not in this menu"
 msgid_plural "{n} not in this menu"
 msgstr[0] "{n} нет в этом меню"
 msgstr[1] "{n} нет в этом меню"
 msgstr[2] "{n} нет в этом меню"
 
-#: src/MenuMapController.cpp:1041 src/MenuMapController.cpp:1044
+#: src/MenuMapController.cpp:1164 src/MenuMapController.cpp:1167
 msgid "{} · {}"
 msgstr "{} · {}"
 
-#: src/MenuMapController.cpp:1041
+#: src/MenuMapController.cpp:1164
 msgid "{n} of your items"
 msgid_plural "{n} of your items"
 msgstr[0] "{n} ваш пункт"
 msgstr[1] "{n} ваших пункта"
 msgstr[2] "{n} ваших пунктов"
 
-#: src/MenuMapController.cpp:1042
+#: src/MenuMapController.cpp:1165
 msgid "{n} from Windows and programs"
 msgid_plural "{n} from Windows and programs"
 msgstr[0] "{n} от Windows и программ"
 msgstr[1] "{n} от Windows и программ"
 msgstr[2] "{n} от Windows и программ"
 
-#: src/MenuMapController.cpp:1077
+#: src/MenuMapController.cpp:1200
 msgid "{n} item"
 msgid_plural "{n} items"
 msgstr[0] "{n} пункт"
 msgstr[1] "{n} пункта"
 msgstr[2] "{n} пунктов"
 
-#: src/MenuMapController.cpp:1207
+#: src/MenuMapController.cpp:1330
 msgid "Submenu"
 msgstr "Подменю"
 
-#: src/MenuMapController.cpp:1207
+#: src/MenuMapController.cpp:1330
 msgid "Item"
 msgstr "Пункт"
 
-#: src/MenuMapController.cpp:1218 src/MenuMapController.cpp:1224 src/MenuMapController.cpp:1391 src/MenuMapController.cpp:2077 src/SaveService.cpp:220
+#: src/MenuMapController.cpp:1341 src/MenuMapController.cpp:1347 src/MenuMapController.cpp:1519 src/MenuMapController.cpp:2213 src/SaveService.cpp:220
 msgid "{}, line {}"
 msgstr "{}, строка {}"
 
-#: src/MenuMapController.cpp:1223
+#: src/MenuMapController.cpp:1346
 msgid "From your config"
 msgstr "Из вашей конфигурации"
 
-#: src/MenuMapController.cpp:1228
+#: src/MenuMapController.cpp:1351
 msgid "Title from {}"
 msgstr "Название из {}"
 
-#: src/MenuMapController.cpp:1251
+#: src/MenuMapController.cpp:1377
 msgid "Not in this menu: its find= leaves it out."
 msgstr "Нет в этом меню: исключён параметром find=."
 
-#: src/MenuMapController.cpp:1252
+#: src/MenuMapController.cpp:1378
 msgid "Not in this menu: its vis= hides it here."
 msgstr "Нет в этом меню: скрыт здесь параметром vis=."
 
-#: src/MenuMapController.cpp:1253
+#: src/MenuMapController.cpp:1379
 msgid "Not in this menu: the menu it is in isn't here."
 msgstr "Нет в этом меню: меню, в котором он находится, здесь не отображается."
 
-#: src/MenuMapController.cpp:1254
+#: src/MenuMapController.cpp:1380
 msgid "Not in this menu: none of its items show here, and Shell leaves out an empty menu."
 msgstr "Нет в этом меню: ни один из его пунктов здесь не отображается, а пустые меню Shell скрывает."
 
-#: src/MenuMapController.cpp:1255
+#: src/MenuMapController.cpp:1381
 msgid "Not in this menu: its where= leaves it out."
 msgstr "Нет в этом меню: исключён условием where=."
 
-#: src/MenuMapController.cpp:1257
+#: src/MenuMapController.cpp:1383
 msgid "That depends on the name or place of the file or folder, so it may show for others."
 msgstr "Это зависит от имени или расположения файла либо папки, поэтому для других объектов пункт может отображаться."
 
-#: src/MenuMapController.cpp:1259
+#: src/MenuMapController.cpp:1385
 msgid "It is in a menu that shows only sometimes."
 msgstr "Он находится в меню, которое показывается не всегда."
 
-#: src/MenuMapController.cpp:1260
+#: src/MenuMapController.cpp:1386
 msgid "Its items show only sometimes, and Shell leaves out an empty menu."
 msgstr "Его пункты показываются не всегда, а пустые меню Shell скрывает."
 
-#: src/MenuMapController.cpp:1261
+#: src/MenuMapController.cpp:1387
 msgid "Shows only sometimes: it depends on something known only when the menu opens, such as a key or the window."
 msgstr "Показывается не всегда: это зависит от условий, известных только в момент открытия меню, например от зажатой клавиши или активного окна."
 
-#: src/MenuMapController.cpp:1263
+#: src/MenuMapController.cpp:1389
 msgid "Hidden here. The change is kept in imports/settings-app-map.nss."
 msgstr "Скрыт здесь. Изменение хранится в imports/settings-app-map.nss."
 
-#: src/MenuMapController.cpp:1264
+#: src/MenuMapController.cpp:1390
 msgid "Hidden by vis= in its own line."
 msgstr "Скрыт параметром vis= в его собственной строке."
 
-#: src/MenuMapController.cpp:1266
+#: src/MenuMapController.cpp:1392
 msgid "Renamed here. The change is kept in imports/settings-app-map.nss."
 msgstr "Переименован здесь. Изменение хранится в imports/settings-app-map.nss."
 
-#: src/MenuMapController.cpp:1268
+#: src/MenuMapController.cpp:1394
 msgid "Moved here from {}. The change is kept in imports/settings-app-map.nss."
 msgstr "Перемещён сюда из: {}. Изменение хранится в imports/settings-app-map.nss."
 
-#: src/MenuMapController.cpp:1271
+#: src/MenuMapController.cpp:1397
 msgid "Moved here from {} by menu= in its own line."
 msgstr "Перемещён сюда из: {} (через menu= в его собственной строке)."
 
-#: src/MenuMapController.cpp:1274
+#: src/MenuMapController.cpp:1400
 msgid "Its menu= names {}, which isn't in this menu, so it doesn't show here."
 msgstr "Параметр menu= указывает на {}, но этого меню здесь нет, поэтому пункт не отображается."
 
-#: src/MenuMapController.cpp:1277
+#: src/MenuMapController.cpp:1403
 msgid "Its menu= depends on the selection, so the map shows it where it is written."
 msgstr "Параметр menu= зависит от выделения, поэтому карта показывает пункт там, где он прописан."
 
-#: src/MenuMapController.cpp:1279
+#: src/MenuMapController.cpp:1405
 msgid "Placed by pos={}, kept in imports/settings-app-map.nss."
 msgstr "Позиция задана через pos={}, хранится в imports/settings-app-map.nss."
 
-#: src/MenuMapController.cpp:1281
+#: src/MenuMapController.cpp:1407
 msgid "Placed by pos={} in its own line."
 msgstr "Позиция задана через pos={} в его собственной строке."
 
-#: src/MenuMapController.cpp:1306 src/MenuMapController.cpp:1463
+#: src/MenuMapController.cpp:1434 src/MenuMapController.cpp:1599
 msgid "Main menu"
 msgstr "Главное меню"
 
-#: src/MenuMapController.cpp:1315 src/MenuMapController.cpp:1449
+#: src/MenuMapController.cpp:1443 src/MenuMapController.cpp:1585
 msgid "At the top"
 msgstr "В начале"
 
-#: src/MenuMapController.cpp:1334 src/MenuMapController.cpp:1453
+#: src/MenuMapController.cpp:1462 src/MenuMapController.cpp:1589
 msgid "After {}"
 msgstr "После «{}»"
 
-#: src/MenuMapController.cpp:1334 src/MenuMapController.cpp:1453
+#: src/MenuMapController.cpp:1462 src/MenuMapController.cpp:1589
 msgid "Before {}"
 msgstr "Перед «{}»"
 
-#: src/MenuMapController.cpp:1335 src/MenuMapController.cpp:1454
+#: src/MenuMapController.cpp:1463 src/MenuMapController.cpp:1590
 msgid "At the bottom"
 msgstr "В конце"
 
-#: src/MenuMapController.cpp:1346
+#: src/MenuMapController.cpp:1474
 msgid "It isn't in this menu, so it has no place here. Open the tab where it shows to move it."
 msgstr "Этого пункта нет в этом меню, поэтому здесь для него нет позиции. Откройте вкладку, где он отображается, чтобы переместить его."
 
-#: src/MenuMapController.cpp:1347
+#: src/MenuMapController.cpp:1475
 msgid "It is switched off, so it has no place in this menu. Turn it on and refresh to place it."
 msgstr "Пункт отключён, поэтому для него нет позиции в этом меню. Включите его и обновите список, чтобы задать позицию."
 
-#: src/MenuMapController.cpp:1348
+#: src/MenuMapController.cpp:1476
 msgid "Its menu= depends on the selection; change it with Edit code."
 msgstr "Параметр menu= зависит от выделения; измените его через «Редактировать код»."
 
-#: src/MenuMapController.cpp:1355
+#: src/MenuMapController.cpp:1483
 msgid "Turning it off adds a line to imports/settings-app-map.nss, so {} stays as it came with Shell and updates keep your change. Saved right away, with a snapshot first."
 msgstr "Отключение добавляет строку в imports/settings-app-map.nss, поэтому {} остаётся в исходном виде из комплекта Shell, а обновления сохраняют ваше изменение. Сохраняется сразу, предварительно создаётся снимок конфигурации."
 
-#: src/MenuMapController.cpp:1357
+#: src/MenuMapController.cpp:1485
 msgid "Turning it off adds vis=vis.remove to its line. Saved right away, with a snapshot first."
 msgstr "Отключение добавляет vis=vis.remove в строку пункта. Сохраняется сразу, предварительно создаётся снимок конфигурации."
 
-#: src/MenuMapController.cpp:1360
+#: src/MenuMapController.cpp:1488
 msgid "Not in the menu read here. Rules made here name it by its title, so they work wherever the menu has it."
 msgstr "Не найден в текущем меню. Созданные здесь правила обращаются к нему по названию, поэтому они сработают везде, где этот пункт присутствует."
 
-#: src/MenuMapController.cpp:1362
+#: src/MenuMapController.cpp:1490
 msgid "Added by Windows"
 msgstr "Добавлено Windows"
 
-#: src/MenuMapController.cpp:1364
+#: src/MenuMapController.cpp:1492
 msgid "Added by {}"
 msgstr "Добавлено: {}"
 
-#: src/MenuMapController.cpp:1366
+#: src/MenuMapController.cpp:1494
 msgid "Added by Windows or an installed app; Shell couldn't tell which."
 msgstr "Добавлено Windows или установленным приложением; Shell не удалось определить источник."
 
-#: src/MenuMapController.cpp:1375
+#: src/MenuMapController.cpp:1503
 msgid "verb {}"
 msgstr "команда {}"
 
-#: src/MenuMapController.cpp:1381
+#: src/MenuMapController.cpp:1509
 msgid "Not found in this menu (added by its title)."
 msgstr "Не найден в этом меню (добавлен по названию)."
 
-#: src/MenuMapController.cpp:1383
+#: src/MenuMapController.cpp:1511
 msgid "Moved here from {}."
 msgstr "Перемещён сюда из: {}."
 
-#: src/MenuMapController.cpp:1385
+#: src/MenuMapController.cpp:1513
 msgid "Moved to {}, which isn't in this menu, so it doesn't show."
 msgstr "Перемещён в {}, но этого меню здесь нет, поэтому пункт не отображается."
 
-#: src/MenuMapController.cpp:1390
+#: src/MenuMapController.cpp:1518
 msgid "a rule made here"
 msgstr "правило, созданное здесь"
 
-#: src/MenuMapController.cpp:1394
+#: src/MenuMapController.cpp:1522
 msgid "Hidden by {}."
 msgstr "Скрыт ({})."
 
-#: src/MenuMapController.cpp:1396
+#: src/MenuMapController.cpp:1524
 msgid "Kept in the main menu by {}, so later rules don't move it."
 msgstr "Удерживается в главном меню ({}), поэтому последующие правила не перемещают его."
 
-#: src/MenuMapController.cpp:1397
+#: src/MenuMapController.cpp:1525
 msgid "Moved to the main menu by {}."
 msgstr "Перемещён в главное меню ({})."
 
-#: src/MenuMapController.cpp:1399
+#: src/MenuMapController.cpp:1527
 msgid "Moved to {} by {}."
 msgstr "Перемещён в {} ({})."
 
-#: src/MenuMapController.cpp:1401
+#: src/MenuMapController.cpp:1529
 msgid "Renamed to {} by {}."
 msgstr "Переименован в «{}» ({})."
 
-#: src/MenuMapController.cpp:1403
+#: src/MenuMapController.cpp:1531
 msgid "Placed by {}."
 msgstr "Позиция задана ({})."
 
-#: src/MenuMapController.cpp:1405
+#: src/MenuMapController.cpp:1533
 msgid "Changed by {}."
 msgstr "Изменён ({})."
 
-#: src/MenuMapController.cpp:1415
+#: src/MenuMapController.cpp:1543
 msgid "{}, line {} may change it, depending on what is selected."
 msgstr "{}, строка {} может изменять его в зависимости от того, что выделено."
 
-#: src/MenuMapController.cpp:1476
+#: src/MenuMapController.cpp:1556
+msgid "A rule in your config sets its separator. Change that rule on the Context Menus page."
+msgstr "Разделитель этого пункта задан правилом в вашей конфигурации. Измените это правило на странице «Контекстные меню»."
+
+#: src/MenuMapController.cpp:1612
 msgid "Turning it off adds a rule that removes it from the menu. Save to apply."
 msgstr "Отключение добавляет правило, убирающее пункт из меню. Нажмите «Сохранить», чтобы применить."
 
-#: src/MenuMapController.cpp:1477
+#: src/MenuMapController.cpp:1613
 msgid "Hidden by a rule made here. Turning it on removes that rule."
 msgstr "Скрыт правилом, созданным здесь. Включение удалит это правило."
 
-#: src/MenuMapController.cpp:1502
+#: src/MenuMapController.cpp:1638
 msgid "Shown again once you save."
 msgstr "Снова появится после сохранения."
 
-#: src/MenuMapController.cpp:1503
+#: src/MenuMapController.cpp:1639
 msgid "Hidden once you save."
 msgstr "Будет скрыт после сохранения."
 
-#: src/MenuMapController.cpp:1504
+#: src/MenuMapController.cpp:1640
 msgid "Changes once you save."
 msgstr "Изменения применятся после сохранения."
 
-#: src/MenuMapController.cpp:1576 src/MenuMapController.cpp:1584 src/MenuMapController.cpp:2011
+#: src/MenuMapController.cpp:1712 src/MenuMapController.cpp:1720 src/MenuMapController.cpp:2147
 msgid "Not changed"
 msgstr "Без изменений"
 
-#: src/MenuMapController.cpp:1732
+#: src/MenuMapController.cpp:1868
 msgid "Icons, images and programs"
 msgstr "Иконки, изображения и программы"
 
-#: src/MenuMapController.cpp:2004
+#: src/MenuMapController.cpp:2140
 msgid "{} couldn't be read."
 msgstr "Не удалось прочитать {}."
 
-#: src/MenuMapController.cpp:2066
+#: src/MenuMapController.cpp:2202
 msgid "Couldn't open the code"
 msgstr "Не удалось открыть код"
 
-#: src/MenuMapController.cpp:2066
+#: src/MenuMapController.cpp:2202
 msgid "{} has no declaration on line {}."
 msgstr "В {} нет объявления на строке {}."
 
-#: src/MenuMapController.cpp:2121
+#: src/MenuMapController.cpp:2257
 msgid "The file changed since this code was opened. Cancel, then open it again."
 msgstr "Файл изменился с момента открытия этого кода. Нажмите «Отмена», затем откройте его снова."
 
-#: src/MenuMapController.cpp:2125 src/SaveService.cpp:475
+#: src/MenuMapController.cpp:2261 src/SaveService.cpp:475
 msgid "Not saved: {}"
 msgstr "Не сохранено: {}"
 
-#: src/MenuMapController.cpp:2156
+#: src/MenuMapController.cpp:2292
 msgid "Not saved: the config would fail to load. {}"
 msgstr "Не сохранено: конфигурация не сможет загрузиться. {}"
 
-#: src/MenuMapController.cpp:2159
+#: src/MenuMapController.cpp:2295
 msgid "Couldn't save: {}"
 msgstr "Не удалось сохранить: {}"
 

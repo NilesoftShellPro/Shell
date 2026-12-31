@@ -102,6 +102,7 @@ struct Rule
     std::string title;
     bool titleDynamic = false;
     bool hasPos = false;       // it gives a pos=
+    bool hasSep = false;       // it gives a sep=
 };
 
 // One item of the main menu in the order it shows: Tree::shell[index] or
@@ -215,6 +216,25 @@ std::optional<std::string> ownPosLineType(const std::string &props, std::string_
 // True when placing the item in the menu with this `type` replaces `line`: one the app wrote
 // for that menu alone. A line for another menu, or for every menu, stays.
 bool replacesPosLine(const std::string &props, std::string_view line, std::string_view type);
+// sep= as the Menu map offers it, in the order of the Menu Builder's list.
+enum Separators
+{
+    SepUnknown = -1,   // an expression, or a value Shell doesn't name
+    SepNone,
+    SepBefore,
+    SepAfter,
+    SepBoth,
+};
+// The choice a written sep= value means; "" is a bare `sep`, which Shell reads as both.
+int separatorChoice(std::string_view value);
+// The value of sep= for a choice: "top", "bottom", "both" (quoted) or none.
+std::string separatorValue(int choice);
+// modify(... sep=<value>), with type="<type>" before it as posRule() has it.
+std::string separatorRule(const Node &n, int choice, std::string_view type = {});
+// As ownPosLineType(), for a line that only sets sep=.
+std::optional<std::string> ownSepLineType(const std::string &props, std::string_view line);
+// The sep= of a rule written on one line: nullopt without one.
+std::optional<std::string> ruleSeparator(std::string_view rule);
 // The value a rule made by renameRule or moveRule gives: prop "title" or "menu" of
 // `rule` when it is modify(<matchProps(n)> <prop>="..."), else nullopt.
 std::optional<std::string> ruleProp(const Node &n, std::string_view rule, std::string_view prop);

@@ -302,11 +302,9 @@ std::string saveReason(const fs::path &root, const std::vector<SaveRequest> &fil
     return "Config Editor: " + names;
 }
 
-nss::SaveResult save(const fs::path &shellExe, const fs::path &root, const std::vector<SaveRequest> &files, bool force,
-                     const nss::RetentionPolicy &retention)
+nss::SaveResult save(const fs::path &shellExe, const fs::path &root, const std::vector<SaveRequest> &files, bool force)
 {
     nss::ConfigStore store(root);
-    store.setRetention(retention);
     std::vector<nss::FileWrite> writes;
     for (const auto &f : files) {
         if (isProtectedPath(f.path)) {

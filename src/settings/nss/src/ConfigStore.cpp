@@ -15,6 +15,7 @@
 #include <cctype>
 #include <ctime>
 #include <fstream>
+#include <map>
 
 namespace fs = std::filesystem;
 
@@ -23,6 +24,7 @@ namespace nss
 	namespace
 	{
 		std::atomic<unsigned> g_counter{ 0 };
+		std::atomic<RetentionSource> g_retentionSource{ nullptr };
 
 		std::string lastErrorText(const char *what, const fs::path &path)
 		{
@@ -80,6 +82,24 @@ namespace nss
 			std::ofstream f(path, std::ios::binary | std::ios::trunc);
 			f.write(bytes.data(), std::streamsize(bytes.size()));
 			return bool(f);
+		}
+
+		// Makes `dest` a hard link to `existing`, an older snapshot's copy, so a file
+		// that hasn't changed isn't written again. Only when that copy still holds
+		// exactly `bytes`: a damaged backup must not spread. False (no hard links
+		// here, too many of them, or anything else): the caller writes the file.
+		bool linkCopy(const fs::path &existing, const fs::path &dest, const std::string &bytes)
+		{
+			// Attributes are shared between links: leave a read-only copy alone.
+			auto attrs = ::GetFileAttributesW(existing.c_str());
+			if(attrs == INVALID_FILE_ATTRIBUTES || (attrs & (FILE_ATTRIBUTE_READONLY | FILE_ATTRIBUTE_REPARSE_POINT)))
+				return false;
+			std::string copy;
+			if(!readFile(existing, copy) || copy != bytes)
+				return false;
+			std::error_code ec;
+			fs::create_directories(dest.parent_path(), ec);
+			return ::CreateHardLinkW(dest.c_str(), existing.c_str(), nullptr) != 0;
 		}
 
 		std::string manifestJson(const SnapshotInfo &s)
@@ -306,10 +326,29 @@ namespace nss
 		std::error_code ec;
 		fs::create_directories(_backups, ec);
 
+		// The newest snapshot there is: unchanged files are linked to its copies.
+		fs::path previousDir;
+		std::map<std::string, SnapshotFile> previous; // by lower-case relative path
+		if(auto older = snapshots(); !older.empty())
+		{
+			previousDir = older.front().dir;
+			for(auto &f : older.front().files)
+				previous.emplace(toLower(f.path), f);
+		}
+
 		SnapshotInfo s;
-		s.id = base;
-		for(int n = 2; fs::exists(_backups / widen(s.id), ec); n++)
-			s.id = base + "-" + std::to_string(n);
+		// Past the highest suffix in use in this second, not the first free name: a
+		// name retention has just freed would sort as older than the ones still there.
+		int last = 0;
+		for(fs::directory_iterator it(_backups, ec), end; !ec && it != end; it.increment(ec))
+		{
+			auto name = narrow(it->path().filename().wstring());
+			if(name == base)
+				last = std::max(last, 1);
+			else if(name.starts_with(base + "-"))
+				last = std::max(last, std::atoi(name.c_str() + base.size() + 1));
+		}
+		s.id = last ? base + "-" + std::to_string(last + 1) : base;
 		s.dir = _backups / widen(s.id);
 		s.created = formatTime(tm, "%Y-%m-%dT%H:%M:%S");
 		s.reason = reason;
@@ -339,7 +378,11 @@ namespace nss
 			sf.path = relative(file);
 			sf.sha256 = sha256(bytes);
 			sf.size = bytes.size();
-			if(!writePlain(s.dir / fs::path(widen(sf.path)), bytes))
+			auto name = fs::path(widen(sf.path));
+			auto old = previous.find(toLower(sf.path));
+			bool linked = old != previous.end() && old->second.sha256 == sf.sha256 && old->second.size == sf.size &&
+				linkCopy(previousDir / name, s.dir / name, bytes);
+			if(!linked && !writePlain(s.dir / name, bytes))
 			{
 				if(error) *error = "cannot write snapshot file " + sf.path;
 				fs::remove_all(s.dir, ec);
@@ -445,25 +488,45 @@ namespace nss
 		return true;
 	}
 
-	size_t ConfigStore::applyRetention(const RetentionPolicy &policy)
+	void ConfigStore::setRetentionSource(RetentionSource source)
+	{
+		g_retentionSource = source;
+	}
+
+	RetentionPolicy ConfigStore::retention()
+	{
+		auto source = g_retentionSource.load();
+		return source ? source() : RetentionPolicy{};
+	}
+
+	std::vector<SnapshotInfo> ConfigStore::expired(const std::vector<SnapshotInfo> &list, const RetentionPolicy &policy)
 	{
 		auto now = policy.now.value_or(std::chrono::system_clock::now());
 		auto maxAge = std::chrono::hours(24) * policy.maxAgeDays;
-		size_t kept = 0, removed = 0;
-		std::error_code ec;
-		for(auto &s : snapshots())
+		size_t kept = 0;
+		std::vector<SnapshotInfo> out;
+		for(auto &s : list)
 		{
 			if(s.pinned)
 				continue;
 			auto t = parseId(s.id);
 			bool tooOld = t && policy.maxAgeDays >= 0 && now - *t > maxAge;
 			if(kept >= policy.maxCount || tooOld)
-			{
-				if(fs::remove_all(s.dir, ec) > 0)
-					removed++;
-				continue;
-			}
-			kept++;
+				out.push_back(s);
+			else
+				kept++;
+		}
+		return out;
+	}
+
+	size_t ConfigStore::applyRetention(const RetentionPolicy &policy)
+	{
+		size_t removed = 0;
+		for(auto &s : expired(snapshots(), policy))
+		{
+			std::error_code ec;
+			if(fs::remove_all(s.dir, ec) > 0 && !ec)
+				removed++;
 		}
 		return removed;
 	}
@@ -548,7 +611,7 @@ namespace nss
 			}
 			result.snapshotId = snap->id;
 			result.snapshotSkipped = snap->skipped;
-			applyRetention(_retention);
+			applyRetention();
 		}
 
 		if(options.backup)

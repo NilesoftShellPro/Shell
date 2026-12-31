@@ -695,6 +695,71 @@ namespace Nilesoft
 				return nullptr;
 			}
 
+			// The id a menu item's title stands for: hash is that of the title as it
+			// is (this.name's), and an East Asian accelerator is left aside when
+			// that finds nothing. Only the id lookup: the item keeps its hash.
+			static MUID* find_muid(const string &title, uint32_t hash)
+			{
+				return MenuMatch::find(title, [&](std::wstring_view text) -> MUID*
+				{
+					if(text == MenuMatch::view(title))
+						return get_muid(hash);
+					string plain = std::wstring(text).c_str();
+					auto h = MenuItemInfo::normalize(plain);
+					return h ? get_muid(h) : nullptr;
+				});
+			}
+
+			// Undo or Redo by its shortcut, for a title no id matched ("Undo
+			// Delete"). Not on an English Windows, where such an item keeps the id
+			// made of its title ("undo_delete"), which configs and images use.
+			static MUID* find_undo_redo(const string &keys)
+			{
+				const auto key = MenuMatch::undo_redo_key(keys);
+				if(!key)
+					return nullptr;
+
+				auto undo = MAP_MUID.find(IDENT_ID_UNDO);
+				if(undo == MAP_MUID.end() || undo->second.title_normalize.empty() || undo->second.title_normalize.equals(L"Undo"))
+					return nullptr;
+
+				auto it = MAP_MUID.find(key == L'Z' ? IDENT_ID_UNDO : IDENT_ID_REDO);
+				return it == MAP_MUID.end() ? nullptr : &it->second;
+			}
+
+			// The title reads as Delete's (in some languages Uninstall's does too).
+			static bool is_delete_title(uint32_t hash, const MUID *ui)
+			{
+				if(ui && ui->id == IDENT_ID_DELETE)
+					return true;
+				auto it = MAP_MUID.find(IDENT_ID_DELETE);
+				return hash && it != MAP_MUID.end() && it->second.has_hash(hash);
+			}
+
+			// The items of one menu that read as Delete (their titles, accelerator
+			// keys split off, and their ui): only the real one keeps the id.
+			static void resolve_delete(const std::vector<std::wstring_view> &titles, const std::vector<MUID **> &uis)
+			{
+				auto it = MAP_MUID.find(IDENT_ID_DELETE);
+				if(it == MAP_MUID.end() || titles.size() < 2)
+					return;
+
+				const auto is = MenuMatch::same_command(titles, it->second.title);
+				for(size_t i = 0; i < is.size(); i++)
+					*uis[i] = is[i] ? &it->second : nullptr;
+			}
+
+			// The commands of a menu and their ui: the Cancel of a drag-and-drop
+			// menu gets Cancel's id, whatever its title read as.
+			static void resolve_drop_cancel(const std::vector<MenuMatch::Command> &commands, const std::vector<MUID **> &uis)
+			{
+				auto it = MAP_MUID.find(IDENT_ID_CANCEL);
+				const auto i = MenuMatch::drop_cancel(commands,
+					{ IDENT_ID_COPY_HERE, IDENT_ID_MOVE_HERE, IDENT_ID_CREATE_SHORTCUTS_HERE });
+				if(it != MAP_MUID.end() && i < uis.size())
+					*uis[i] = &it->second;
+			}
+
 			static uint32_t get_hash(uint32_t id)
 			{
 				for(auto &it : MAP_MUID)

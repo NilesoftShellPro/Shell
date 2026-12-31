@@ -1,4 +1,4 @@
-import { ListView } from "std-widgets.slint";
+import { CheckBox, ListView } from "std-widgets.slint";
 import { Tokens } from "../theme/tokens.slint";
 import { Icons } from "../theme/icons.slint";
 import { AppState } from "../types.slint";
@@ -10,6 +10,7 @@ import { CodeColors } from "../components/code.slint";
 import { ConfirmDialog } from "../components/dialog.slint";
 import { DiffLine } from "../components/diff-line.slint";
 import { AppButton } from "../components/controls.slint";
+import { AppLineEdit } from "../components/line-edit.slint";
 
 component Tag inherits Rectangle {
     in property <string> text;
@@ -173,6 +174,119 @@ component DiffFileItem inherits Rectangle {
     }
 }
 
+// "Backup limits": how many snapshots to keep and for how long. Text boxes, not
+// lists or spin boxes, so the mouse wheel changes nothing; only Apply saves.
+component LimitsDialog inherits Rectangle {
+    background: Tokens.scrim;
+
+    // Swallow clicks outside the card.
+    TouchArea { }
+
+    FocusScope {
+        key-pressed(event) => {
+            if (event.text == Key.Escape) {
+                BackupsState.cancel-limits();
+                return accept;
+            }
+            return reject;
+        }
+
+        Rectangle {
+            width: min(460px, root.width - 64px);
+            height: body.preferred-height;
+            background: Tokens.layer;
+            border-radius: Tokens.radius-lg;
+            border-width: 1px;
+            border-color: Tokens.stroke-strong;
+            drop-shadow-blur: 24px;
+            drop-shadow-color: Tokens.shadow;
+            drop-shadow-offset-y: 8px;
+
+            body := VerticalLayout {
+                padding: Tokens.s6;
+                spacing: Tokens.s3;
+                Text {
+                    text: @tr("Backup limits");
+                    font-size: Tokens.subtitle;
+                    font-weight: 600;
+                    color: Tokens.text;
+                    wrap: word-wrap;
+                    min-height: self.preferred-height;
+                }
+                Text {
+                    text: @tr("Snapshots outside these limits are deleted when you apply them, and after each save. Pinned snapshots are always kept and don't count toward the number.");
+                    color: Tokens.text-2;
+                    wrap: word-wrap;
+                    min-height: self.preferred-height;
+                }
+                HorizontalLayout {
+                    spacing: Tokens.s3;
+                    Text {
+                        horizontal-stretch: 1;
+                        vertical-alignment: center;
+                        text: @tr("Snapshots to keep");
+                        color: Tokens.text;
+                        wrap: word-wrap;
+                    }
+                    count := AppLineEdit {
+                        width: 110px;
+                        text <=> BackupsState.limits-count;
+                        accessible-label: @tr("Snapshots to keep");
+                        init => { self.focus(); }
+                        edited => { BackupsState.limits-edited(); }
+                    }
+                }
+                HorizontalLayout {
+                    spacing: Tokens.s3;
+                    Text {
+                        horizontal-stretch: 1;
+                        vertical-alignment: center;
+                        text: @tr("Days to keep them");
+                        color: Tokens.text;
+                        wrap: word-wrap;
+                    }
+                    AppLineEdit {
+                        width: 110px;
+                        enabled: !BackupsState.limits-no-age;
+                        text <=> BackupsState.limits-days;
+                        accessible-label: @tr("Days to keep them");
+                        edited => { BackupsState.limits-edited(); }
+                    }
+                }
+                HorizontalLayout {
+                    alignment: end;
+                    CheckBox {
+                        text: @tr("No age limit");
+                        checked <=> BackupsState.limits-no-age;
+                        toggled => { BackupsState.limits-edited(); }
+                    }
+                }
+                Text {
+                    text: BackupsState.limits-note;
+                    color: BackupsState.limits-removes ? Tokens.danger : Tokens.text-2;
+                    wrap: word-wrap;
+                    min-height: self.preferred-height;
+                }
+                Rectangle { height: Tokens.s2; }
+                HorizontalLayout {
+                    alignment: end;
+                    spacing: Tokens.s2;
+                    AppButton {
+                        text: @tr("Cancel");
+                        clicked => { BackupsState.cancel-limits(); }
+                    }
+                    AppButton {
+                        text: @tr("Apply");
+                        primary: true;
+                        enabled: BackupsState.limits-can-apply;
+                        clicked => { BackupsState.apply-limits(); }
+                    }
+                }
+            }
+        }
+    }
+}
+
 export component BackupsPage inherits Rectangle {
     property <float> appear: 0;
     init => {
@@ -279,6 +393,14 @@ export component BackupsPage inherits Rectangle {
                         wrap: word-wrap;
                         min-height: self.preferred-height;
                     }
+                    HorizontalLayout {
+                        alignment: start;
+                        AppButton {
+                            text: @tr("Change limits…");
+                            enabled: BackupsState.available && !BackupsState.working;
+                            clicked => { BackupsState.ask-limits(); }
+                        }
+                    }
                 }
             }
 
@@ -382,6 +504,11 @@ export component BackupsPage inherits Rectangle {
                 }
             }
         }
+    }
+
+    if BackupsState.limits-shown: LimitsDialog {
+        width: 100%;
+        height: 100%;
     }
 
     if BackupsState.confirm-kind != "": ConfirmDialog {

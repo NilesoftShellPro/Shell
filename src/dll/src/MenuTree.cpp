@@ -391,6 +391,8 @@ namespace Nilesoft
 			void read_menu(HMENU menu, IContextMenu *cm, std::vector<SysItem> &out, const std::wstring &path, int depth)
 			{
 				auto count = ::GetMenuItemCount(menu);
+				// This menu's "Delete" items, settled as the menu itself does.
+				std::vector<std::pair<size_t, std::wstring>> deletes;
 				for(int i = 0; i < count; i++)
 				{
 					MENUITEMINFOW mii{ sizeof mii };
@@ -412,9 +414,14 @@ namespace Nilesoft
 					item.owner_drawn = item.title.empty() && (mii.fType & MFT_OWNERDRAW);
 
 					string title = item.title.c_str();
-					auto hash = MenuItemInfo::normalize(title, &item.name);
-					auto ui = Initializer::get_muid(hash);
+					string keys;
+					auto hash = MenuItemInfo::normalize(title, &item.name, nullptr, nullptr, &keys);
+					auto ui = Initializer::find_muid(title, hash);
+					if(!ui && depth == 0 && !mii.hSubMenu)
+						ui = Initializer::find_undo_redo(keys);
 					item.uid = ui ? ui->id : hash;
+					if(!mii.hSubMenu && Initializer::is_delete_title(hash, ui))
+						deletes.emplace_back(out.size(), MenuMatch::view(title));
 
 					if(cm && !mii.hSubMenu && mii.wID >= first_cmd && mii.wID <= last_cmd)
 					{
@@ -433,6 +440,25 @@ namespace Nilesoft
 						read_menu(mii.hSubMenu, cm, item.items, sub, depth + 1);
 					}
 					out.push_back(std::move(item));
+				}
+
+				std::vector<std::wstring_view> titles;
+				std::vector<MUID *> uis(deletes.size());
+				std::vector<MUID **> refs;
+				for(size_t i = 0; i < deletes.size(); i++)
+				{
+					titles.emplace_back(deletes[i].second);
+					refs.push_back(&uis[i]);
+				}
+				if(deletes.size() > 1)
+				{
+					Initializer::resolve_delete(titles, refs);
+					for(size_t i = 0; i < deletes.size(); i++)
+					{
+						auto &item = out[deletes[i].first];
+						string text = deletes[i].second.c_str();
+						item.uid = uis[i] ? uis[i]->id : MenuItemInfo::normalize(text);
+					}
 				}
 			}
 
