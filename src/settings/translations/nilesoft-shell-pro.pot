@@ -223,7 +223,7 @@ msgstr ""
 msgid "Menus"
 msgstr ""
 
-#: ui/components/sidebar.slint:20 ui/pages/menu-map.slint:880 src/ConfigRules.cpp:57
+#: ui/components/sidebar.slint:20 ui/pages/menu-map.slint:894 src/ConfigRules.cpp:57
 msgid "Menu map"
 msgstr ""
 
@@ -1178,7 +1178,7 @@ msgstr[0] ""
 msgid "Save"
 msgstr ""
 
-#: ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:893 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:893 ui/pages/snippets.slint:423
+#: ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:907 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:907 ui/pages/snippets.slint:423
 msgid "This is the shared config in the install folder"
 msgstr ""
 
@@ -1942,47 +1942,47 @@ msgstr ""
 msgid "Check and save"
 msgstr ""
 
-#: ui/pages/menu-map.slint:881
-msgid "The menu as it opens for a file, a folder or the desktop: your Shell items with the line that adds each one, and the items Windows and other programs add."
-msgstr ""
-
-#: ui/pages/menu-map.slint:883
-msgid "Reading the menu…"
-msgstr ""
-
-#: ui/pages/menu-map.slint:894
-msgid "It's read-only here, and Program Files is never written to. Create a personal copy in %APPDATA% to hide, rename or move items."
-msgstr ""
-
-#: ui/pages/menu-map.slint:901
-msgid "Couldn't read the menu"
-msgstr ""
-
-#: ui/pages/menu-map.slint:906
-msgid "Your config doesn't load"
-msgstr ""
-
-#: ui/pages/menu-map.slint:931 ui/pages/menu-map.slint:948
+#: ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945 ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945
 msgid "Outline"
 msgstr ""
 
-#: ui/pages/menu-map.slint:931 ui/pages/menu-map.slint:948
+#: ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945 ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945
 msgid "Nodes"
 msgstr ""
 
-#: ui/pages/menu-map.slint:966
+#: ui/pages/menu-map.slint:895
+msgid "The menu as it opens for a file, a folder or the desktop: your Shell items with the line that adds each one, and the items Windows and other programs add."
+msgstr ""
+
+#: ui/pages/menu-map.slint:897
+msgid "Reading the menu…"
+msgstr ""
+
+#: ui/pages/menu-map.slint:908
+msgid "It's read-only here, and Program Files is never written to. Create a personal copy in %APPDATA% to hide, rename or move items."
+msgstr ""
+
+#: ui/pages/menu-map.slint:915
+msgid "Couldn't read the menu"
+msgstr ""
+
+#: ui/pages/menu-map.slint:920
+msgid "Your config doesn't load"
+msgstr ""
+
+#: ui/pages/menu-map.slint:980
 msgid "Item not listed?"
 msgstr ""
 
-#: ui/pages/menu-map.slint:971
+#: ui/pages/menu-map.slint:985
 msgid "Expand all"
 msgstr ""
 
-#: ui/pages/menu-map.slint:976
+#: ui/pages/menu-map.slint:990
 msgid "Collapse all"
 msgstr ""
 
-#: ui/pages/menu-map.slint:1055
+#: ui/pages/menu-map.slint:1069
 msgid "Nothing to show yet."
 msgstr ""
 

@@ -222,7 +222,7 @@ msgstr "右键菜单"
 msgid "Menus"
 msgstr "菜单"
 
-#: ui/components/sidebar.slint:20 ui/pages/menu-map.slint:880 src/ConfigRules.cpp:57
+#: ui/components/sidebar.slint:20 ui/pages/menu-map.slint:894 src/ConfigRules.cpp:57
 msgid "Menu map"
 msgstr "菜单地图"
 
@@ -714,7 +714,7 @@ msgstr "菜单圆角"
 
 #: ui/pages/appearance.slint:555 ui/pages/appearance.slint:561
 msgid "Windows rounds small corners"
-msgstr ""
+msgstr "由 Windows 绘制小圆角"
 
 #: ui/pages/appearance.slint:567
 msgid "Item corners"
@@ -818,23 +818,23 @@ msgstr "相同"
 
 #: ui/pages/backups.slint:209
 msgid "Backup limits"
-msgstr ""
+msgstr "备份限制"
 
 #: ui/pages/backups.slint:217
 msgid "Snapshots outside these limits are deleted when you apply them, and after each save. Pinned snapshots are always kept and don't count toward the number."
-msgstr ""
+msgstr "超出这些限制的快照会在应用限制时删除，之后每次保存后也会删除。已固定的快照始终保留，且不计入数量。"
 
 #: ui/pages/backups.slint:227 ui/pages/backups.slint:234
 msgid "Snapshots to keep"
-msgstr ""
+msgstr "保留的快照数量"
 
 #: ui/pages/backups.slint:244 ui/pages/backups.slint:252
 msgid "Days to keep them"
-msgstr ""
+msgstr "保留天数"
 
 #: ui/pages/backups.slint:259
 msgid "No age limit"
-msgstr ""
+msgstr "不限时间"
 
 #: ui/pages/backups.slint:311
 msgid "Every save takes a snapshot of your config first. Compare one with your files now, or go back to it."
@@ -870,7 +870,7 @@ msgstr "还没有快照。\n每次保存前都会自动创建一个。"
 
 #: ui/pages/backups.slint:399
 msgid "Change limits…"
-msgstr ""
+msgstr "更改限制…"
 
 #: ui/pages/backups.slint:418
 msgid "Select a snapshot to see what changed since."
@@ -954,19 +954,19 @@ msgstr "Windows 和其他应用会在后台加载它们的菜单项，因此第�
 
 #: ui/pages/behavior.slint:98
 msgid "File types"
-msgstr ""
+msgstr "文件类型"
 
 #: ui/pages/behavior.slint:99
 msgid "Their menus get ready too, for apps that add items only to them"
-msgstr ""
+msgstr "同时预先准备这些类型的菜单，适用于只向它们添加菜单项的应用"
 
 #: ui/pages/behavior.slint:100
 msgid "An extension, such as psd"
-msgstr ""
+msgstr "扩展名，例如 psd"
 
 #: ui/pages/behavior.slint:101
 msgid "No file types."
-msgstr ""
+msgstr "没有文件类型。"
 
 #: ui/pages/behavior.slint:108
 msgid "Keep other apps' menu items loaded"
@@ -1098,11 +1098,11 @@ msgstr "参数"
 
 #: ui/pages/context-menus.slint:475 ui/pages/menu-builder.slint:760 ui/pages/context-menus.slint:475 ui/pages/menu-builder.slint:760
 msgid "To type a plain @, write @@ (for example name@@mail.com)."
-msgstr ""
+msgstr "要输入普通的 @，请写成 @@（例如 name@@mail.com）。"
 
 #: ui/pages/context-menus.slint:476 ui/pages/menu-builder.slint:761 ui/pages/context-menus.slint:476 ui/pages/menu-builder.slint:761
 msgid "This looks like an email address. Write @@ for a plain @, or Shell reads it as a command."
-msgstr ""
+msgstr "这看起来像电子邮件地址。普通的 @ 请写成 @@，否则 Shell 会将其当作命令读取。"
 
 #: ui/pages/context-menus.slint:487 ui/pages/menu-builder.slint:785 ui/pages/context-menus.slint:487 ui/pages/menu-builder.slint:785
 msgid "Run as administrator"
@@ -1177,7 +1177,7 @@ msgstr[0] "已更改 {n} 个文件"
 msgid "Save"
 msgstr "保存"
 
-#: ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:893 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:893 ui/pages/snippets.slint:423
+#: ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:907 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:907 ui/pages/snippets.slint:423
 msgid "This is the shared config in the install folder"
 msgstr "这是安装文件夹中的共享配置"
 
@@ -1941,47 +1941,47 @@ msgstr "{} · 只更改这一段声明，文件的其余部分保持不变。"
 msgid "Check and save"
 msgstr "检查并保存"
 
-#: ui/pages/menu-map.slint:881
-msgid "The menu as it opens for a file, a folder or the desktop: your Shell items with the line that adds each one, and the items Windows and other programs add."
-msgstr "右键单击文件、文件夹或桌面时打开的菜单：你的 Shell 菜单项及添加每一项的代码行，以及 Windows 和其他程序添加的菜单项。"
-
-#: ui/pages/menu-map.slint:883
-msgid "Reading the menu…"
-msgstr "正在读取菜单…"
-
-#: ui/pages/menu-map.slint:894
-msgid "It's read-only here, and Program Files is never written to. Create a personal copy in %APPDATA% to hide, rename or move items."
-msgstr "它在这里是只读的，也绝不会写入 Program Files。在 %APPDATA% 中创建个人副本后，即可隐藏、重命名或移动菜单项。"
-
-#: ui/pages/menu-map.slint:901
-msgid "Couldn't read the menu"
-msgstr "无法读取菜单"
-
-#: ui/pages/menu-map.slint:906
-msgid "Your config doesn't load"
-msgstr "你的配置无法加载"
-
-#: ui/pages/menu-map.slint:931 ui/pages/menu-map.slint:948
+#: ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945 ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945
 msgid "Outline"
 msgstr "大纲"
 
-#: ui/pages/menu-map.slint:931 ui/pages/menu-map.slint:948
+#: ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945 ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945
 msgid "Nodes"
 msgstr "节点"
 
-#: ui/pages/menu-map.slint:966
+#: ui/pages/menu-map.slint:895
+msgid "The menu as it opens for a file, a folder or the desktop: your Shell items with the line that adds each one, and the items Windows and other programs add."
+msgstr "右键单击文件、文件夹或桌面时打开的菜单：你的 Shell 菜单项及添加每一项的代码行，以及 Windows 和其他程序添加的菜单项。"
+
+#: ui/pages/menu-map.slint:897
+msgid "Reading the menu…"
+msgstr "正在读取菜单…"
+
+#: ui/pages/menu-map.slint:908
+msgid "It's read-only here, and Program Files is never written to. Create a personal copy in %APPDATA% to hide, rename or move items."
+msgstr "它在这里是只读的，也绝不会写入 Program Files。在 %APPDATA% 中创建个人副本后，即可隐藏、重命名或移动菜单项。"
+
+#: ui/pages/menu-map.slint:915
+msgid "Couldn't read the menu"
+msgstr "无法读取菜单"
+
+#: ui/pages/menu-map.slint:920
+msgid "Your config doesn't load"
+msgstr "你的配置无法加载"
+
+#: ui/pages/menu-map.slint:980
 msgid "Item not listed?"
 msgstr "找不到某个菜单项？"
 
-#: ui/pages/menu-map.slint:971
+#: ui/pages/menu-map.slint:985
 msgid "Expand all"
 msgstr "全部展开"
 
-#: ui/pages/menu-map.slint:976
+#: ui/pages/menu-map.slint:990
 msgid "Collapse all"
 msgstr "全部折叠"
 
-#: ui/pages/menu-map.slint:1055
+#: ui/pages/menu-map.slint:1069
 msgid "Nothing to show yet."
 msgstr "暂无内容。"
 
@@ -3280,11 +3280,11 @@ msgstr "覆盖在效果上的背景颜色：0 % 只显示效果及其色调，10
 #: src/BackupsController.cpp:54
 msgid "Keeps the newest {n} snapshot, however old. Pinned snapshots are always kept."
 msgid_plural "Keeps the newest {n} snapshots, however old. Pinned snapshots are always kept."
-msgstr[0] ""
+msgstr[0] "保留最新的 {n} 个快照，无论多旧。已固定的快照始终保留。"
 
 #: src/BackupsController.cpp:58
 msgid "Snapshots to keep: {}. Days to keep them: {}. Pinned snapshots are always kept."
-msgstr ""
+msgstr "保留的快照数量：{}。保留天数：{}。已固定的快照始终保留。"
 
 #: src/BackupsController.cpp:60
 msgid "Keeps the newest {} snapshots, none older than {} days. Pinned snapshots are always kept."
@@ -3292,29 +3292,29 @@ msgstr "保留最新的 {} 个快照，且均不超过 {} 天。已固定的快�
 
 #: src/BackupsController.cpp:96
 msgid "Enter whole numbers: 1 to {} snapshots, 1 to {} days."
-msgstr ""
+msgstr "请输入整数：快照数量 1 到 {}，天数 1 到 {}。"
 
 #: src/BackupsController.cpp:107
 msgid "No snapshots are removed by these limits now."
-msgstr ""
+msgstr "按这些限制，现在不会删除任何快照。"
 
 #: src/BackupsController.cpp:108
 msgid "Apply deletes {n} snapshot from disk now. This can't be undone."
 msgid_plural "Apply deletes {n} snapshots from disk now. This can't be undone."
-msgstr[0] ""
+msgstr[0] "点击“应用”会立即从磁盘删除 {n} 个快照。此操作无法撤销。"
 
 #: src/BackupsController.cpp:127
 msgid "Couldn't save the backup limits"
-msgstr ""
+msgstr "无法保存备份限制"
 
 #: src/BackupsController.cpp:136
 msgid "Backup limits saved"
-msgstr ""
+msgstr "已保存备份限制"
 
 #: src/BackupsController.cpp:138
 msgid "{n} snapshot deleted."
 msgid_plural "{n} snapshots deleted."
-msgstr[0] ""
+msgstr[0] "已删除 {n} 个快照。"
 
 #: src/BackupsController.cpp:176
 msgid "Your config files are put back as they were on {0} ({n} file, \"{1}\").\n\nA snapshot of your current files is taken first, so you can undo this. Files added since then are left alone."
@@ -3955,12 +3955,12 @@ msgstr[0] "在上方和下方添加分隔线"
 
 #: src/ConfigRules.cpp:620
 msgid "Takes away the separators of {0}"
-msgstr ""
+msgstr "移除{0}的分隔线"
 
 #: src/ConfigRules.cpp:621
 msgid "takes away its separators"
 msgid_plural "takes away their separators"
-msgstr[0] ""
+msgstr[0] "移除其分隔线"
 
 #: src/ConfigRules.cpp:623
 msgid "Changes the separators around {0}"
@@ -4906,7 +4906,7 @@ msgstr "{}，第 {} 行可能会更改它，取决于所选内容。"
 
 #: src/MenuMapController.cpp:1556
 msgid "A rule in your config sets its separator. Change that rule on the Context Menus page."
-msgstr ""
+msgstr "你配置中的一条规则设置了它的分隔线。请在“右键菜单”页面更改那条规则。"
 
 #: src/MenuMapController.cpp:1612
 msgid "Turning it off adds a rule that removes it from the menu. Save to apply."
@@ -6253,134 +6253,26 @@ msgstr "设置为桌面背景"
 msgid "Restore previous versions"
 msgstr "还原以前的版本"
 
-#~ msgid "Downloading the snippet…"
-#~ msgstr "正在下载扩展功能…"
-
-#~ msgid "Couldn't turn on {}"
-#~ msgstr "无法开启“{}”"
-
-#~ msgid "multiple selection"
-#~ msgstr "多选"
-
-#~ msgid "Updates download and are verified in the background; you pick when to restart. MSI installs still need one administrator prompt."
-#~ msgstr "更新会在后台下载并验证；由你决定何时重启。MSI 安装仍需确认一次管理员提示。"
-
-#~ msgid "No visible change"
-#~ msgstr "无可见更改"
-
-#~ msgid "When the app starts, at most once a day."
-#~ msgstr "在应用启动时检查，每天最多一次。"
-
-#~ msgid "Disable"
-#~ msgstr "禁用"
-
-#~ msgid "The downloaded file isn't the version this app checked, so it wasn't used."
-#~ msgstr "下载的文件不是本应用检查过的版本，因此未使用。"
-
-#~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
-#~ msgstr "{} 随 Shell 一起提供。在这里更改后，更新会保留你的副本，并提供与新版本比较的选项。"
-
-#~ msgid "Couldn't download SHA256SUMS.txt: {}"
-#~ msgstr "无法下载 SHA256SUMS.txt：{}"
-
-#~ msgid "Add a separator before"
-#~ msgstr "在前面添加分隔线"
-
-#~ msgid "The file has a syntax problem at line {}: {}"
-#~ msgstr "文件第 {} 行存在语法问题：{}"
-
-#~ msgid "Items matching an expression"
-#~ msgstr "与表达式匹配的项"
-
-#~ msgid "Rename to {}"
-#~ msgstr "重命名为 {}"
-
-#~ msgid "Managed by the app"
-#~ msgstr "由本应用管理"
-
-#~ msgid "To move one of your items, use Edit code or the Menu Builder."
-#~ msgstr "要移动你自己的菜单项，请使用“编辑代码”或“自定义菜单”。"
-
-#~ msgid "Add a separator {}"
-#~ msgstr "添加分隔线（{}）"
-
-#~ msgid "Show a shortcut"
-#~ msgstr "显示快捷键"
-
-#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
-#~ msgstr "扩展功能添加的菜单项以蓝色标出；灰色的菜单项是菜单中原有的。"
+#~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
+#~ msgstr "你的改动已保留。你可以将文件与新版本比较，或改用新版本。改用前会先把你的副本保存到“备份”中。"
 
 #~ msgid "Move to the top"
 #~ msgstr "移到顶部"
 
-#~ msgid "(set when the menu opens)"
-#~ msgstr "（打开菜单时确定）"
-
-#~ msgid "Couldn't download the snippet. Check your internet connection and try again."
-#~ msgstr "无法下载扩展功能。请检查网络连接，然后重试。"
-
-#~ msgid "Add separators"
-#~ msgstr "添加分隔线"
-
-#~ msgid "Downloading the code…"
-#~ msgstr "正在下载代码…"
-
-#~ msgid "Imported from {}."
-#~ msgstr "从 {} 导入。"
-
-#~ msgid "{} isn't downloaded yet."
-#~ msgstr "{} 尚未下载。"
-
-#~ msgid "Turn the bundled menus on or off, and the rules that hide, move or rename Windows' own items."
-#~ msgstr "开启或关闭内置菜单，以及隐藏、移动或重命名 Windows 自带菜单项的规则。"
-
-#~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
-#~ msgstr "此扩展功能不会添加自己的菜单项：它会更改或隐藏其他菜单项，或在其他位置起作用。以下是它的代码。"
-
-#~ msgid "on the start"
-#~ msgstr "在“开始”菜单中"
-
-#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
-#~ msgstr "“自动”跟随 Windows 显示语言（当前为 {}）。更改后立即生效。"
-
-#~ msgid "Move to the middle"
-#~ msgstr "移到中间"
-
-#~ msgid "Add a separator after"
-#~ msgstr "在后面添加分隔线"
-
-#~ msgid "{} statement(s) in the file aren't menus or items and will be dropped on save. First: {}"
-#~ msgstr "文件中有 {} 条语句不是菜单或菜单项，保存时将被丢弃。第一条：{}"
-
-#~ msgid "The snippets by RubicBG come from his collection on GitHub. One is downloaded only when you turn it on, and only if it matches the version this app was checked with."
-#~ msgstr "标注“作者：RubicBG”的扩展功能来自他在 GitHub 上的合集。只有在你打开开关时才会下载，并且只有与本应用检查过的版本完全一致时才会使用。"
-
-#~ msgid "Add a tip"
-#~ msgstr "添加提示"
+#~ msgid "Downloading the snippet…"
+#~ msgstr "正在下载扩展功能…"
 
 #~ msgid "Move to {}"
 #~ msgstr "移到 {}"
 
-#~ msgid "Move to {}, at the bottom"
-#~ msgstr "移到 {} 底部"
+#~ msgid "Managed by the app"
+#~ msgstr "由本应用管理"
 
-#~ msgid "Move to {}, at the top"
-#~ msgstr "移到 {} 顶部"
+#~ msgid "Program (.exe)"
+#~ msgstr "程序 (.exe)"
 
-#~ msgid "RubicBG's snippet collection"
-#~ msgstr "RubicBG 的扩展功能合集"
-
-#~ msgid "{} line(s) of the file weren't written by this page and will be replaced on save. First: {}"
-#~ msgstr "文件中有 {} 行不是由此页面写入的，保存时将被替换。第一行：{}"
-
-#~ msgid "No preview ({}). This is the snippet's code."
-#~ msgstr "无法预览（{}）。以下是此扩展功能的代码。"
-
-#~ msgid "Change visibility"
-#~ msgstr "更改可见性"
-
-#~ msgid "on the edit"
-#~ msgstr "在编辑框中"
+#~ msgid "The file has a syntax problem at line {}: {}"
+#~ msgstr "文件第 {} 行存在语法问题：{}"
 
 #~ msgid "Change command"
 #~ msgstr "更改命令"
@@ -6388,47 +6280,155 @@ msgstr "还原以前的版本"
 #~ msgid "Change state"
 #~ msgstr "更改状态"
 
-#~ msgid "Move to the bottom"
-#~ msgstr "移到底部"
-
-#~ msgid "Move to position {}"
-#~ msgstr "移到第 {} 个位置"
-
-#~ msgid "Program (.exe)"
-#~ msgstr "程序 (.exe)"
-
-#~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
-#~ msgstr "你的改动已保留。你可以将文件与新版本比较，或改用新版本。改用前会先把你的副本保存到“备份”中。"
-
 #~ msgid "The file doesn't start with the generated header."
 #~ msgstr "文件开头不是自动生成的文件头。"
 
-#~ msgid "No preview: the snippet couldn't be downloaded. {}"
-#~ msgstr "无法预览：未能下载此扩展功能。{}"
+#~ msgid "Add a separator after"
+#~ msgstr "在后面添加分隔线"
 
-#~ msgid "SHA256SUMS.txt is not served from this project's releases."
-#~ msgstr "SHA256SUMS.txt 并非来自本项目的发布版本。"
+#~ msgid "Disable"
+#~ msgstr "禁用"
+
+#~ msgid "Each module is an import line in shell.nss. Turning one off comments the line out."
+#~ msgstr "每个模块对应 shell.nss 中的一行 import。关闭模块会将该行注释掉。"
+
+#~ msgid "No preview ({}). This is the snippet's code."
+#~ msgstr "无法预览（{}）。以下是此扩展功能的代码。"
+
+#~ msgid "on the start"
+#~ msgstr "在“开始”菜单中"
 
 #~ msgid "Shown for a {} file."
 #~ msgstr "显示的是 {} 文件的菜单。"
 
-#~ msgid "Move to {}, position {}"
-#~ msgstr "移到 {} 的第 {} 个位置"
+#~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
+#~ msgstr "此扩展功能不会添加自己的菜单项：它会更改或隐藏其他菜单项，或在其他位置起作用。以下是它的代码。"
 
-#~ msgid "The Windows items you hid, renamed or moved on the Menu map page."
-#~ msgstr "你在“菜单地图”页面隐藏、重命名或移动的 Windows 菜单项。"
+#~ msgid "The snippets by RubicBG come from his collection on GitHub. One is downloaded only when you turn it on, and only if it matches the version this app was checked with."
+#~ msgstr "标注“作者：RubicBG”的扩展功能来自他在 GitHub 上的合集。只有在你打开开关时才会下载，并且只有与本应用检查过的版本完全一致时才会使用。"
 
-#~ msgid "no selection"
-#~ msgstr "未选择"
+#~ msgid "RubicBG's snippet collection"
+#~ msgstr "RubicBG 的扩展功能合集"
+
+#~ msgid "Change visibility"
+#~ msgstr "更改可见性"
+
+#~ msgid "Couldn't download the snippet. Check your internet connection and try again."
+#~ msgstr "无法下载扩展功能。请检查网络连接，然后重试。"
+
+#~ msgid "SHA256SUMS.txt is not served from this project's releases."
+#~ msgstr "SHA256SUMS.txt 并非来自本项目的发布版本。"
 
 #~ msgid "Couldn't download the snippet: {}"
 #~ msgstr "无法下载扩展功能：{}"
 
-#~ msgid "Move to {}, at the middle"
-#~ msgstr "移到 {} 中间"
+#~ msgid "When the app starts, at most once a day."
+#~ msgstr "在应用启动时检查，每天最多一次。"
 
 #~ msgid "{} can't be downloaded from this address."
 #~ msgstr "无法从此地址下载 {}。"
 
-#~ msgid "Each module is an import line in shell.nss. Turning one off comments the line out."
-#~ msgstr "每个模块对应 shell.nss 中的一行 import。关闭模块会将该行注释掉。"
+#~ msgid "Add a separator before"
+#~ msgstr "在前面添加分隔线"
+
+#~ msgid "{} line(s) of the file weren't written by this page and will be replaced on save. First: {}"
+#~ msgstr "文件中有 {} 行不是由此页面写入的，保存时将被替换。第一行：{}"
+
+#~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
+#~ msgstr "{} 随 Shell 一起提供。在这里更改后，更新会保留你的副本，并提供与新版本比较的选项。"
+
+#~ msgid "Imported from {}."
+#~ msgstr "从 {} 导入。"
+
+#~ msgid "on the edit"
+#~ msgstr "在编辑框中"
+
+#~ msgid "Move to the bottom"
+#~ msgstr "移到底部"
+
+#~ msgid "Turn the bundled menus on or off, and the rules that hide, move or rename Windows' own items."
+#~ msgstr "开启或关闭内置菜单，以及隐藏、移动或重命名 Windows 自带菜单项的规则。"
+
+#~ msgid "Couldn't turn on {}"
+#~ msgstr "无法开启“{}”"
+
+#~ msgid "Items matching an expression"
+#~ msgstr "与表达式匹配的项"
+
+#~ msgid "Show a shortcut"
+#~ msgstr "显示快捷键"
+
+#~ msgid "Move to {}, at the middle"
+#~ msgstr "移到 {} 中间"
+
+#~ msgid "The Windows items you hid, renamed or moved on the Menu map page."
+#~ msgstr "你在“菜单地图”页面隐藏、重命名或移动的 Windows 菜单项。"
+
+#~ msgid "Move to {}, position {}"
+#~ msgstr "移到 {} 的第 {} 个位置"
+
+#~ msgid "Rename to {}"
+#~ msgstr "重命名为 {}"
+
+#~ msgid "Add a tip"
+#~ msgstr "添加提示"
+
+#~ msgid "no selection"
+#~ msgstr "未选择"
+
+#~ msgid "Add a separator {}"
+#~ msgstr "添加分隔线（{}）"
+
+#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
+#~ msgstr "“自动”跟随 Windows 显示语言（当前为 {}）。更改后立即生效。"
+
+#~ msgid "Couldn't download SHA256SUMS.txt: {}"
+#~ msgstr "无法下载 SHA256SUMS.txt：{}"
+
+#~ msgid "Add separators"
+#~ msgstr "添加分隔线"
+
+#~ msgid "Updates download and are verified in the background; you pick when to restart. MSI installs still need one administrator prompt."
+#~ msgstr "更新会在后台下载并验证；由你决定何时重启。MSI 安装仍需确认一次管理员提示。"
+
+#~ msgid "{} isn't downloaded yet."
+#~ msgstr "{} 尚未下载。"
+
+#~ msgid "Move to position {}"
+#~ msgstr "移到第 {} 个位置"
+
+#~ msgid "Move to {}, at the top"
+#~ msgstr "移到 {} 顶部"
+
+#~ msgid "No preview: the snippet couldn't be downloaded. {}"
+#~ msgstr "无法预览：未能下载此扩展功能。{}"
+
+#~ msgid "(set when the menu opens)"
+#~ msgstr "（打开菜单时确定）"
+
+#~ msgid "multiple selection"
+#~ msgstr "多选"
+
+#~ msgid "Move to the middle"
+#~ msgstr "移到中间"
+
+#~ msgid "No visible change"
+#~ msgstr "无可见更改"
+
+#~ msgid "{} statement(s) in the file aren't menus or items and will be dropped on save. First: {}"
+#~ msgstr "文件中有 {} 条语句不是菜单或菜单项，保存时将被丢弃。第一条：{}"
+
+#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
+#~ msgstr "扩展功能添加的菜单项以蓝色标出；灰色的菜单项是菜单中原有的。"
+
+#~ msgid "The downloaded file isn't the version this app checked, so it wasn't used."
+#~ msgstr "下载的文件不是本应用检查过的版本，因此未使用。"
+
+#~ msgid "To move one of your items, use Edit code or the Menu Builder."
+#~ msgstr "要移动你自己的菜单项，请使用“编辑代码”或“自定义菜单”。"
+
+#~ msgid "Downloading the code…"
+#~ msgstr "正在下载代码…"
+
+#~ msgid "Move to {}, at the bottom"
+#~ msgstr "移到 {} 底部"

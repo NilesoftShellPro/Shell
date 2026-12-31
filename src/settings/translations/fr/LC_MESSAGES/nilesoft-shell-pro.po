@@ -224,7 +224,7 @@ msgstr "Menus contextuels"
 msgid "Menus"
 msgstr "Menus"
 
-#: ui/components/sidebar.slint:20 ui/pages/menu-map.slint:880 src/ConfigRules.cpp:57
+#: ui/components/sidebar.slint:20 ui/pages/menu-map.slint:894 src/ConfigRules.cpp:57
 msgid "Menu map"
 msgstr "Carte des menus"
 
@@ -821,23 +821,23 @@ msgstr "identique"
 
 #: ui/pages/backups.slint:209
 msgid "Backup limits"
-msgstr ""
+msgstr "Limites des sauvegardes"
 
 #: ui/pages/backups.slint:217
 msgid "Snapshots outside these limits are deleted when you apply them, and after each save. Pinned snapshots are always kept and don't count toward the number."
-msgstr ""
+msgstr "Les instantanés qui dépassent ces limites sont supprimés quand vous les appliquez, puis après chaque sauvegarde. Les instantanés épinglés sont toujours conservés et ne comptent pas dans ce nombre."
 
 #: ui/pages/backups.slint:227 ui/pages/backups.slint:234
 msgid "Snapshots to keep"
-msgstr ""
+msgstr "Instantanés à conserver"
 
 #: ui/pages/backups.slint:244 ui/pages/backups.slint:252
 msgid "Days to keep them"
-msgstr ""
+msgstr "Durée de conservation (jours)"
 
 #: ui/pages/backups.slint:259
 msgid "No age limit"
-msgstr ""
+msgstr "Aucune limite d'âge"
 
 #: ui/pages/backups.slint:311
 msgid "Every save takes a snapshot of your config first. Compare one with your files now, or go back to it."
@@ -873,7 +873,7 @@ msgstr "Aucune capture d'écran pour le moment.\nUne capture est effectuée avan
 
 #: ui/pages/backups.slint:399
 msgid "Change limits…"
-msgstr ""
+msgstr "Modifier les limites…"
 
 #: ui/pages/backups.slint:418
 msgid "Select a snapshot to see what changed since."
@@ -1181,7 +1181,7 @@ msgstr[1] "{n} fichiers modifiés"
 msgid "Save"
 msgstr "Sauvegarder"
 
-#: ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:893 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:893 ui/pages/snippets.slint:423
+#: ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:907 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:907 ui/pages/snippets.slint:423
 msgid "This is the shared config in the install folder"
 msgstr "Ceci est la configuration partagée dans le dossier d'installation"
 
@@ -1946,47 +1946,47 @@ msgstr "{} · Seule cette déclaration change ; le reste du fichier reste inchan
 msgid "Check and save"
 msgstr "Vérifier et sauvegarder"
 
-#: ui/pages/menu-map.slint:881
-msgid "The menu as it opens for a file, a folder or the desktop: your Shell items with the line that adds each one, and the items Windows and other programs add."
-msgstr "Le menu qui s'ouvre pour un fichier, un dossier ou le bureau: vos éléments Shell avec la ligne qui ajoute chacun d'eux, et les éléments ajoutés par Windows et d'autres programmes."
-
-#: ui/pages/menu-map.slint:883
-msgid "Reading the menu…"
-msgstr "Lecture du menu..."
-
-#: ui/pages/menu-map.slint:894
-msgid "It's read-only here, and Program Files is never written to. Create a personal copy in %APPDATA% to hide, rename or move items."
-msgstr "Il est en lecture seule ici et Program Files n'est jamais écrit. Créer une copie personnelle dans %APPDATA% pour masquer, renommer ou déplacer des éléments."
-
-#: ui/pages/menu-map.slint:901
-msgid "Couldn't read the menu"
-msgstr "Impossible de lire le menu"
-
-#: ui/pages/menu-map.slint:906
-msgid "Your config doesn't load"
-msgstr "La configuration ne peut pas chargée"
-
-#: ui/pages/menu-map.slint:931 ui/pages/menu-map.slint:948
+#: ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945 ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945
 msgid "Outline"
 msgstr "Liste"
 
-#: ui/pages/menu-map.slint:931 ui/pages/menu-map.slint:948
+#: ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945 ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945
 msgid "Nodes"
 msgstr "Aperçu"
 
-#: ui/pages/menu-map.slint:966
+#: ui/pages/menu-map.slint:895
+msgid "The menu as it opens for a file, a folder or the desktop: your Shell items with the line that adds each one, and the items Windows and other programs add."
+msgstr "Le menu qui s'ouvre pour un fichier, un dossier ou le bureau: vos éléments Shell avec la ligne qui ajoute chacun d'eux, et les éléments ajoutés par Windows et d'autres programmes."
+
+#: ui/pages/menu-map.slint:897
+msgid "Reading the menu…"
+msgstr "Lecture du menu..."
+
+#: ui/pages/menu-map.slint:908
+msgid "It's read-only here, and Program Files is never written to. Create a personal copy in %APPDATA% to hide, rename or move items."
+msgstr "Il est en lecture seule ici et Program Files n'est jamais écrit. Créer une copie personnelle dans %APPDATA% pour masquer, renommer ou déplacer des éléments."
+
+#: ui/pages/menu-map.slint:915
+msgid "Couldn't read the menu"
+msgstr "Impossible de lire le menu"
+
+#: ui/pages/menu-map.slint:920
+msgid "Your config doesn't load"
+msgstr "La configuration ne peut pas chargée"
+
+#: ui/pages/menu-map.slint:980
 msgid "Item not listed?"
 msgstr "Elément non listé ?"
 
-#: ui/pages/menu-map.slint:971
+#: ui/pages/menu-map.slint:985
 msgid "Expand all"
 msgstr "Développer tout"
 
-#: ui/pages/menu-map.slint:976
+#: ui/pages/menu-map.slint:990
 msgid "Collapse all"
 msgstr "Réduire tout"
 
-#: ui/pages/menu-map.slint:1055
+#: ui/pages/menu-map.slint:1069
 msgid "Nothing to show yet."
 msgstr "Rien à afficher pour le moment."
 
@@ -3289,12 +3289,12 @@ msgstr "La couleur de fond de l'effet: 0 % affiche uniquement l'effet et sa tei
 #: src/BackupsController.cpp:54
 msgid "Keeps the newest {n} snapshot, however old. Pinned snapshots are always kept."
 msgid_plural "Keeps the newest {n} snapshots, however old. Pinned snapshots are always kept."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Conserve {n} instantané, le plus récent, quel que soit son âge. Les instantanés épinglés sont toujours conservés."
+msgstr[1] "Conserve les {n} instantanés les plus récents, quel que soit leur âge. Les instantanés épinglés sont toujours conservés."
 
 #: src/BackupsController.cpp:58
 msgid "Snapshots to keep: {}. Days to keep them: {}. Pinned snapshots are always kept."
-msgstr ""
+msgstr "Instantanés à conserver : {}. Durée de conservation (jours) : {}. Les instantanés épinglés sont toujours conservés."
 
 #: src/BackupsController.cpp:60
 msgid "Keeps the newest {} snapshots, none older than {} days. Pinned snapshots are always kept."
@@ -3302,31 +3302,31 @@ msgstr "Conserve les instantanés les plus récents ({} jours), aucun n'étant a
 
 #: src/BackupsController.cpp:96
 msgid "Enter whole numbers: 1 to {} snapshots, 1 to {} days."
-msgstr ""
+msgstr "Saisissez des nombres entiers : de 1 à {} instantanés, de 1 à {} jours."
 
 #: src/BackupsController.cpp:107
 msgid "No snapshots are removed by these limits now."
-msgstr ""
+msgstr "Ces limites ne suppriment aucun instantané pour le moment."
 
 #: src/BackupsController.cpp:108
 msgid "Apply deletes {n} snapshot from disk now. This can't be undone."
 msgid_plural "Apply deletes {n} snapshots from disk now. This can't be undone."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Appliquer supprime maintenant {n} instantané du disque. Cette opération est irréversible."
+msgstr[1] "Appliquer supprime maintenant {n} instantanés du disque. Cette opération est irréversible."
 
 #: src/BackupsController.cpp:127
 msgid "Couldn't save the backup limits"
-msgstr ""
+msgstr "Impossible de sauvegarder les limites des sauvegardes"
 
 #: src/BackupsController.cpp:136
 msgid "Backup limits saved"
-msgstr ""
+msgstr "Limites des sauvegardes enregistrées"
 
 #: src/BackupsController.cpp:138
 msgid "{n} snapshot deleted."
 msgid_plural "{n} snapshots deleted."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} instantané supprimé."
+msgstr[1] "{n} instantanés supprimés."
 
 #: src/BackupsController.cpp:176
 msgid "Your config files are put back as they were on {0} ({n} file, \"{1}\").\n\nA snapshot of your current files is taken first, so you can undo this. Files added since then are left alone."
@@ -3994,13 +3994,13 @@ msgstr[1] "ajoute des séparateurs au-dessus et en dessous de lui/eux"
 
 #: src/ConfigRules.cpp:620
 msgid "Takes away the separators of {0}"
-msgstr ""
+msgstr "Supprime les séparateurs de {0}"
 
 #: src/ConfigRules.cpp:621
 msgid "takes away its separators"
 msgid_plural "takes away their separators"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "supprime ses séparateurs"
+msgstr[1] "supprime leurs séparateurs"
 
 #: src/ConfigRules.cpp:623
 msgid "Changes the separators around {0}"
@@ -4967,7 +4967,7 @@ msgstr "{}, la ligne {} peut le modifier, en fonction de ce qui est sélectionn�
 
 #: src/MenuMapController.cpp:1556
 msgid "A rule in your config sets its separator. Change that rule on the Context Menus page."
-msgstr ""
+msgstr "Une règle dans votre configuration définit son séparateur. Modifiez cette règle sur la page Menus contextuels."
 
 #: src/MenuMapController.cpp:1612
 msgid "Turning it off adds a rule that removes it from the menu. Save to apply."

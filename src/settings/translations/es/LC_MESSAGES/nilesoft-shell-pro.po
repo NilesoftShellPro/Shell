@@ -224,7 +224,7 @@ msgstr "Menús contextuales"
 msgid "Menus"
 msgstr "Menús"
 
-#: ui/components/sidebar.slint:20 ui/pages/menu-map.slint:880 src/ConfigRules.cpp:57
+#: ui/components/sidebar.slint:20 ui/pages/menu-map.slint:894 src/ConfigRules.cpp:57
 msgid "Menu map"
 msgstr "Mapa de menús"
 
@@ -716,7 +716,7 @@ msgstr "Esquinas del menú"
 
 #: ui/pages/appearance.slint:555 ui/pages/appearance.slint:561
 msgid "Windows rounds small corners"
-msgstr ""
+msgstr "Windows redondea las esquinas pequeñas"
 
 #: ui/pages/appearance.slint:567
 msgid "Item corners"
@@ -821,23 +821,23 @@ msgstr "igual"
 
 #: ui/pages/backups.slint:209
 msgid "Backup limits"
-msgstr ""
+msgstr "Límites de las copias de seguridad"
 
 #: ui/pages/backups.slint:217
 msgid "Snapshots outside these limits are deleted when you apply them, and after each save. Pinned snapshots are always kept and don't count toward the number."
-msgstr ""
+msgstr "Las instantáneas que queden fuera de estos límites se eliminan al aplicarlos y después de cada guardado. Las instantáneas ancladas siempre se conservan y no cuentan para el número."
 
 #: ui/pages/backups.slint:227 ui/pages/backups.slint:234
 msgid "Snapshots to keep"
-msgstr ""
+msgstr "Instantáneas que se conservan"
 
 #: ui/pages/backups.slint:244 ui/pages/backups.slint:252
 msgid "Days to keep them"
-msgstr ""
+msgstr "Días que se conservan"
 
 #: ui/pages/backups.slint:259
 msgid "No age limit"
-msgstr ""
+msgstr "Sin límite de antigüedad"
 
 #: ui/pages/backups.slint:311
 msgid "Every save takes a snapshot of your config first. Compare one with your files now, or go back to it."
@@ -873,7 +873,7 @@ msgstr "Aún no hay instantáneas.\nSe toma una antes de cada guardado."
 
 #: ui/pages/backups.slint:399
 msgid "Change limits…"
-msgstr ""
+msgstr "Cambiar límites…"
 
 #: ui/pages/backups.slint:418
 msgid "Select a snapshot to see what changed since."
@@ -957,19 +957,19 @@ msgstr "Windows y otras aplicaciones cargan sus elementos de menú en segundo pl
 
 #: ui/pages/behavior.slint:98
 msgid "File types"
-msgstr ""
+msgstr "Tipos de archivo"
 
 #: ui/pages/behavior.slint:99
 msgid "Their menus get ready too, for apps that add items only to them"
-msgstr ""
+msgstr "Sus menús también se preparan, para las aplicaciones que solo añaden elementos a ellos"
 
 #: ui/pages/behavior.slint:100
 msgid "An extension, such as psd"
-msgstr ""
+msgstr "Una extensión, como psd"
 
 #: ui/pages/behavior.slint:101
 msgid "No file types."
-msgstr ""
+msgstr "No hay tipos de archivo."
 
 #: ui/pages/behavior.slint:108
 msgid "Keep other apps' menu items loaded"
@@ -1101,11 +1101,11 @@ msgstr "Argumentos"
 
 #: ui/pages/context-menus.slint:475 ui/pages/menu-builder.slint:760 ui/pages/context-menus.slint:475 ui/pages/menu-builder.slint:760
 msgid "To type a plain @, write @@ (for example name@@mail.com)."
-msgstr ""
+msgstr "Para escribir una @ normal, pon @@ (por ejemplo, name@@mail.com)."
 
 #: ui/pages/context-menus.slint:476 ui/pages/menu-builder.slint:761 ui/pages/context-menus.slint:476 ui/pages/menu-builder.slint:761
 msgid "This looks like an email address. Write @@ for a plain @, or Shell reads it as a command."
-msgstr ""
+msgstr "Esto parece una dirección de correo. Escribe @@ para una @ normal; si no, Shell lo interpreta como un comando."
 
 #: ui/pages/context-menus.slint:487 ui/pages/menu-builder.slint:785 ui/pages/context-menus.slint:487 ui/pages/menu-builder.slint:785
 msgid "Run as administrator"
@@ -1181,7 +1181,7 @@ msgstr[1] "{n} archivos modificados"
 msgid "Save"
 msgstr "Guardar"
 
-#: ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:893 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:893 ui/pages/snippets.slint:423
+#: ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:907 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:907 ui/pages/snippets.slint:423
 msgid "This is the shared config in the install folder"
 msgstr "Esta es la configuración compartida de la carpeta de instalación"
 
@@ -1946,47 +1946,47 @@ msgstr "{} · solo cambia esta declaración; el resto del archivo se queda como 
 msgid "Check and save"
 msgstr "Comprobar y guardar"
 
-#: ui/pages/menu-map.slint:881
-msgid "The menu as it opens for a file, a folder or the desktop: your Shell items with the line that adds each one, and the items Windows and other programs add."
-msgstr "El menú tal como se abre para un archivo, una carpeta o el escritorio: tus elementos de Shell con la línea que agrega cada uno y los elementos que agregan Windows y otros programas."
-
-#: ui/pages/menu-map.slint:883
-msgid "Reading the menu…"
-msgstr "Leyendo el menú…"
-
-#: ui/pages/menu-map.slint:894
-msgid "It's read-only here, and Program Files is never written to. Create a personal copy in %APPDATA% to hide, rename or move items."
-msgstr "Aquí es de solo lectura y nunca se escribe en Program Files. Crea una copia personal en %APPDATA% para ocultar, renombrar o mover elementos."
-
-#: ui/pages/menu-map.slint:901
-msgid "Couldn't read the menu"
-msgstr "No se pudo leer el menú"
-
-#: ui/pages/menu-map.slint:906
-msgid "Your config doesn't load"
-msgstr "Tu configuración no se carga"
-
-#: ui/pages/menu-map.slint:931 ui/pages/menu-map.slint:948
+#: ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945 ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945
 msgid "Outline"
 msgstr "Esquema"
 
-#: ui/pages/menu-map.slint:931 ui/pages/menu-map.slint:948
+#: ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945 ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945
 msgid "Nodes"
 msgstr "Nodos"
 
-#: ui/pages/menu-map.slint:966
+#: ui/pages/menu-map.slint:895
+msgid "The menu as it opens for a file, a folder or the desktop: your Shell items with the line that adds each one, and the items Windows and other programs add."
+msgstr "El menú tal como se abre para un archivo, una carpeta o el escritorio: tus elementos de Shell con la línea que agrega cada uno y los elementos que agregan Windows y otros programas."
+
+#: ui/pages/menu-map.slint:897
+msgid "Reading the menu…"
+msgstr "Leyendo el menú…"
+
+#: ui/pages/menu-map.slint:908
+msgid "It's read-only here, and Program Files is never written to. Create a personal copy in %APPDATA% to hide, rename or move items."
+msgstr "Aquí es de solo lectura y nunca se escribe en Program Files. Crea una copia personal en %APPDATA% para ocultar, renombrar o mover elementos."
+
+#: ui/pages/menu-map.slint:915
+msgid "Couldn't read the menu"
+msgstr "No se pudo leer el menú"
+
+#: ui/pages/menu-map.slint:920
+msgid "Your config doesn't load"
+msgstr "Tu configuración no se carga"
+
+#: ui/pages/menu-map.slint:980
 msgid "Item not listed?"
 msgstr "¿Falta un elemento?"
 
-#: ui/pages/menu-map.slint:971
+#: ui/pages/menu-map.slint:985
 msgid "Expand all"
 msgstr "Expandir todo"
 
-#: ui/pages/menu-map.slint:976
+#: ui/pages/menu-map.slint:990
 msgid "Collapse all"
 msgstr "Contraer todo"
 
-#: ui/pages/menu-map.slint:1055
+#: ui/pages/menu-map.slint:1069
 msgid "Nothing to show yet."
 msgstr "Aún no hay nada que mostrar."
 
@@ -3289,12 +3289,12 @@ msgstr "El color de fondo sobre el efecto: 0 % muestra solo el efecto y su tinte
 #: src/BackupsController.cpp:54
 msgid "Keeps the newest {n} snapshot, however old. Pinned snapshots are always kept."
 msgid_plural "Keeps the newest {n} snapshots, however old. Pinned snapshots are always kept."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Conserva {n} instantánea, la más reciente, por antigua que sea. Las instantáneas ancladas siempre se conservan."
+msgstr[1] "Conserva las {n} instantáneas más recientes, por antiguas que sean. Las instantáneas ancladas siempre se conservan."
 
 #: src/BackupsController.cpp:58
 msgid "Snapshots to keep: {}. Days to keep them: {}. Pinned snapshots are always kept."
-msgstr ""
+msgstr "Instantáneas que se conservan: {}. Días que se conservan: {}. Las instantáneas ancladas siempre se conservan."
 
 #: src/BackupsController.cpp:60
 msgid "Keeps the newest {} snapshots, none older than {} days. Pinned snapshots are always kept."
@@ -3302,31 +3302,31 @@ msgstr "Conserva las {} instantáneas más recientes, ninguna de más de {} día
 
 #: src/BackupsController.cpp:96
 msgid "Enter whole numbers: 1 to {} snapshots, 1 to {} days."
-msgstr ""
+msgstr "Escribe números enteros: de 1 a {} instantáneas y de 1 a {} días."
 
 #: src/BackupsController.cpp:107
 msgid "No snapshots are removed by these limits now."
-msgstr ""
+msgstr "Con estos límites no se elimina ninguna instantánea ahora."
 
 #: src/BackupsController.cpp:108
 msgid "Apply deletes {n} snapshot from disk now. This can't be undone."
 msgid_plural "Apply deletes {n} snapshots from disk now. This can't be undone."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Al aplicar, se elimina {n} instantánea del disco ahora. Esto no se puede deshacer."
+msgstr[1] "Al aplicar, se eliminan {n} instantáneas del disco ahora. Esto no se puede deshacer."
 
 #: src/BackupsController.cpp:127
 msgid "Couldn't save the backup limits"
-msgstr ""
+msgstr "No se pudieron guardar los límites de las copias de seguridad"
 
 #: src/BackupsController.cpp:136
 msgid "Backup limits saved"
-msgstr ""
+msgstr "Límites de las copias de seguridad guardados"
 
 #: src/BackupsController.cpp:138
 msgid "{n} snapshot deleted."
 msgid_plural "{n} snapshots deleted."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} instantánea eliminada."
+msgstr[1] "{n} instantáneas eliminadas."
 
 #: src/BackupsController.cpp:176
 msgid "Your config files are put back as they were on {0} ({n} file, \"{1}\").\n\nA snapshot of your current files is taken first, so you can undo this. Files added since then are left alone."
@@ -3994,13 +3994,13 @@ msgstr[1] "agrega separadores encima y debajo de cada uno"
 
 #: src/ConfigRules.cpp:620
 msgid "Takes away the separators of {0}"
-msgstr ""
+msgstr "Quita los separadores de {0}"
 
 #: src/ConfigRules.cpp:621
 msgid "takes away its separators"
 msgid_plural "takes away their separators"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "quita sus separadores"
+msgstr[1] "quita los separadores de cada uno"
 
 #: src/ConfigRules.cpp:623
 msgid "Changes the separators around {0}"
@@ -4967,7 +4967,7 @@ msgstr "{}, línea {}, puede cambiarlo según lo que esté seleccionado."
 
 #: src/MenuMapController.cpp:1556
 msgid "A rule in your config sets its separator. Change that rule on the Context Menus page."
-msgstr ""
+msgstr "Una regla de tu configuración define su separador. Cambia esa regla en la página Menús contextuales."
 
 #: src/MenuMapController.cpp:1612
 msgid "Turning it off adds a rule that removes it from the menu. Save to apply."
@@ -6315,8 +6315,23 @@ msgstr "Establecer como fondo de escritorio"
 msgid "Restore previous versions"
 msgstr "Restaurar versiones anteriores"
 
-#~ msgid "Updates download and are verified in the background; you pick when to restart. MSI installs still need one administrator prompt."
-#~ msgstr "Las actualizaciones se descargan y verifican en segundo plano; tú eliges cuándo reiniciar. Las instalaciones MSI aún necesitan una solicitud de administrador."
+#~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
+#~ msgstr "Tus cambios se conservan. Compara un archivo con la nueva versión o usa la nueva versión en su lugar. Tu copia se guarda primero en Copias de seguridad."
+
+#~ msgid "Program (.exe)"
+#~ msgstr "Programa (.exe)"
+
+#~ msgid "No preview ({}). This is the snippet's code."
+#~ msgstr "Sin vista previa ({}). Este es el código del snippet."
+
+#~ msgid "Shown for a {} file."
+#~ msgstr "Se muestra para un archivo {}."
+
+#~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
+#~ msgstr "Este snippet no agrega elementos propios: cambia u oculta otros elementos, o funciona en otro lugar. Este es su código."
+
+#~ msgid "SHA256SUMS.txt is not served from this project's releases."
+#~ msgstr "SHA256SUMS.txt no se sirve desde las versiones de este proyecto."
 
 #~ msgid "When the app starts, at most once a day."
 #~ msgstr "Al iniciar la aplicación, como máximo una vez al día."
@@ -6324,38 +6339,23 @@ msgstr "Restaurar versiones anteriores"
 #~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
 #~ msgstr "{} vino con Shell. Una vez que lo cambies aquí, las actualizaciones conservan tu copia y ofrecen compararla con la nueva."
 
-#~ msgid "Couldn't download SHA256SUMS.txt: {}"
-#~ msgstr "No se pudo descargar SHA256SUMS.txt: {}"
-
-#~ msgid "To move one of your items, use Edit code or the Menu Builder."
-#~ msgstr "Para mover uno de tus elementos, usa Editar código o el Creador de menús."
-
-#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
-#~ msgstr "Los elementos del snippet aparecen marcados en azul; los atenuados ya están en el menú."
-
-#~ msgid "(set when the menu opens)"
-#~ msgstr "(se define al abrir el menú)"
-
-#~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
-#~ msgstr "Este snippet no agrega elementos propios: cambia u oculta otros elementos, o funciona en otro lugar. Este es su código."
+#~ msgid "The Windows items you hid, renamed or moved on the Menu map page."
+#~ msgstr "Los elementos de Windows que ocultaste, renombraste o moviste en la página Mapa de menús."
 
 #~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
 #~ msgstr "Auto sigue el idioma de visualización de Windows, que ahora es {}. Un cambio se aplica de inmediato."
 
-#~ msgid "No preview ({}). This is the snippet's code."
-#~ msgstr "Sin vista previa ({}). Este es el código del snippet."
+#~ msgid "Couldn't download SHA256SUMS.txt: {}"
+#~ msgstr "No se pudo descargar SHA256SUMS.txt: {}"
 
-#~ msgid "Program (.exe)"
-#~ msgstr "Programa (.exe)"
+#~ msgid "Updates download and are verified in the background; you pick when to restart. MSI installs still need one administrator prompt."
+#~ msgstr "Las actualizaciones se descargan y verifican en segundo plano; tú eliges cuándo reiniciar. Las instalaciones MSI aún necesitan una solicitud de administrador."
 
-#~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
-#~ msgstr "Tus cambios se conservan. Compara un archivo con la nueva versión o usa la nueva versión en su lugar. Tu copia se guarda primero en Copias de seguridad."
+#~ msgid "(set when the menu opens)"
+#~ msgstr "(se define al abrir el menú)"
 
-#~ msgid "SHA256SUMS.txt is not served from this project's releases."
-#~ msgstr "SHA256SUMS.txt no se sirve desde las versiones de este proyecto."
+#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
+#~ msgstr "Los elementos del snippet aparecen marcados en azul; los atenuados ya están en el menú."
 
-#~ msgid "Shown for a {} file."
-#~ msgstr "Se muestra para un archivo {}."
-
-#~ msgid "The Windows items you hid, renamed or moved on the Menu map page."
-#~ msgstr "Los elementos de Windows que ocultaste, renombraste o moviste en la página Mapa de menús."
+#~ msgid "To move one of your items, use Edit code or the Menu Builder."
+#~ msgstr "Para mover uno de tus elementos, usa Editar código o el Creador de menús."

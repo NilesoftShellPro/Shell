@@ -226,7 +226,7 @@ msgstr "Контекстные меню"
 msgid "Menus"
 msgstr "Меню"
 
-#: ui/components/sidebar.slint:20 ui/pages/menu-map.slint:880 src/ConfigRules.cpp:57
+#: ui/components/sidebar.slint:20 ui/pages/menu-map.slint:894 src/ConfigRules.cpp:57
 msgid "Menu map"
 msgstr "Карта меню"
 
@@ -824,23 +824,23 @@ msgstr "без изменений"
 
 #: ui/pages/backups.slint:209
 msgid "Backup limits"
-msgstr ""
+msgstr "Ограничения резервных копий"
 
 #: ui/pages/backups.slint:217
 msgid "Snapshots outside these limits are deleted when you apply them, and after each save. Pinned snapshots are always kept and don't count toward the number."
-msgstr ""
+msgstr "Снимки конфигурации, не укладывающиеся в эти ограничения, удаляются, когда вы их применяете, и после каждого сохранения. Закреплённые снимки не удаляются и не учитываются в этом количестве."
 
 #: ui/pages/backups.slint:227 ui/pages/backups.slint:234
 msgid "Snapshots to keep"
-msgstr ""
+msgstr "Сколько снимков хранить"
 
 #: ui/pages/backups.slint:244 ui/pages/backups.slint:252
 msgid "Days to keep them"
-msgstr ""
+msgstr "Сколько дней их хранить"
 
 #: ui/pages/backups.slint:259
 msgid "No age limit"
-msgstr ""
+msgstr "Без ограничения по сроку"
 
 #: ui/pages/backups.slint:311
 msgid "Every save takes a snapshot of your config first. Compare one with your files now, or go back to it."
@@ -876,7 +876,7 @@ msgstr "Снимков конфигурации пока нет.\nНовый с�
 
 #: ui/pages/backups.slint:399
 msgid "Change limits…"
-msgstr ""
+msgstr "Изменить ограничения…"
 
 #: ui/pages/backups.slint:418
 msgid "Select a snapshot to see what changed since."
@@ -1104,11 +1104,11 @@ msgstr "Аргументы"
 
 #: ui/pages/context-menus.slint:475 ui/pages/menu-builder.slint:760 ui/pages/context-menus.slint:475 ui/pages/menu-builder.slint:760
 msgid "To type a plain @, write @@ (for example name@@mail.com)."
-msgstr ""
+msgstr "Чтобы ввести обычный символ @, напишите @@ (например, name@@mail.com)."
 
 #: ui/pages/context-menus.slint:476 ui/pages/menu-builder.slint:761 ui/pages/context-menus.slint:476 ui/pages/menu-builder.slint:761
 msgid "This looks like an email address. Write @@ for a plain @, or Shell reads it as a command."
-msgstr ""
+msgstr "Похоже на адрес электронной почты. Для обычного символа @ напишите @@, иначе Shell прочитает это как команду."
 
 #: ui/pages/context-menus.slint:487 ui/pages/menu-builder.slint:785 ui/pages/context-menus.slint:487 ui/pages/menu-builder.slint:785
 msgid "Run as administrator"
@@ -1185,7 +1185,7 @@ msgstr[2] "{n} файлов изменено"
 msgid "Save"
 msgstr "Сохранить"
 
-#: ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:893 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:893 ui/pages/snippets.slint:423
+#: ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:907 ui/pages/context-menus.slint:782 ui/pages/editor.slint:217 ui/pages/menu-map.slint:907 ui/pages/snippets.slint:423
 msgid "This is the shared config in the install folder"
 msgstr "Это общая конфигурация в папке установки"
 
@@ -1951,47 +1951,47 @@ msgstr "{} · изменится только это объявление; ос�
 msgid "Check and save"
 msgstr "Проверить и сохранить"
 
-#: ui/pages/menu-map.slint:881
-msgid "The menu as it opens for a file, a folder or the desktop: your Shell items with the line that adds each one, and the items Windows and other programs add."
-msgstr "Меню в том виде, как оно открывается для файла, папки или рабочего стола: ваши пункты Shell со строкой, которая добавляет каждый из них, а также пункты от Windows и других программ."
-
-#: ui/pages/menu-map.slint:883
-msgid "Reading the menu…"
-msgstr "Чтение меню…"
-
-#: ui/pages/menu-map.slint:894
-msgid "It's read-only here, and Program Files is never written to. Create a personal copy in %APPDATA% to hide, rename or move items."
-msgstr "Здесь она доступна только для чтения, и запись в Program Files не выполняется. Создайте личную копию в %APPDATA%, чтобы скрывать, переименовывать или перемещать пункты."
-
-#: ui/pages/menu-map.slint:901
-msgid "Couldn't read the menu"
-msgstr "Не удалось прочитать меню"
-
-#: ui/pages/menu-map.slint:906
-msgid "Your config doesn't load"
-msgstr "Ваша конфигурация не загружается"
-
-#: ui/pages/menu-map.slint:931 ui/pages/menu-map.slint:948
+#: ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945 ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945
 msgid "Outline"
 msgstr "Список"
 
-#: ui/pages/menu-map.slint:931 ui/pages/menu-map.slint:948
+#: ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945 ui/pages/menu-map.slint:883 ui/pages/menu-map.slint:945
 msgid "Nodes"
 msgstr "Узлы"
 
-#: ui/pages/menu-map.slint:966
+#: ui/pages/menu-map.slint:895
+msgid "The menu as it opens for a file, a folder or the desktop: your Shell items with the line that adds each one, and the items Windows and other programs add."
+msgstr "Меню в том виде, как оно открывается для файла, папки или рабочего стола: ваши пункты Shell со строкой, которая добавляет каждый из них, а также пункты от Windows и других программ."
+
+#: ui/pages/menu-map.slint:897
+msgid "Reading the menu…"
+msgstr "Чтение меню…"
+
+#: ui/pages/menu-map.slint:908
+msgid "It's read-only here, and Program Files is never written to. Create a personal copy in %APPDATA% to hide, rename or move items."
+msgstr "Здесь она доступна только для чтения, и запись в Program Files не выполняется. Создайте личную копию в %APPDATA%, чтобы скрывать, переименовывать или перемещать пункты."
+
+#: ui/pages/menu-map.slint:915
+msgid "Couldn't read the menu"
+msgstr "Не удалось прочитать меню"
+
+#: ui/pages/menu-map.slint:920
+msgid "Your config doesn't load"
+msgstr "Ваша конфигурация не загружается"
+
+#: ui/pages/menu-map.slint:980
 msgid "Item not listed?"
 msgstr "Пункта нет в списке?"
 
-#: ui/pages/menu-map.slint:971
+#: ui/pages/menu-map.slint:985
 msgid "Expand all"
 msgstr "Развернуть все"
 
-#: ui/pages/menu-map.slint:976
+#: ui/pages/menu-map.slint:990
 msgid "Collapse all"
 msgstr "Свернуть все"
 
-#: ui/pages/menu-map.slint:1055
+#: ui/pages/menu-map.slint:1069
 msgid "Nothing to show yet."
 msgstr "Пока нечего показать."
 
@@ -3298,13 +3298,13 @@ msgstr "Цвет фона поверх эффекта: 0 % показывает 
 #: src/BackupsController.cpp:54
 msgid "Keeps the newest {n} snapshot, however old. Pinned snapshots are always kept."
 msgid_plural "Keeps the newest {n} snapshots, however old. Pinned snapshots are always kept."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Хранится {n} последний снимок конфигурации, каким бы старым он ни был. Закреплённые снимки конфигурации не удаляются."
+msgstr[1] "Хранятся {n} последних снимка конфигурации, какими бы старыми они ни были. Закреплённые снимки конфигурации не удаляются."
+msgstr[2] "Хранятся {n} последних снимков конфигурации, какими бы старыми они ни были. Закреплённые снимки конфигурации не удаляются."
 
 #: src/BackupsController.cpp:58
 msgid "Snapshots to keep: {}. Days to keep them: {}. Pinned snapshots are always kept."
-msgstr ""
+msgstr "Сколько снимков хранить: {}. Сколько дней их хранить: {}. Закреплённые снимки конфигурации не удаляются."
 
 #: src/BackupsController.cpp:60
 msgid "Keeps the newest {} snapshots, none older than {} days. Pinned snapshots are always kept."
@@ -3312,33 +3312,33 @@ msgstr "Хранятся до {} последних снимков конфиг�
 
 #: src/BackupsController.cpp:96
 msgid "Enter whole numbers: 1 to {} snapshots, 1 to {} days."
-msgstr ""
+msgstr "Введите целые числа: снимков от 1 до {}, дней от 1 до {}."
 
 #: src/BackupsController.cpp:107
 msgid "No snapshots are removed by these limits now."
-msgstr ""
+msgstr "Сейчас эти ограничения не приведут к удалению снимков."
 
 #: src/BackupsController.cpp:108
 msgid "Apply deletes {n} snapshot from disk now. This can't be undone."
 msgid_plural "Apply deletes {n} snapshots from disk now. This can't be undone."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "«Применить» сейчас удалит с диска {n} снимок конфигурации. Это действие нельзя отменить."
+msgstr[1] "«Применить» сейчас удалит с диска {n} снимка конфигурации. Это действие нельзя отменить."
+msgstr[2] "«Применить» сейчас удалит с диска {n} снимков конфигурации. Это действие нельзя отменить."
 
 #: src/BackupsController.cpp:127
 msgid "Couldn't save the backup limits"
-msgstr ""
+msgstr "Не удалось сохранить ограничения резервных копий"
 
 #: src/BackupsController.cpp:136
 msgid "Backup limits saved"
-msgstr ""
+msgstr "Ограничения резервных копий сохранены"
 
 #: src/BackupsController.cpp:138
 msgid "{n} snapshot deleted."
 msgid_plural "{n} snapshots deleted."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Удалён {n} снимок конфигурации."
+msgstr[1] "Удалено {n} снимка конфигурации."
+msgstr[2] "Удалено {n} снимков конфигурации."
 
 #: src/BackupsController.cpp:176
 msgid "Your config files are put back as they were on {0} ({n} file, \"{1}\").\n\nA snapshot of your current files is taken first, so you can undo this. Files added since then are left alone."
@@ -4033,14 +4033,14 @@ msgstr[2] "добавляет разделители над ними и под �
 
 #: src/ConfigRules.cpp:620
 msgid "Takes away the separators of {0}"
-msgstr ""
+msgstr "Убирает разделители ({0})"
 
 #: src/ConfigRules.cpp:621
 msgid "takes away its separators"
 msgid_plural "takes away their separators"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "убирает его разделители"
+msgstr[1] "убирает их разделители"
+msgstr[2] "убирает их разделители"
 
 #: src/ConfigRules.cpp:623
 msgid "Changes the separators around {0}"
@@ -5028,7 +5028,7 @@ msgstr "{}, строка {} может изменять его в зависим
 
 #: src/MenuMapController.cpp:1556
 msgid "A rule in your config sets its separator. Change that rule on the Context Menus page."
-msgstr ""
+msgstr "Разделитель этого пункта задан правилом в вашей конфигурации. Измените это правило на странице «Контекстные меню»."
 
 #: src/MenuMapController.cpp:1612
 msgid "Turning it off adds a rule that removes it from the menu. Save to apply."
