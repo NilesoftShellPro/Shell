@@ -3298,7 +3298,7 @@ msgstr "Instantanés à conserver : {}. Durée de conservation (jours) : {}. Les
 
 #: src/BackupsController.cpp:60
 msgid "Keeps the newest {} snapshots, none older than {} days. Pinned snapshots are always kept."
-msgstr "Conserve les instantanés les plus récents ({} jours), aucun n'étant antérieur à {} jours. Les instantanés épinglés sont toujours conservés."
+msgstr "Conserve les {} instantanés les plus récents, aucun n'ayant plus de {} jours. Les instantanés épinglés sont toujours conservés."
 
 #: src/BackupsController.cpp:96
 msgid "Enter whole numbers: 1 to {} snapshots, 1 to {} days."
