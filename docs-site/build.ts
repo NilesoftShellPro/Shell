@@ -126,7 +126,9 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const decode = (s: string) => s
 	.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
 	.replace(/&#39;|&apos;/g, "'").replace(/&nbsp;/g, " ")
+	.replace(/&rarr;/g, "\u2192").replace(/&hellip;/g, "\u2026").replace(/&times;/g, "\u00d7")
 	.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
+	.replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
 	.replace(/&amp;/g, "&");
 const textOf = (html: string) => decode(html.replace(/<[^>]*>/g, "")).replace(/\s+/g, " ").trim();
 const pageUrl = (slug: string) => BASE + (slug ? slug + "/" : "");
@@ -281,7 +283,8 @@ function lazyImages(html: string): string {
 
 // ------------------------------------------------------ search index ----
 
-type Entry = { t: string; p: string; u: string };
+// t: title, p: page title (empty for the page itself), u: url, b: body text.
+type Entry = { t: string; p: string; u: string; b?: string };
 const search: Entry[] = [];
 
 /*
@@ -307,20 +310,107 @@ function collectIds(html: string): Set<string> {
 	return ids;
 }
 
-function collectHeadings(html: string, page: Page) {
-	search.push({ t: page.title, p: "", u: pageUrl(page.slug) });
+/*
+	Split a page into search entries. Each piece of text goes to exactly one
+	entry: the page (before the first heading), the latest heading, or a block
+	with its own id such as a warning box. When such a block closes, the text
+	after it belongs to the entry that was current before it.
+*/
+const TAG = /<!--[\s\S]*?-->|<(\/?)([a-zA-Z][\w:-]*)((?:\s+[^\s=\/>]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?)*)\s*(\/?)>/g;
+const VOID_TAGS = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
+const INLINE_TAGS = new Set(["a", "abbr", "b", "cite", "code", "em", "font", "i", "kbd", "mark", "small", "span", "strong", "sub", "sup", "u", "var"]);
+const LINKABLE_BLOCKS = new Set(["article", "aside", "blockquote", "details", "div", "dl", "dt", "figure", "li", "ol", "p", "section", "table", "tr", "ul"]);
+const GENERIC_HEADING = /^(syntax|example|examples|properties|parameters)$/i;
+
+const squash = (s: string) => s.replace(/\s+/g, " ").trim();
+
+// A short name for a block with an id: a table row's first cell, a bold title near the start, or its first words.
+function blockLabel(tag: string, inner: string): string {
+	let label = "";
+	if (tag === "tr") label = textOf(inner.match(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/)?.[1] ?? "");
+	else {
+		const bold = inner.match(/<(strong|b)\b[^>]*>([\s\S]*?)<\/\1>/);
+		if (bold && textOf(inner.slice(0, bold.index)).length <= 20) label = textOf(bold[2]);
+	}
+	if (!label) label = textOf(inner).split(/(?<=[.!?:])\s/)[0];
+	if (label.length > 90) label = label.slice(0, 90).replace(/\s+\S*$/, "") + "...";
+	return label.replace(/[.:]$/, "");
+}
+
+function collectSearch(html: string, page: Page) {
+	type Draft = Entry & { parts: string[] };
+	type Frame = { tag: string; restore?: Draft; skip: boolean };
+	const url = pageUrl(page.slug);
+	const drafts: Draft[] = [{ t: page.title, p: "", u: url, parts: [] }];
 	const seen = new Set<string>([page.title.toLowerCase()]);
-	// Headings with ids, and <section id> blocks whose first heading names them.
-	const re = /<section\b[^>]*\sid="([^"]+)"[^>]*>\s*<h[3-6][^>]*>([\s\S]*?)<\/h[3-6]>|<h([3-6])\b[^>]*\sid="([^"]+)"[^>]*>([\s\S]*?)<\/h\3>/g;
-	for (const m of html.matchAll(re)) {
-		if (m.index === 0) continue; // the page title
-		const id = m[1] ?? m[4];
-		const t = textOf(m[2] ?? m[5] ?? "");
-		if (!t || /^(syntax|example|examples|properties|parameters)$/i.test(t)) continue;
-		const key = t.toLowerCase();
-		if (seen.has(key)) continue;
-		seen.add(key);
-		search.push({ t, p: page.title, u: pageUrl(page.slug) + "#" + id });
+	const stack: Frame[] = [];
+	let cur = drafts[0];
+	let heading: { tag: string; start: number; id: string; parts: string[] } | undefined;
+	let sectionId = "";
+	let last = 0;
+
+	const add = (s: string) => {
+		if (stack.some(f => f.skip)) return;
+		(heading ? heading.parts : cur.parts).push(s);
+	};
+	const endHeading = () => {
+		const h = heading!;
+		heading = undefined;
+		const id = sectionId || h.id;
+		sectionId = "";
+		const t = squash(decode(h.parts.join("")));
+		if (h.start === 0) { // the page title
+			if (t.toLowerCase() !== page.title.toLowerCase()) cur.parts.push(t, " ");
+		} else if (id && t && !GENERIC_HEADING.test(t) && !seen.has(t.toLowerCase())) {
+			seen.add(t.toLowerCase());
+			cur = { t, p: page.title, u: url + "#" + id, parts: [] };
+			drafts.push(cur);
+		} else cur.parts.push(" ", t, " ");
+	};
+
+	for (const m of html.matchAll(TAG)) {
+		add(html.slice(last, m.index));
+		last = m.index + m[0].length;
+		if (!m[2]) continue; // comment
+		const closing = m[1] === "/", tag = m[2].toLowerCase(), attrs = m[3] ?? "";
+		if (!INLINE_TAGS.has(tag)) add(" ");
+		if (closing) {
+			if (heading && tag === heading.tag) endHeading();
+			const at = stack.map(f => f.tag).lastIndexOf(tag);
+			if (at < 0) continue;
+			for (const f of stack.splice(at).reverse()) if (f.restore) cur = f.restore;
+			continue;
+		}
+		if (VOID_TAGS.has(tag) || m[4] === "/") continue;
+		const id = attrs.match(/\sid\s*=\s*["']([^"']+)["']/)?.[1] ?? "";
+		const frame: Frame = {
+			tag,
+			// Navigation lists and non-text elements are not indexed.
+			skip: /^(script|style|nav|svg)$/.test(tag) || /\sclass\s*=\s*["'](?:[^"']*\s)?toc[\s"']/.test(attrs),
+		};
+		if (/^h[3-6]$/.test(tag)) heading = { tag, start: m.index, id, parts: [] };
+		else if (id && LINKABLE_BLOCKS.has(tag) && !frame.skip) {
+			frame.restore = cur;
+			const rest = html.slice(last);
+			if (/^(?:\s|<br\s*\/?>|<!--[\s\S]*?-->)*<h[3-6]\b/.test(rest)) {
+				// The heading names the block. Sections are linked by their own id.
+				if (tag === "section") sectionId = id;
+			} else {
+				const end = rest.indexOf(`</${tag}>`);
+				const label = blockLabel(tag, end < 0 ? rest : rest.slice(0, end));
+				if (label) {
+					cur = { t: label, p: page.title, u: url + "#" + id, parts: [] };
+					drafts.push(cur);
+				}
+			}
+		}
+		stack.push(frame);
+	}
+	add(html.slice(last));
+
+	for (const { parts, ...e } of drafts) {
+		const b = squash(decode(parts.join("")));
+		search.push(b ? { ...e, b } : e);
 	}
 }
 
@@ -405,7 +495,7 @@ const outputs: { slug: string; html: string }[] = [];
 for (const [i, page] of pages.entries()) {
 	let html = headingIds(stripBom(readFileSync(page.file, "utf8")));
 	idsBySlug.set(page.slug, collectIds(html));
-	collectHeadings(html, page);
+	collectSearch(html, page);
 	html = highlightBlocks(html, page.slug);
 	html = themeImages(html);
 	html = rewriteLinks(html, page);

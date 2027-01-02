@@ -169,6 +169,13 @@ button { font: inherit; color: inherit; }
 #search-results a:hover, #search-results [aria-selected="true"] a { background: var(--accent-weak); text-decoration: none; }
 #search-results small { display: block; color: var(--muted); font-size: 13px; }
 #search-results .empty { padding: 6px 10px; color: var(--muted); }
+#search-results .snippet {
+	display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+	margin-top: 2px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere;
+}
+#search-results mark { background: var(--warn-weak); color: var(--text); font-weight: 600; border-radius: 2px; }
+/* Room for snippets: wider than the box, opening towards the page's left. */
+@media (min-width: 901px) { #search-results { left: auto; width: 440px; max-height: 70vh; } }
 
 /* -------------------------------------------------------------- layout */
 
@@ -431,6 +438,7 @@ ol.steps > li > strong:first-child { display: block; }
 @media (max-width: 520px) {
 	.brand span { display: none; }
 	.search-key { display: none; }
+	#search-results { position: fixed; top: calc(var(--topbar) - 4px); left: 8px; right: 8px; max-height: 70vh; }
 	body { font-size: 16px; }
 	.content h1 { font-size: 28px; }
 	.pager { grid-template-columns: 1fr; }
