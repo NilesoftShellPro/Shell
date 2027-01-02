@@ -22,7 +22,10 @@
 		<li><b>Smart App Control.</b> If Windows says it blocked the app to protect you, Smart App Control is on. It has
 			no way to allow a single app, so you have to turn it off: open <i>Windows Security &rarr; App &amp; browser
 			control &rarr; Smart App Control settings</i> and choose <i>Off</i>. Then run the installer again.</li>
-		<li><b>Microsoft Defender.</b> If Defender removed or blocked a Shell file (for example
+		<li><b>Microsoft Defender.</b> Defender may call a Shell file a trojan, virus or other malware. For a file from
+			our <a href="https://github.com/NilesoftShellPro/Shell/releases">releases page</a>, this is most likely a false
+			positive, because the files are not code-signed. Check the download against <code>SHA256SUMS.txt</code> on the
+			release page before you restore it. If Defender removed or blocked a Shell file (for example
 			<code>shell.dll</code>, <code>shell.exe</code>, <code>NilesoftShellPro.exe</code> or the installer):
 			<ol type="a">
 				<li>Open <i>Windows Security &rarr; Virus &amp; threat protection &rarr; Protection history</i>. Find the

@@ -45,65 +45,6 @@
 
 Nilesoft Shell Pro is not on winget, Scoop, Chocolatey or any other package manager yet. The packages there install the original Nilesoft Shell.
 
-## What's new in 2.3.6
-
-- **Separators on the Menu map:** put a separator above or below an item, or take away one you added there (#36).
-- **Backup limits:** on the Backups page, *Change limits* sets how many backups to keep and for how many days, or with no age limit.
-- **Far fewer writes per save:** files that haven't changed are shared with the previous backup, so a save writes much less to your drive.
-- **Fix:** on Russian Windows, *Delete* is back in the menu of an .msi file.
-- **Fix:** more menu items get their icons and sit in the right menu in other languages, such as *Rotate* in Chinese and *Play* in French. Thanks to THreeSH98 for the detailed report and for testing four languages (#39).
-- **Fix:** names on the Menu map are no longer cut off in Russian, French and other languages.
-
-## What's new in 2.3.5
-
-- **Fix:** picking a theme on the Appearance page works again when you have already changed theme settings. *Apply* in the message that asks first did nothing.
-- **Fix:** changing a colour after picking a theme now shows in the menu, also with see-through, gradient and borderless themes.
-- **Fix:** the rainbow bar in the colour picker also works on white, grey and black.
-
-## What's new in 2.3.4
-
-- **French and Russian** for the app, and French for the right-click menu. Thanks to yogigroumpf-code and THreeSH98.
-- **Menu translations updated** for all 18 languages to match the wording Windows itself uses (THreeSH98).
-- **Fix:** on the Menu map, placing an item in one menu no longer moves it in other menus.
-- **Fix:** `io.delete` removes a folder completely, even when something inside is read-only.
-- **Fix:** the Diagnostics list on Home shows new messages again after *Clear log*.
-- **Clearer arguments:** the argument fields explain that a plain `@` is written `@@`, and warn about email addresses.
-- **Fix:** Go to > All Control Panel Items opens the Control Panel, not God Mode.
-
-## What's new in 2.3.3
-
-- **Clear log** on the app's Home page, next to *Open shell.log*.
-- **Fix:** the Menu map's Taskbar tab no longer closes the app on Windows in Russian, Japanese and other non-Latin languages.
-- **Ready for the move:** the project is moving to its own GitHub organization, [NilesoftShellPro](https://github.com/NilesoftShellPro). Update to 2.3.3 so the app keeps finding updates after the move.
-
-## What's new in 2.3.2
-
-- **PowerShell 7 in the Terminal menu** when it is installed. Press Shift or right-click it to run it as administrator.
-- **Faster right-clicks, if you want them.** Two optional settings on the Behavior page get Windows' menus ready when File Explorer starts and keep other apps' menu items loaded. Both are off until you turn them on.
-- **The What's New page is translated** into Simplified Chinese, Traditional Chinese, Spanish and Arabic.
-- **Settings app polish:** no black box around a sidebar item you click, a bigger window on a new install, and a Reset window size and position button in Preferences.
-- **Fixes:** the Windows 11 taskbar right after you sign in, *Register for you* setups, the PowerShell 7 icon from the Microsoft Store, and the switch for the Windows 11 menu on the Behavior page.
-
-## What's new in 2.3.1
-
-- **32-bit programs show Shell's menu**, for example in the Open and Save dialogs of 32-bit apps.
-- **Delete every selected item at once** with `io.delete(sel)` in your own items.
-- **A What's New page in the app** shows what changed after each update.
-- Items that other programs draw themselves, such as XnView's preview, use the menu's colours and fit in the menu.
-
-## What's new in 2.3.0
-
-- **Menu map shows the real menu.** Each tab (file, folder, desktop, taskbar, This PC and more) lists the menu as it really opens there, your items and Windows' items together. You can hide, rename, move, reorder or change the icon of any item from there.
-- **Many new functions for your menu files**, many from RubicBG's ReShell: remember values between menus, Save As and folder boxes, drop-down lists, battery, memory and screen details, the files you copied, and more. Long-standing bugs in colors, `key.ctrl()`, `str.split` and the `type.*` values are fixed.
-- **Windows 11 shows Shell's menu again after the November 2026 update (KB5132061)**, with no ViVeTool or other tweaks, and Control Panel opens again with Shell installed.
-- **The first taskbar right-click after you sign in shows Shell's menu** when Shell is installed for all users.
-- **The app is available in Arabic.**
-- **Snippets:** a preview on your own wallpaper before you add one, and new snippets such as Play in MPC-BE and Quick tools.
-- **Backups keep all your files**, such as your own icons, not only the `.nss` files.
-- **Fixes:** New folder on the desktop no longer crashes File Explorer, System > Empty Recycle Bin works, and menu items a program draws itself, such as XnView's image preview, show again.
-
-The full list is in the [2.3.0 release notes](https://github.com/NilesoftShellPro/Shell/releases/tag/v2.3.0).
-
 ## What's different in Pro
 
 The complete list of credits and acknowledgments can be found on the [About This Fork](<https://nilesoftshellpro.github.io/Shell/fork>) page.

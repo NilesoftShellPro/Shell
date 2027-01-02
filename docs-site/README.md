@@ -24,6 +24,8 @@ bun run check     # build, then check every link and #anchor in dist/
 - Links to `/docs/...` and images under `/docs/images/...` are rewritten to `BASE`. A screenshot in `images/dark/` with
   a namesake in `images/light/` is shown according to the reader's theme.
 - Code blocks marked `<code class="lang-shell">` are highlighted at build time.
+- Search covers titles, headings and body text. `build.ts` writes `search.json` with one entry per page, heading and
+  block with its own `id` (a warning box, a table row); give a block an `id` to make it a search result of its own.
 
 Files: `build.ts` (the build), `src/layout.html` (page template), `src/assets/` (CSS and JS), `serve.ts` (local
-preview), `check.ts` (link checker). `.github/workflows/docs.yml` builds and deploys on pushes to `dev` and `main`.
+preview), `check.ts` (link and search index checker). `.github/workflows/docs.yml` builds and deploys on pushes to `dev` and `main`.
